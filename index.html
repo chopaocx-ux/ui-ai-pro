@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game UI Wireframe & AI Prompt Generator Pro</title>
+  <title>Game UI Wireframe & AI Prompt Generator Pro (40 Presets)</title>
   <style>
     /* ==========================================================================
        デザインシステム・CSS変数（完全オフライン・ダークモード基調）
@@ -22,6 +22,8 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --accent-soft: rgba(59, 130, 246, 0.18);
+      --purple: #8b5cf6;
+      --purple-hover: #7c3aed;
       --danger: #e11d48;
       --danger-soft: rgba(225, 29, 72, 0.16);
       --success: #10b981;
@@ -33,11 +35,7 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -69,7 +67,7 @@
 
     /* トップヘッダー */
     .top-bar {
-      height: 52px;
+      height: 54px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       padding: 0 14px;
@@ -92,7 +90,7 @@
       width: 32px;
       height: 32px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -156,13 +154,10 @@
       border-radius: 5px;
       cursor: pointer;
       transition: all 0.15s;
+      font-family: inherit;
     }
-
     .segmented button:hover { color: var(--text-main); }
-    .segmented button.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .segmented button.active { background: var(--accent); color: #fff; }
 
     /* 汎用ボタン・フォーム */
     .btn {
@@ -194,6 +189,18 @@
     }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 
+    .btn-preset {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: #7c3aed;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35);
+    }
+    .btn-preset:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-color: #6d28d9;
+    }
+
     .btn-danger {
       background: var(--danger-soft);
       border-color: rgba(225, 29, 72, 0.4);
@@ -201,16 +208,8 @@
     }
     .btn-danger:hover:not(:disabled) { background: rgba(225, 29, 72, 0.3); color: #fff; }
 
-    .btn-icon {
-      padding: 6px;
-      min-width: 30px;
-      height: 30px;
-    }
-
-    .btn-sm {
-      padding: 4px 8px;
-      font-size: 11px;
-    }
+    .btn-icon { padding: 6px; min-width: 30px; height: 30px; }
+    .btn-sm { padding: 4px 8px; font-size: 11px; }
 
     .select-compact {
       background: var(--bg-input);
@@ -235,7 +234,7 @@
 
     /* 左ペイン */
     .left-pane {
-      width: 268px;
+      width: 274px;
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
       display: flex;
@@ -286,26 +285,14 @@
       text-align: left;
       font-family: inherit;
     }
-    .palette-btn:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--accent);
-    }
+    .palette-btn:hover { background: var(--bg-surface-hover); border-color: var(--accent); }
+    .palette-btn.span-2 { grid-column: span 2; }
 
     .color-dot {
       width: 9px;
       height: 9px;
       border-radius: 3px;
       flex-shrink: 0;
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .preset-row select {
-      flex: 1;
-      min-width: 0;
     }
 
     /* レイヤー一覧 */
@@ -364,13 +351,13 @@
     .layer-actions {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       flex-shrink: 0;
     }
 
     .layer-mini-btn {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -379,11 +366,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 11px;
       transition: all 0.12s;
     }
     .layer-mini-btn:hover { background: var(--bg-surface-hover); color: var(--text-main); }
     .layer-mini-btn.active-lock { color: #f59e0b; }
     .layer-mini-btn.active-hide { color: #f43f5e; }
+    .layer-mini-btn.del-btn:hover { background: var(--danger-soft); color: #fda4af; }
 
     /* ==========================================================================
        中央ペイン（キャンバス＆サブツールバー）
@@ -444,12 +433,6 @@
     }
 
     /* グリッド表示 */
-    .canvas-stage.grid-1 {
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 1% 1%;
-    }
     .canvas-stage.grid-2 {
       background-image:
         linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
@@ -471,16 +454,12 @@
       display: none;
     }
     .smart-guide.v {
-      top: 0;
-      bottom: 0;
-      width: 1px;
+      top: 0; bottom: 0; width: 1px;
       background: var(--guide);
       box-shadow: 0 0 6px rgba(244, 63, 94, 0.8);
     }
     .smart-guide.h {
-      left: 0;
-      right: 0;
-      height: 1px;
+      left: 0; right: 0; height: 1px;
       background: var(--guide);
       box-shadow: 0 0 6px rgba(244, 63, 94, 0.8);
     }
@@ -492,14 +471,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 5px 6px;
+      padding: 4px 6px;
       touch-action: none;
       cursor: move;
       transition: box-shadow 0.1s;
     }
-    .ui-box:hover {
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
-    }
+    .ui-box:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
     .ui-box.selected {
       box-shadow: 0 0 0 2px #60a5fa, 0 8px 24px rgba(37, 99, 235, 0.35);
     }
@@ -517,16 +494,16 @@
       overflow: hidden;
     }
     .ui-box-name {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .ui-box-type {
-      font-size: 9px;
+      font-size: 8.5px;
       padding: 1px 4px;
       border-radius: 3px;
       background: rgba(0, 0, 0, 0.55);
@@ -535,18 +512,18 @@
     }
     .ui-box-text {
       font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       text-align: center;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       pointer-events: none;
       margin: auto 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
     }
     .ui-box-lock-badge {
       position: absolute;
-      top: 3px;
-      right: 3px;
+      top: 3px; right: 3px;
       font-size: 10px;
       color: #fbbf24;
       pointer-events: none;
@@ -614,7 +591,7 @@
        右ペイン（プロパティ設定＆AIプロンプト出力）
        ========================================================================== */
     .right-pane {
-      width: 340px;
+      width: 344px;
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
@@ -655,7 +632,7 @@
       padding: 14px;
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .tab-content.active { display: flex; }
 
@@ -670,29 +647,11 @@
       gap: 10px;
     }
 
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-    .form-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
     .input, .textarea, .select {
       width: 100%;
@@ -707,7 +666,7 @@
       transition: border-color 0.15s;
     }
     .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 62px; }
+    .textarea { resize: vertical; min-height: 58px; }
 
     .num-box {
       display: flex;
@@ -717,12 +676,7 @@
       border-radius: var(--radius-sm);
       padding: 4px 6px;
     }
-    .num-box span {
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-right: 4px;
-      font-weight: 600;
-    }
+    .num-box span { font-size: 10px; color: var(--text-dim); margin-right: 4px; font-weight: 600; }
     .num-box input {
       width: 100%;
       background: transparent;
@@ -734,16 +688,27 @@
       font-family: var(--font-mono);
     }
 
-    .color-swatches {
+    .range-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 34px;
+      text-align: right;
     }
 
+    .color-swatches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .swatch-btn {
-      width: 22px;
-      height: 22px;
+      width: 22px; height: 22px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
@@ -758,7 +723,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 12px;
+      padding: 26px 12px;
       color: var(--text-dim);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
@@ -781,12 +746,12 @@
     }
 
     /* ==========================================================================
-       モーダル＆トースト通知
+       モーダル（プリセットギャラリー・JSON読込・ヘルプ・全消去確認）
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(3px);
       z-index: 1000;
       display: none;
@@ -802,37 +767,220 @@
       border-radius: var(--radius-lg);
       width: 100%;
       max-width: 520px;
-      max-height: 85vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       overflow: hidden;
     }
+    .modal-box.modal-wide { max-width: 880px; }
 
     .modal-header {
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .modal-header h3 { font-size: 14px; font-weight: 700; }
+    .modal-header h3 { font-size: 15px; font-weight: 700; }
 
     .modal-body {
-      padding: 16px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .modal-footer {
-      padding: 12px 16px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       background: rgba(9, 13, 22, 0.5);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+    }
+
+    /* プリセットギャラリー専用スタイル */
+    .preset-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preset-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .preset-search-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .preset-search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 12px 8px 34px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .preset-search-input:focus { border-color: var(--accent); }
+
+    .preset-filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ratio-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .ratio-tab {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-mono);
+    }
+    .ratio-tab:hover { color: var(--text-main); }
+    .ratio-tab.active {
+      background: var(--purple);
+      color: #fff;
+    }
+    .filter-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .filter-tab:hover { color: var(--text-main); border-color: #475569; }
+    .filter-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .preset-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .preset-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ミニワイヤーフレームプレビュー */
+    .preset-preview-wrap {
+      width: 100%;
+      height: 104px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .preset-preview-stage {
+      position: relative;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .preset-preview-el {
+      position: absolute;
+      border-radius: 1.5px;
+      box-sizing: border-box;
+    }
+
+    .preset-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preset-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .preset-badges {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .mini-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-strong);
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+    }
+    .mini-badge.ratio { color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+
+    .preset-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .preset-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
     }
 
     .shortcut-table {
@@ -857,7 +1005,7 @@
 
     .toast {
       position: fixed;
-      top: 62px;
+      top: 64px;
       left: 50%;
       transform: translate(-50%, -10px);
       background: var(--success);
@@ -872,15 +1020,12 @@
       transition: all 0.2s ease;
       z-index: 2000;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* レスポンシブ対応（タブレット・モバイル） */
+    /* レスポンシブ対応 */
     @media (max-width: 1024px) {
       .workspace { flex-direction: column; overflow-y: auto; }
-      .left-pane { width: 100%; max-height: 220px; border-right: none; border-bottom: 1px solid var(--border); }
+      .left-pane { width: 100%; max-height: 230px; border-right: none; border-bottom: 1px solid var(--border); }
       .center-pane { min-height: 420px; }
       .right-pane { width: 100%; min-height: 360px; border-left: none; border-top: 1px solid var(--border); }
       .brand-sub { display: none; }
@@ -902,12 +1047,19 @@
         </div>
         <div>
           <div class="brand-title">Game UI Builder <span class="pro-badge">PRO</span></div>
-          <div class="brand-sub">AI向けUIレイアウト＆プロンプト生成</div>
+          <div class="brand-sub">完全オフライン・40ジャンルプリセット対応</div>
         </div>
       </div>
 
-      <!-- 中央：アスペクト比・スナップ・履歴 -->
+      <!-- 中央：プリセットギャラリー・アスペクト比・スナップ・履歴 -->
       <div class="toolbar-group">
+        <button id="btn-open-presets" class="btn btn-preset" title="40種類の定番ジャンルUIプリセットから選ぶ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          プリセット選択 (40種)
+        </button>
+
+        <div class="toolbar-divider"></div>
+
         <div class="segmented" id="aspect-controls" title="キャンバスのアスペクト比を切替">
           <button data-aspect="16:9" class="active">16:9</button>
           <button data-aspect="9:16">9:16</button>
@@ -917,7 +1069,6 @@
 
         <select id="snap-select" class="select-compact" title="グリッド表示とスナップ間隔">
           <option value="0">グリッド: OFF</option>
-          <option value="1">スナップ: 1%</option>
           <option value="2" selected>スナップ: 2%</option>
           <option value="5">スナップ: 5%</option>
         </select>
@@ -932,19 +1083,14 @@
         </button>
       </div>
 
-      <!-- 右：JSON保存/読込・AI出力・ヘルプ -->
+      <!-- 右：PNG書き出し・全消去・AI出力・ヘルプ -->
       <div class="toolbar-group">
-        <button id="btn-download-json" class="btn" title="現在の設計をJSONファイルとして保存">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          JSON保存
+        <button id="btn-header-png" class="btn" title="現在のレイアウト図をPNG画像で保存">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          PNG保存
         </button>
-        <button id="btn-import-open" class="btn" title="JSONファイルまたはテキストから復元">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          JSON読込
-        </button>
-        <button id="btn-quick-export" class="btn btn-primary" title="AIプロンプト出力タブを開く">
-          AI出力
-        </button>
+        <button id="btn-clear-canvas" class="btn btn-danger" title="キャンバス上の全要素をクリア">全消去</button>
+        <button id="btn-quick-export" class="btn btn-primary" title="AIプロンプト出力タブを開く">AI出力</button>
         <button id="btn-help" class="btn btn-icon" title="使い方・ショートカット一覧">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
@@ -953,11 +1099,11 @@
 
     <!-- ==================== 3ペイン・ワークスペース ==================== -->
     <div class="workspace">
-      <!-- 左ペイン：パーツ追加・プリセット・レイヤー一覧 -->
+      <!-- 左ペイン：パーツ追加＆レイヤー一覧 -->
       <aside class="left-pane">
         <div class="pane-section">
           <div class="section-header">
-            <span class="section-title">パーツを追加</span>
+            <span class="section-title">UIパーツを追加</span>
             <span style="font-size:10px; color:var(--text-dim);">クリックで配置</span>
           </div>
           <div class="palette-grid" id="component-palette">
@@ -967,17 +1113,7 @@
             <button class="palette-btn" data-type="gauge" title="HPバーやプログレスバーを追加"><span class="color-dot" style="background:#10b981;"></span>ゲージ/バー</button>
             <button class="palette-btn" data-type="image" title="アイコンや立ち絵枠を追加"><span class="color-dot" style="background:#a855f7;"></span>画像/アイコン</button>
             <button class="palette-btn" data-type="list" title="アイテム一覧やホットバーを追加"><span class="color-dot" style="background:#06b6d4;"></span>リスト/グリッド</button>
-          </div>
-
-          <div class="preset-row">
-            <select id="preset-select" class="select-compact" title="プリセットテンプレートを選択">
-              <option value="">テンプレートを選択...</option>
-              <option value="empty">空にする（白紙）</option>
-              <option value="rpg">アクションRPG HUD (16:9)</option>
-              <option value="adv">ADV / ノベル画面 (16:9)</option>
-              <option value="mobile">スマホ縦画面UI (9:16)</option>
-            </select>
-            <button id="btn-apply-preset" class="btn btn-sm" title="選択したテンプレートを適用">適用</button>
+            <button class="palette-btn span-2" data-type="modal" title="ダイアログやカットイン用のオーバーレイ枠を追加"><span class="color-dot" style="background:#f43f5e;"></span>モーダル / ポップアップ枠</button>
           </div>
         </div>
 
@@ -1011,7 +1147,6 @@
 
         <div class="canvas-viewport" id="canvas-viewport">
           <div class="canvas-stage grid-2" id="canvas-stage">
-            <!-- スマートガイド線 -->
             <div class="smart-guide v" id="guide-v"></div>
             <div class="smart-guide h" id="guide-h"></div>
           </div>
@@ -1028,12 +1163,11 @@
       <aside class="right-pane">
         <div class="tabs-bar">
           <button class="tab-btn active" id="tab-inspector">プロパティ設定</button>
-          <button class="tab-btn" id="tab-export">AIプロンプト / 出力</button>
+          <button class="tab-btn" id="tab-export">AIプロンプト / JSON</button>
         </div>
 
         <!-- タブ1：プロパティ設定 -->
         <div class="tab-content active" id="panel-inspector">
-          <!-- 画面全体の設定 -->
           <div class="form-card">
             <div class="section-title" style="margin-bottom:2px;">画面全体の設定</div>
             <div class="field">
@@ -1046,13 +1180,11 @@
             </div>
           </div>
 
-          <!-- 要素未選択時 -->
           <div id="inspector-empty" class="empty-state">
             <p style="font-weight:600; color:var(--text-muted); margin-bottom:4px;">要素が選択されていません</p>
-            <p style="font-size:11px;">キャンバス上の要素をクリックするか、<br>左パネルから新しく追加してください。</p>
+            <p style="font-size:11px;">キャンバス上の要素をクリックするか、<br>左パネルから追加・プリセットを選択してください。</p>
           </div>
 
-          <!-- 選択要素のプロパティ -->
           <div id="inspector-form" class="form-card" style="display:none;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-bottom:8px; border-bottom:1px solid var(--border);">
               <span class="section-title">選択要素の設定</span>
@@ -1076,6 +1208,7 @@
                   <option value="gauge">ゲージ/バー (gauge)</option>
                   <option value="image">画像/アイコン (image)</option>
                   <option value="list">リスト/グリッド (list)</option>
+                  <option value="modal">モーダル/ポップアップ (modal)</option>
                 </select>
               </div>
             </div>
@@ -1105,12 +1238,20 @@
                 <label for="prop-z">Z-index（重なり順）</label>
                 <input type="number" id="prop-z" class="input" min="1" step="1" />
               </div>
-              <div class="field" style="padding-top:16px;">
-                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-main);">
-                  <input type="checkbox" id="prop-locked" />
-                  <span>位置・サイズをロック</span>
-                </label>
+              <div class="field">
+                <label for="prop-opacity">不透明度 (Opacity)</label>
+                <div class="range-row">
+                  <input type="range" id="prop-opacity" min="0.1" max="1" step="0.05" value="1" />
+                  <span class="range-val" id="prop-opacity-val">100%</span>
+                </div>
               </div>
+            </div>
+
+            <div class="field">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-main);">
+                <input type="checkbox" id="prop-locked" />
+                <span>位置・サイズをロック</span>
+              </label>
             </div>
 
             <div class="field">
@@ -1120,7 +1261,7 @@
           </div>
         </div>
 
-        <!-- タブ2：AIプロンプト / 出力 -->
+        <!-- タブ2：AIプロンプト / JSON -->
         <div class="tab-content" id="panel-export">
           <div class="field">
             <label for="target-env">ターゲット環境（実装先）</label>
@@ -1145,6 +1286,12 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               プロンプトをワンクリックコピー
             </button>
+
+            <div class="form-row-2">
+              <button id="btn-download-json" class="btn" title="現在の設計をJSONファイルとして保存">JSONファイル保存</button>
+              <button id="btn-import-open" class="btn" title="JSONファイルまたはテキストから復元">JSON読込 / 貼付</button>
+            </div>
+
             <button id="btn-export-png" class="btn" style="width:100%; padding:8px;" title="AIに画像も一緒に渡すためのPNGレイアウト図を書き出し">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               レイアウト図をPNG画像で書き出し
@@ -1152,6 +1299,47 @@
           </div>
         </div>
       </aside>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：プリセット選択ギャラリー ==================== -->
+  <div class="modal-backdrop" id="modal-presets">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3>定番ジャンル UIプリセット選択（40種類・完全オフライン）</h3>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">カードをクリックすると、アスペクト比とAI向けメモ付きの構成を一括読み込みします。</p>
+        </div>
+        <button class="btn btn-icon btn-sm" id="btn-presets-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-controls-bar">
+          <div class="preset-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="preset-search-input" class="preset-search-input" placeholder="ジャンル名やキーワードで検索（例: 音ゲー, 脱出, 審査, 麻雀, 9:16）..." />
+          </div>
+          <div class="preset-filter-row">
+            <div class="preset-filter-tabs" id="preset-filter-tabs">
+              <button class="filter-tab active" data-cat="all">すべて (40)</button>
+              <button class="filter-tab" data-cat="action">アクション・STG (8)</button>
+              <button class="filter-tab" data-cat="rpg">RPG・カード・戦略 (8)</button>
+              <button class="filter-tab" data-cat="rhythm">音ゲー・格闘・パズル (8)</button>
+              <button class="filter-tab" data-cat="sim">放置・SLG・ADV・スマホ (8)</button>
+              <button class="filter-tab" data-cat="system">システム・メタ画面 (8)</button>
+            </div>
+            <div class="ratio-filter-group" id="preset-ratio-tabs" title="アスペクト比で絞り込み">
+              <button class="ratio-tab active" data-ratio="all">比率:すべて</button>
+              <button class="ratio-tab" data-ratio="16:9">16:9</button>
+              <button class="ratio-tab" data-ratio="9:16">9:16</button>
+              <button class="ratio-tab" data-ratio="4:3">4:3</button>
+            </div>
+          </div>
+        </div>
+        <div class="preset-grid" id="preset-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-presets-cancel">閉じる</button>
+      </div>
     </div>
   </div>
 
@@ -1180,6 +1368,25 @@
     </div>
   </div>
 
+  <!-- ==================== モーダル：全消去確認 ==================== -->
+  <div class="modal-backdrop" id="modal-clear">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>キャンバスを全消去しますか？</h3>
+        <button class="btn btn-icon btn-sm" id="btn-clear-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:var(--text-muted);">
+          現在配置されているすべてのUI要素を削除して白紙にします。（Ctrl+Z で元に戻すことも可能です）
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-clear-cancel">キャンセル</button>
+        <button class="btn btn-danger" id="btn-clear-confirm">すべて消去する</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== モーダル：使い方・ショートカット ==================== -->
   <div class="modal-backdrop" id="modal-help">
     <div class="modal-box">
@@ -1189,7 +1396,7 @@
       </div>
       <div class="modal-body">
         <p style="color:var(--text-muted); font-size:12px;">
-          パーツを配置して座標と役割メモをまとめ、右パネルの「AIプロンプト / 出力」からコピーしてAIに渡すだけで、正確なゲームUIを実装させられます。作業内容は自動でブラウザに保存されます。
+          「プリセット選択」から定番ジャンルの雛形を呼び出し、位置やAI向けメモを調整して右パネルからコピーするだけで、正確なゲームUIをAIに実装させられます。作業内容はブラウザに自動保存されます。
         </p>
         <table class="shortcut-table">
           <thead>
@@ -1216,55 +1423,772 @@
 
   <script>
     /**
-     * Game UI Layout & AI Prompt Generator Pro
-     * 完全オフライン・単一HTMLファイル実装
+     * Game UI Layout & AI Prompt Generator Pro (Preset Expansion Edition)
+     * 完全オフライン・外部依存ゼロ・12ジャンルプリセット搭載
      */
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'game_ui_builder_pro_v1';
+      const STORAGE_KEY = 'game_ui_builder_pro_v2';
       const MAX_HISTORY = 50;
 
       const TYPE_META = {
-        panel:  { label: 'パネル', color: 'slate',   w: 30, h: 25, text: '' },
-        button: { label: 'ボタン', color: 'blue',    w: 16, h: 10, text: 'BUTTON' },
-        text:   { label: 'テキスト', color: 'amber', w: 22, h: 8,  text: 'Sample Text' },
-        gauge:  { label: 'ゲージ', color: 'emerald', w: 26, h: 6,  text: 'HP 100/100' },
-        image:  { label: '画像',   color: 'purple',  w: 12, h: 18, text: 'ICON' },
-        list:   { label: 'リスト', color: 'cyan',    w: 24, h: 36, text: 'Item List' },
+        panel:  { label: 'パネル',   color: 'slate',   w: 30, h: 25, text: '' },
+        button: { label: 'ボタン',   color: 'blue',    w: 16, h: 10, text: 'BUTTON' },
+        text:   { label: 'テキスト', color: 'amber',   w: 22, h: 8,  text: 'Sample Text' },
+        gauge:  { label: 'ゲージ',   color: 'emerald', w: 26, h: 6,  text: 'HP 100/100' },
+        image:  { label: '画像',     color: 'purple',  w: 12, h: 18, text: 'ICON' },
+        list:   { label: 'リスト',   color: 'cyan',    w: 24, h: 36, text: 'Item List' },
+        modal:  { label: 'モーダル', color: 'rose',    w: 44, h: 36, text: 'DIALOG / POPUP' },
       };
 
       const COLORS = [
-        { id: 'slate',   bg: 'rgba(100, 116, 139, 0.34)', border: '#94a3b8', dot: '#94a3b8', hex: '#64748b' },
-        { id: 'blue',    bg: 'rgba(59, 130, 246, 0.34)',  border: '#60a5fa', dot: '#3b82f6', hex: '#3b82f6' },
-        { id: 'emerald', bg: 'rgba(16, 185, 129, 0.34)',  border: '#34d399', dot: '#10b981', hex: '#10b981' },
-        { id: 'amber',   bg: 'rgba(245, 158, 11, 0.34)',  border: '#fbbf24', dot: '#f59e0b', hex: '#f59e0b' },
-        { id: 'rose',    bg: 'rgba(244, 63, 94, 0.34)',   border: '#fb7185', dot: '#f43f5e', hex: '#f43f5e' },
-        { id: 'purple',  bg: 'rgba(168, 85, 247, 0.34)',  border: '#c084fc', dot: '#a855f7', hex: '#a855f7' },
-        { id: 'cyan',    bg: 'rgba(6, 182, 212, 0.34)',   border: '#22d3ee', dot: '#06b6d4', hex: '#06b6d4' },
+        { id: 'slate',   bg: 'rgba(100, 116, 139, 0.34)', border: '#94a3b8', dot: '#94a3b8' },
+        { id: 'blue',    bg: 'rgba(59, 130, 246, 0.34)',  border: '#60a5fa', dot: '#3b82f6' },
+        { id: 'emerald', bg: 'rgba(16, 185, 129, 0.34)',  border: '#34d399', dot: '#10b981' },
+        { id: 'amber',   bg: 'rgba(245, 158, 11, 0.34)',  border: '#fbbf24', dot: '#f59e0b' },
+        { id: 'rose',    bg: 'rgba(244, 63, 94, 0.34)',   border: '#fb7185', dot: '#f43f5e' },
+        { id: 'purple',  bg: 'rgba(168, 85, 247, 0.34)',  border: '#c084fc', dot: '#a855f7' },
+        { id: 'cyan',    bg: 'rgba(6, 182, 212, 0.34)',   border: '#22d3ee', dot: '#06b6d4' },
       ];
 
-      const ASPECT_RATIOS = {
-        '16:9': 16 / 9,
-        '9:16': 9 / 16,
-        '4:3':  4 / 3,
-        '1:1':  1,
-      };
+      const ASPECT_RATIOS = { '16:9': 16 / 9, '9:16': 9 / 16, '4:3': 4 / 3, '1:1': 1 };
 
       const TARGET_ENV_NOTES = {
         generic: '各要素の位置とサイズ比率（%）を忠実に再現し、視認性と操作性の高いゲームUIとして実装してください。',
-        html: 'HTML/CSS/JS（単一ファイルまたはコンポーネント）で実装してください。親コンテナをアスペクト比固定の relative とし、各要素を position: absolute とパーセンテージ指定で配置してください。',
+        html: 'HTML/CSS/JSで実装してください。親コンテナをアスペクト比固定の relative とし、各要素を position: absolute とパーセンテージ指定で配置してください。',
         godot: 'Godot Engine 4.x の Control ノード構成（anchor_left/top/right/bottom をパーセンテージ比率で設定）としてシーン構成とGDScriptの雛形を提案・実装してください。',
         unity: 'Unity uGUI（Canvas Scaler: Scale With Screen Size）を前提に、各要素の RectTransform（Anchor Min / Max を比率指定）と階層構造を設計・実装してください。',
-        react: 'React + Tailwind CSS で実装してください。親要素に aspect-video 等を指定し、各要素を絶対配置（style={{ left, top, width, height }}）でレスポンシブに再現してください。',
+        react: 'React + Tailwind CSS で実装してください。親要素にアスペクト比を指定し、各要素を絶対配置（style={{ left, top, width, height }}）でレスポンシブに再現してください。',
       };
+
+      // =========================================================================
+      // 40種類の定番ジャンル・オフラインプリセット定義
+      // =========================================================================
+      const PRESETS = [
+        // --- [アクション・STG (8種)] ---
+        {
+          id: 'stg',
+          category: 'action',
+          icon: '🚀',
+          title: '縦スクロールSTG',
+          tags: 'シューティング 弾幕 アーケード 4:3',
+          aspectRatio: '4:3',
+          desc: '左プレイエリア、右サイドパネル（スコア・ハイスコア・残機・ボム・パワー表示）の王道構成。',
+          concept: '弾幕の視認性を最優先し、プレイ領域と右側の情報HUDを明確に分離した硬派なSTGレイアウト。',
+          elements: [
+            { name: 'playfield_area', type: 'panel', text: '弾幕プレイ領域', note: '自機・敵・弾幕を描画するメインフィールド（クリッピング枠）', color: 'slate', x: 2, y: 3, w: 66, h: 94, zIndex: 1, opacity: 0.7 },
+            { name: 'boss_hp_bar', type: 'gauge', text: 'BOSS HP', note: 'ボス出現時のみプレイ領域最上部に表示される体力バー', color: 'rose', x: 5, y: 5, w: 60, h: 4, zIndex: 5, opacity: 1 },
+            { name: 'hiscore_display', type: 'text', text: 'HI-SCORE 098,540,000', note: 'ハイスコア表示（右揃え・等幅フォント）', color: 'amber', x: 70, y: 5, w: 28, h: 7, zIndex: 2, opacity: 1 },
+            { name: 'score_display', type: 'text', text: 'SCORE 012,345,600', note: '現在スコア表示（加算時に軽く跳ねる演出）', color: 'amber', x: 70, y: 14, w: 28, h: 7, zIndex: 2, opacity: 1 },
+            { name: 'lives_gauge', type: 'gauge', text: 'PLAYER ★★★☆☆', note: '残機アイコン表示（星や自機アイコン横並び）', color: 'rose', x: 70, y: 26, w: 28, h: 8, zIndex: 2, opacity: 1 },
+            { name: 'bomb_gauge', type: 'gauge', text: 'BOMB ◆◆◆☆☆', note: 'ボム残数表示', color: 'emerald', x: 70, y: 36, w: 28, h: 8, zIndex: 2, opacity: 1 },
+            { name: 'power_gauge', type: 'gauge', text: 'POWER 3.45 / 4.00', note: 'ショット火力ゲージ（MAX時に点滅強調）', color: 'blue', x: 70, y: 49, w: 28, h: 7, zIndex: 2, opacity: 1 },
+            { name: 'graze_counter', type: 'text', text: 'GRAZE 428 / POINT 120', note: 'グレイズ数・点アイテム取得数カウンター', color: 'cyan', x: 70, y: 60, w: 28, h: 8, zIndex: 2, opacity: 1 },
+          ]
+        },
+        {
+          id: 'metroidvania',
+          category: 'action',
+          icon: '🗡️',
+          title: '横スクロールアクション / メトロイドヴァニア',
+          tags: '探索アクション プラットフォーム 2D 16:9',
+          aspectRatio: '16:9',
+          desc: '左上ライフ・エネルギー・所持金、右上ミニマップ、左下装備切替スロットを配置した探索アクション向けHUD。',
+          concept: '美しい2D背景アートを邪魔しない最小限の装飾。探索の要となるミニマップを右上に常時表示。',
+          elements: [
+            { name: 'life_hearts', type: 'gauge', text: '♥♥♥♥♥♡♡♡', note: '左上のライフ（ハートやマスクアイコンの横並び）', color: 'rose', x: 3, y: 4, w: 24, h: 6, zIndex: 3, opacity: 1 },
+            { name: 'energy_gauge', type: 'gauge', text: 'SOUL / MP 75%', note: 'ライフ直下のスキル・回復用エネルギーゲージ', color: 'cyan', x: 3, y: 11, w: 18, h: 4, zIndex: 3, opacity: 1 },
+            { name: 'currency_display', type: 'text', text: '🪙 1,420', note: '所持通貨・ソウル数カウンター', color: 'amber', x: 3, y: 16, w: 14, h: 5, zIndex: 3, opacity: 1 },
+            { name: 'exploration_minimap', type: 'image', text: 'ROOM MAP (探索率 42%)', note: '右上のグリッド部屋型ミニマップ（未踏破エリアを暗く表示）', color: 'blue', x: 78, y: 4, w: 19, h: 20, zIndex: 3, opacity: 0.85 },
+            { name: 'equip_switch_slot', type: 'list', text: '武器 [L] | サブ魔法 [R]', note: '左下の現在装備中の武器・アビリティ切替スロット', color: 'purple', x: 3, y: 82, w: 22, h: 14, zIndex: 4, opacity: 0.9 },
+          ]
+        },
+        {
+          id: 'survivor',
+          category: 'action',
+          icon: '🦇',
+          title: 'ヴァンサバ系サバイバー',
+          tags: 'ローグライク アクション サバイバー 16:9',
+          aspectRatio: '16:9',
+          desc: '上部全幅EXPバー、中央上タイマー＆撃破数、左上武器/パッシブアイコン枠、右上ポーズボタン。',
+          concept: '全方位から敵が迫るため、UIは極力上部エッジに薄く集約し、プレイ視野を最大限に確保。',
+          elements: [
+            { name: 'exp_gauge', type: 'gauge', text: 'EXP BAR', note: '画面最上部を横切る経験値バー（満タンでレベルアップモーダル起動）', color: 'cyan', x: 0, y: 0, w: 100, h: 4, zIndex: 5, opacity: 1 },
+            { name: 'level_badge', type: 'text', text: 'LV. 14', note: 'EXPバー右端下の現在レベル表示', color: 'amber', x: 90, y: 5, w: 8, h: 6, zIndex: 4, opacity: 1 },
+            { name: 'timer_display', type: 'text', text: '14:32', note: '上部中央の生存タイマー（大きく見やすい等幅数字）', color: 'slate', x: 42, y: 6, w: 16, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'weapon_slots_panel', type: 'list', text: '武器枠 [1][2][3][4][5][6]', note: '左上の装備中武器6スロット（レベル星表示付き）', color: 'blue', x: 2, y: 6, w: 28, h: 7, zIndex: 4, opacity: 0.9 },
+            { name: 'passive_slots_panel', type: 'list', text: 'パッシブ [1][2][3][4][5][6]', note: '武器枠の直下に並ぶパッシブアイテム6スロット', color: 'purple', x: 2, y: 14, w: 28, h: 7, zIndex: 4, opacity: 0.9 },
+            { name: 'kill_coin_counter', type: 'text', text: '💀 2,480  🪙 1,250', note: 'タイマー右隣の討伐数・獲得ゴールドカウンター', color: 'amber', x: 66, y: 6, w: 22, h: 6, zIndex: 4, opacity: 1 },
+            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上ポーズボタン', color: 'slate', x: 92, y: 13, w: 6, h: 8, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'fps',
+          category: 'action',
+          icon: '🎯',
+          title: 'FPS / TPS HUD',
+          tags: 'シューター ガンアクション バトロワ 16:9',
+          aspectRatio: '16:9',
+          desc: '上部コンパス、中央クロスヘア、左下HP/アーマー、右下武器/弾薬/スキル、右上キルログ。',
+          concept: '画面中央の視界を邪魔しない透明感重視のタクティカルHUD。照準と残弾数を直感的に把握可能。',
+          elements: [
+            { name: 'compass_bar', type: 'panel', text: 'W --- NW --- N [005] --- NE --- E', note: '上部中央の方角コンパスとピン表示', color: 'slate', x: 30, y: 2, w: 40, h: 6, zIndex: 3, opacity: 0.85 },
+            { name: 'minimap_top_left', type: 'image', text: 'RADAR / MAP', note: '左上ミニマップ（味方・発砲敵・エリア収縮表示）', color: 'cyan', x: 2, y: 3, w: 16, h: 24, zIndex: 3, opacity: 0.85 },
+            { name: 'kill_feed_top_right', type: 'list', text: 'PlayerA [AR] PlayerB\nPlayerC [SR] PlayerD', note: '右上のキルログ（数秒でフェードアウト）', color: 'rose', x: 74, y: 3, w: 24, h: 16, zIndex: 3, opacity: 0.85 },
+            { name: 'crosshair_center', type: 'image', text: '╋', note: '画面中央のレティクル/クロスヘア（命中時にヒットマーカー）', color: 'emerald', x: 47, y: 45, w: 6, h: 10, zIndex: 5, opacity: 1 },
+            { name: 'hp_armor_panel', type: 'gauge', text: '🛡️ 100  |  ✚ HP 100', note: '左下のアーマー＆体力バー', color: 'emerald', x: 2, y: 84, w: 24, h: 12, zIndex: 4, opacity: 0.9 },
+            { name: 'tactical_skills', type: 'list', text: '[Q] スキル  [E] グレネード', note: '中央下のタクティカルスキル枠', color: 'amber', x: 42, y: 86, w: 24, h: 10, zIndex: 4, opacity: 0.9 },
+            { name: 'ammo_weapon_panel', type: 'panel', text: '30 / 120  [ASSAULT RIFLE]', note: '右下のマガジン残弾数・予備弾数・装備武器アイコン', color: 'blue', x: 72, y: 82, w: 26, h: 14, zIndex: 4, opacity: 0.9 },
+          ]
+        },
+        {
+          id: 'racing',
+          category: 'action',
+          icon: '🏎️',
+          title: 'レースゲーム HUD',
+          tags: 'ドライブ レーシング スピードメーター 16:9',
+          aspectRatio: '16:9',
+          desc: '左上順位＆ラップ数、右上タイム＆ミニコース図、右下スピードメーター＆ギア、中央上通知枠。',
+          concept: '高速走行中でも一瞬で順位・ラップ・コーナー形状・速度を視認できるスポーティな配置。',
+          elements: [
+            { name: 'position_lap_panel', type: 'panel', text: '1st / 12   LAP 2/3', note: '左上の現在順位（大きく強調）とラップ数表示', color: 'amber', x: 3, y: 4, w: 24, h: 14, zIndex: 3, opacity: 0.9 },
+            { name: 'race_alert_banner', type: 'text', text: 'FINAL LAP! / WRONG WAY!', note: '中央上部に一時表示されるラップ更新・逆走警告バナー', color: 'rose', x: 32, y: 8, w: 36, h: 9, zIndex: 5, opacity: 0.95 },
+            { name: 'lap_timer_panel', type: 'panel', text: 'TIME 01:24.58\nBEST 00:41.12', note: '右上の合計タイム・ベストラップ表示（等幅フォント）', color: 'slate', x: 74, y: 4, w: 23, h: 12, zIndex: 3, opacity: 0.9 },
+            { name: 'course_minimap', type: 'image', text: 'COURSE MAP', note: '右側のコース全体図と各車両のドットマーカー', color: 'cyan', x: 80, y: 18, w: 17, h: 28, zIndex: 3, opacity: 0.85 },
+            { name: 'boost_nitro_gauge', type: 'gauge', text: 'NITRO / BOOST', note: '右下スピードメーター左隣のニトロ残量バー', color: 'blue', x: 56, y: 86, w: 18, h: 8, zIndex: 4, opacity: 0.9 },
+            { name: 'speedometer_gear', type: 'panel', text: '248 km/h  [GEAR 5]', note: '右下のタコメーター・デジタル速度計・ギア表示', color: 'emerald', x: 76, y: 74, w: 21, h: 22, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'stealth_horror',
+          category: 'action',
+          icon: '🔦',
+          title: 'ステルス・ホラー探索 HUD',
+          tags: 'ホラー ステルス サバイバル 隠密 16:9',
+          aspectRatio: '16:9',
+          desc: '中央の視認/騒音インジケーター、左下スタミナ＆懐中電灯バッテリー、右下クイックアイテム、中央下インタラクト表示。',
+          concept: '没入感を削がない極限まで抑えたミニマルHUD。暗闇でも視認できる淡い発光表現を想定。',
+          elements: [
+            { name: 'visibility_eye_indicator', type: 'image', text: '👁️ 隠密状態 (開くと発見)', note: '画面中央上の敵からの視認度・騒音インジケーター', color: 'amber', x: 45, y: 6, w: 10, h: 10, zIndex: 4, opacity: 0.85 },
+            { name: 'objective_hint', type: 'text', text: '目標: 地下室の鍵を探す', note: '左上に控えめに表示される現在の探索目標（フェード可）', color: 'slate', x: 3, y: 4, w: 26, h: 7, zIndex: 3, opacity: 0.75 },
+            { name: 'interact_prompt', type: 'text', text: '[E] 古びたドアを調べる', note: '対象物に近づいた時のみ中央下に浮かび上がる操作プロンプト', color: 'cyan', x: 38, y: 66, w: 24, h: 7, zIndex: 5, opacity: 0.95 },
+            { name: 'stamina_battery_panel', type: 'gauge', text: '🏃 スタミナ 80% | 🔦 電池 45%', note: '左下のダッシュ用スタミナと懐中電灯バッテリー残量', color: 'emerald', x: 3, y: 84, w: 26, h: 12, zIndex: 4, opacity: 0.85 },
+            { name: 'quick_item_slot', type: 'list', text: '[1] 回復薬  [2] 電池  [3] 鍵', note: '右下の所持重要アイテム・クイックスロット', color: 'rose', x: 73, y: 84, w: 24, h: 12, zIndex: 4, opacity: 0.85 },
+          ]
+        },
+        {
+          id: 'runner_2d',
+          category: 'action',
+          icon: '🏃',
+          title: '2Dランゲーム',
+          tags: 'エンドレスラン アクション ジャンプ 16:9',
+          aspectRatio: '16:9',
+          desc: '左上ライフ＆フィーバーゲージ、中央上走行距離＆コイン数、右上ポーズ、左下スライディング・右下ジャンプボタン。',
+          concept: '高速スクロール中に直感的に反応できるシンプル構成。タッチ操作にも対応しやすい左右下部ボタン配置。',
+          elements: [
+            { name: 'life_fever_panel', type: 'gauge', text: '❤️❤️❤️ | FEVER 65%', note: '左上の残機ハートとフィーバー/無敵ゲージ', color: 'rose', x: 2, y: 3, w: 26, h: 12, zIndex: 4, opacity: 0.95 },
+            { name: 'distance_coin_panel', type: 'panel', text: '1,480 m   |   🪙 325', note: '上部中央の走行距離・スコア・獲得コイン表示', color: 'amber', x: 34, y: 3, w: 32, h: 10, zIndex: 4, opacity: 0.95 },
+            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上のポーズボタン', color: 'slate', x: 92, y: 3, w: 6, h: 9, zIndex: 4, opacity: 0.95 },
+            { name: 'slide_btn', type: 'button', text: 'SLIDE [↓]', note: '左下のスライディング/しゃがみ操作ボタン', color: 'cyan', x: 3, y: 78, w: 18, h: 18, zIndex: 5, opacity: 0.85 },
+            { name: 'jump_btn', type: 'button', text: 'JUMP [Space]', note: '右下のジャンプ（2段ジャンプ対応）操作ボタン', color: 'blue', x: 79, y: 78, w: 18, h: 18, zIndex: 5, opacity: 0.85 },
+          ]
+        },
+        {
+          id: 'fishing',
+          category: 'action',
+          icon: '🎣',
+          title: '釣りミニゲーム HUD',
+          tags: '釣り ミニゲーム タイミング ゲージ 16:9',
+          aspectRatio: '16:9',
+          desc: '上部ターゲット距離/魚影バー、中央テンションゲージ＆ヒットゾーン、左下釣果/装備情報、右下リール操作ボタン。',
+          concept: 'テンションとヒットゾーンの駆け引きに集中できる明快なゲージ配置。',
+          elements: [
+            { name: 'fish_distance_bar', type: 'gauge', text: '🐟 ターゲット距離: 18m / 30m', note: '上部の魚までの残り距離＆引き寄せ進捗バー', color: 'cyan', x: 18, y: 5, w: 64, h: 8, zIndex: 3, opacity: 0.95 },
+            { name: 'tension_hit_gauge', type: 'gauge', text: 'TENSION GAUGE  [=== HIT ZONE ===]', note: '中央の糸テンションゲージ（赤ゾーン超過で糸切れ、緑ゾーン維持で巻き上げ）', color: 'emerald', x: 22, y: 44, w: 56, h: 10, zIndex: 4, opacity: 0.95 },
+            { name: 'catch_equip_panel', type: 'panel', text: '竿: カーボンロッド\nエサ: ルアー (残り12)\n本日の釣果: 5匹', note: '左下の現在の装備・エサ残数・釣果サマリー', color: 'amber', x: 3, y: 74, w: 28, h: 22, zIndex: 3, opacity: 0.9 },
+            { name: 'reel_action_btn', type: 'button', text: '長押しで巻く [REEL]', note: '右下のメインリール巻き上げアクションボタン', color: 'rose', x: 72, y: 74, w: 24, h: 22, zIndex: 4, opacity: 1 },
+          ]
+        },
+
+        // --- [RPG・カード・戦略 (8種)] ---
+        {
+          id: 'turn_rpg',
+          category: 'rpg',
+          icon: '🛡️',
+          title: 'ターン制コマンドRPG',
+          tags: 'JRPG コマンドバトル パーティ 16:9',
+          aspectRatio: '16:9',
+          desc: '上部敵ステータス＆行動順バー、中央バトルエリア、左下コマンドメニュー、右下パーティステータス。',
+          concept: 'JRPG定番のコマンド選択型バトル画面。コマンドとパーティのHP/MPが一目で分かる構造。',
+          elements: [
+            { name: 'enemy_status_bar', type: 'panel', text: 'ドラゴン Lv.30  HP 4,500/5,000', note: '上部中央のターゲット敵ステータス＆バフ表示', color: 'rose', x: 18, y: 2, w: 64, h: 9, zIndex: 3, opacity: 0.95 },
+            { name: 'turn_order_bar', type: 'list', text: '行動順: [勇]>[敵]>[魔]>[僧]', note: '右上のタイムライン・行動順アイコン列', color: 'amber', x: 84, y: 2, w: 14, h: 40, zIndex: 3, opacity: 1 },
+            { name: 'battle_stage_area', type: 'image', text: 'BATTLE STAGE AREA', note: '中央の敵グループ・エフェクト描画領域', color: 'purple', x: 16, y: 14, w: 66, h: 46, zIndex: 1, opacity: 0.75 },
+            { name: 'command_menu', type: 'list', text: '▶ たたかう\n   まほう / スキル\n   アイテム\n   ぼうぎょ', note: '左下のメインコマンド選択ウィンドウ', color: 'blue', x: 2, y: 64, w: 28, h: 33, zIndex: 4, opacity: 1 },
+            { name: 'party_status_panel', type: 'list', text: '勇者 HP120/MP40 | 魔法使い HP80/MP95 | 僧侶 HP95/MP80 | 盗賊 HP100/MP30', note: '右下のパーティ4人ステータスカード一覧', color: 'emerald', x: 32, y: 64, w: 66, h: 33, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'arpg',
+          category: 'rpg',
+          icon: '⚔️',
+          title: 'アクションRPG / ソウルライク HUD',
+          tags: 'ARPG ソウルライク ボスHP 装備スロット 16:9',
+          aspectRatio: '16:9',
+          desc: '左上HP/FP/スタミナゲージ、左下十字装備スロット（右手・左手・魔法・アイテム）、右下ソウル所持数、下部ボスHPバー。',
+          concept: '硬派なダークファンタジー向けHUD。画面中央の戦闘視界を広く保ち、ボス戦時のみ下部に巨大HPバーを表示。',
+          elements: [
+            { name: 'hp_gauge', type: 'gauge', text: 'HP (体力)', note: '左上の赤い体力ゲージ（ダメージ時に遅延減少演出）', color: 'rose', x: 3, y: 4, w: 28, h: 4, zIndex: 3, opacity: 1 },
+            { name: 'fp_gauge', type: 'gauge', text: 'FP / MP (魔力)', note: 'HP直下の青い魔力・戦技ゲージ', color: 'blue', x: 3, y: 9, w: 22, h: 3.5, zIndex: 3, opacity: 1 },
+            { name: 'stamina_gauge', type: 'gauge', text: 'STAMINA (スタミナ)', note: 'FP直下の緑のスタミナゲージ（自動回復）', color: 'emerald', x: 3, y: 13.5, w: 25, h: 3.5, zIndex: 3, opacity: 1 },
+            { name: 'equip_cross_slots', type: 'list', text: '十字装備枠 [魔法] [右手] [左手] [回復瓶 x5]', note: '左下の4方向クイック切替装備スロット', color: 'slate', x: 3, y: 68, w: 18, h: 27, zIndex: 4, opacity: 0.9 },
+            { name: 'boss_hp_bar', type: 'gauge', text: '古龍ヴァルハザード  HP 12,400 / 15,000', note: 'ボス戦時のみ画面下部中央に出現する巨大なボス体力バー', color: 'rose', x: 24, y: 84, w: 52, h: 9, zIndex: 5, opacity: 0.95 },
+            { name: 'souls_counter', type: 'panel', text: '✨ 42,850 SOULS', note: '右下の獲得経験値（ソウル/ルーン）カウンター', color: 'amber', x: 80, y: 86, w: 17, h: 8, zIndex: 4, opacity: 0.9 },
+          ]
+        },
+        {
+          id: 'card',
+          category: 'rpg',
+          icon: '🃏',
+          title: 'カード構築ローグライク',
+          tags: 'デッキ構築 スレスパ ローグライク 16:9',
+          aspectRatio: '16:9',
+          desc: '上部階層・HP・ゴールド・レリック欄、中央敵＆自キャラ、左下エナジー＆山札、中央下手札、右下捨て札＆ターン終了。',
+          concept: 'Slay the Spire系の情報整理を踏襲。手札の視認性と敵の次行動（インテント）が一目で分かる構成。',
+          elements: [
+            { name: 'top_status_bar', type: 'panel', text: 'HP 68/80 | 145G | Floor 12', note: '最上部の共通ステータスバー（HP・所持金・階層・設定）', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 3, opacity: 1 },
+            { name: 'relic_bar', type: 'list', text: 'Relics [🏺][🗡️][🛡️][💍]', note: '所持レリックアイコン横並び（ホバーでツールチップ）', color: 'amber', x: 2, y: 9, w: 70, h: 7, zIndex: 3, opacity: 1 },
+            { name: 'player_area', type: 'image', text: 'PLAYER (Block 12)', note: '左側プレイヤーキャラ＆HPバー表示領域', color: 'blue', x: 14, y: 30, w: 18, h: 30, zIndex: 2, opacity: 1 },
+            { name: 'enemy_intent_icon', type: 'text', text: '⚔️ 攻撃 18', note: '敵頭上の次ターン行動予告（インテント）', color: 'rose', x: 68, y: 20, w: 14, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'enemy_area', type: 'image', text: 'ENEMY (HP 120/150)', note: '右側エネミー＆HPバー表示領域', color: 'purple', x: 64, y: 30, w: 22, h: 30, zIndex: 2, opacity: 1 },
+            { name: 'energy_orb', type: 'text', text: '⚡ 3/3', note: '左下の現在エナジー表示（円形オーブ）', color: 'amber', x: 3, y: 68, w: 10, h: 14, zIndex: 5, opacity: 1 },
+            { name: 'draw_pile_btn', type: 'button', text: '山札 (14)', note: 'クリックで山札一覧モーダルを開く', color: 'cyan', x: 3, y: 85, w: 10, h: 12, zIndex: 4, opacity: 1 },
+            { name: 'hand_cards_area', type: 'list', text: 'HAND CARDS (5)', note: '扇状に並ぶ手札エリア（ホバーで拡大・ドラッグで使用）', color: 'blue', x: 16, y: 70, w: 68, h: 28, zIndex: 4, opacity: 1 },
+            { name: 'end_turn_btn', type: 'button', text: 'ターン終了', note: 'ターン終了ボタン', color: 'rose', x: 86, y: 70, w: 12, h: 11, zIndex: 5, opacity: 1 },
+            { name: 'discard_pile_btn', type: 'button', text: '捨て札 (6)', note: 'クリックで捨て札一覧モーダルを開く', color: 'slate', x: 87, y: 85, w: 10, h: 12, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'autobattler',
+          category: 'rpg',
+          icon: '♟️',
+          title: 'オートバトラー / タクティクス',
+          tags: 'オートチェス TFT 戦略 ショップ シナジー 16:9',
+          aspectRatio: '16:9',
+          desc: '上部ラウンド＆タイマー、左シナジー一覧、右プレイヤー順位表、下部ユニット購入ショップ＆リロール/レベルアップ。',
+          concept: '盤面配置とショップ購入を素早く往復できる構成。シナジー発動状況を左端に縦一覧で表示。',
+          elements: [
+            { name: 'top_round_timer', type: 'panel', text: 'ROUND 3-2  |  ⏱️ 00:25  |  🪙 34G (利子+3)  |  配置 6/7', note: '上部中央のラウンド進行・準備タイマー・所持金バー', color: 'amber', x: 18, y: 2, w: 64, h: 9, zIndex: 4, opacity: 0.95 },
+            { name: 'synergy_list', type: 'list', text: 'シナジー\n・戦士 (4/4)\n・魔法使い (2/3)\n・エルフ (2/2)', note: '左端の発動中シナジー・クラスボーナス縦リスト', color: 'purple', x: 2, y: 14, w: 15, h: 56, zIndex: 3, opacity: 0.9 },
+            { name: 'battle_board_area', type: 'panel', text: 'HEX / GRID BATTLE BOARD', note: '中央のユニット配置・自動戦闘盤面', color: 'slate', x: 19, y: 14, w: 62, h: 56, zIndex: 1, opacity: 0.45 },
+            { name: 'player_ranking', type: 'list', text: '順位表\n1. You (88HP)\n2. CPU_A (74HP)\n3. CPU_B (60HP)', note: '右端の全プレイヤー体力・順位リスト', color: 'rose', x: 83, y: 14, w: 15, h: 56, zIndex: 3, opacity: 0.9 },
+            { name: 'reroll_lvl_panel', type: 'panel', text: '[レベルUP 4G]\n[リロール 2G]', note: '左下の経験値購入・ショップ更新ボタン枠', color: 'blue', x: 2, y: 73, w: 18, h: 24, zIndex: 4, opacity: 0.95 },
+            { name: 'unit_shop_bar', type: 'list', text: 'ユニット購入ショップ [枠1] [枠2] [枠3] [枠4] [枠5]', note: '下部の5体ユニット購入カードスロット', color: 'emerald', x: 22, y: 73, w: 76, h: 24, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'tower_defense',
+          category: 'rpg',
+          icon: '🏰',
+          title: 'タワーディフェンス',
+          tags: 'TD 防衛 戦略 ウェーブ 16:9',
+          aspectRatio: '16:9',
+          desc: '左上ウェーブ・拠点ライフ・コスト、右上倍速/一時停止/次ウェーブ早送り、下部配置ユニットカード列＆スキル。',
+          concept: '敵の進行ルートを広く視認しながら、下部からタワーやユニットをドラッグ配置できる王道TD構成。',
+          elements: [
+            { name: 'td_status_bar', type: 'panel', text: 'WAVE 8/15  |  ❤️ 拠点 18/20  |  ⚡ コスト 45', note: '左上のウェーブ数・残存拠点耐久・配置コスト表示', color: 'amber', x: 2, y: 2, w: 46, h: 9, zIndex: 4, opacity: 0.95 },
+            { name: 'td_speed_controls', type: 'list', text: '[次WAVE呼出] [1x / 2x] [❚❚]', note: '右上の早送り・倍速・一時停止コントロール', color: 'slate', x: 70, y: 2, w: 28, h: 9, zIndex: 4, opacity: 0.95 },
+            { name: 'td_map_area', type: 'panel', text: 'TOWER DEFENSE ROUTE MAP', note: '敵の進行ルートとタワー配置マスを描画するメイン領域', color: 'slate', x: 2, y: 13, w: 96, h: 63, zIndex: 1, opacity: 0.4 },
+            { name: 'tower_deploy_dock', type: 'list', text: '配置ユニット/タワー [弓 10] [魔 15] [盾 12] [砲 25] [支援 18]', note: '下部のドラッグ配置用タワー＆ユニットカード一覧', color: 'blue', x: 2, y: 78, w: 78, h: 19, zIndex: 4, opacity: 0.95 },
+            { name: 'commander_skill_btn', type: 'button', text: '☄️ 全体スキル\n(READY)', note: '右下のクールダウン制・切り札メテオ/支援スキルボタン', color: 'rose', x: 82, y: 78, w: 16, h: 19, zIndex: 5, opacity: 1 },
+          ]
+        },
+        {
+          id: 'inventory_screen',
+          category: 'rpg',
+          icon: '🎒',
+          title: 'ハクスラ・インベントリ＆装備画面',
+          tags: '装備 インベントリ アイテム ステータス 16:9',
+          aspectRatio: '16:9',
+          desc: '上部タブ＆所持金、左キャラクター装備スロット＆ステータス詳細、右グリッドインベントリ＆ソート、下部アイテム比較ツールチップ。',
+          concept: '装備変更時のステータス増減（緑/赤）を直感的に比較できるハクスラ定番の2ペイン構成。',
+          elements: [
+            { name: 'top_nav_gold', type: 'panel', text: '[装備] [アイテム] [スキル] [マップ]    🪙 24,800 G', note: '最上部のメニュータブ切替と所持金表示', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'char_equip_slots', type: 'panel', text: 'キャラ立ち絵＆装備枠\n[頭][武器][鎧][盾][アクセ]', note: '左上のキャラクターモデルと各部位の装備スロット', color: 'purple', x: 2, y: 12, w: 42, h: 46, zIndex: 3, opacity: 0.9 },
+            { name: 'char_stats_panel', type: 'panel', text: 'ATK 245 (+18) | DEF 180 | CRIT 24% | SPD 112', note: '左下の詳細ステータス一覧（装備比較時は差分を色分け）', color: 'emerald', x: 2, y: 60, w: 42, h: 37, zIndex: 3, opacity: 0.9 },
+            { name: 'inventory_sort_bar', type: 'list', text: 'ソート: [レア度順] [入手順] [種別フィルタ]', note: '右上のインベントリ並び替え・フィルタバー', color: 'blue', x: 46, y: 12, w: 52, h: 7, zIndex: 3, opacity: 0.95 },
+            { name: 'inventory_grid', type: 'list', text: 'インベントリグリッド (8 x 5 スロット)', note: '右中央のアイテムアイコン一覧（レア度別枠色付き）', color: 'cyan', x: 46, y: 21, w: 52, h: 48, zIndex: 2, opacity: 0.9 },
+            { name: 'item_compare_tooltip', type: 'modal', text: '選択中: 炎の大剣 [Legendary] ATK+85 (現在装備と比較: +18)', note: '右下のアイテム詳細＆現在装備との比較ツールチップ枠', color: 'amber', x: 46, y: 71, w: 52, h: 26, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'dungeon_3d',
+          category: 'rpg',
+          icon: '🧭',
+          title: '3DダンジョンRPG',
+          tags: 'DRPG ウィザードリィ 一人称 迷宮 4:3',
+          aspectRatio: '4:3',
+          desc: '左上3D一人称迷宮ビュー、右上オートマッピング＆コンパス、中央下メッセージログ、最下部パーティ6人ステータス。',
+          concept: '古典的かつ機能美あふれる4:3の3DダンジョンRPG構成。迷宮・地図・ログ・パーティを1画面に集約。',
+          elements: [
+            { name: 'first_person_view', type: 'image', text: '3D FIRST-PERSON DUNGEON VIEW', note: '左上の一人称視点ダンジョン描画ウィンドウ', color: 'purple', x: 2, y: 3, w: 62, h: 52, zIndex: 2, opacity: 0.9 },
+            { name: 'compass_floor_info', type: 'panel', text: 'B3F  (X:12, Y:08)  方角: [N]', note: '右上の階層・現在座標・コンパス表示', color: 'amber', x: 66, y: 3, w: 32, h: 9, zIndex: 3, opacity: 0.95 },
+            { name: 'automap_panel', type: 'image', text: 'AUTO MAP (グリッド地図)', note: '右側の踏破済みオートマッピング領域', color: 'cyan', x: 66, y: 14, w: 32, h: 41, zIndex: 3, opacity: 0.9 },
+            { name: 'dungeon_message_log', type: 'panel', text: '目の前に鉄格子の扉がある。[調べる] [キャンプ]', note: '中央下の探索ログ・イベントテキスト・クイックコマンド枠', color: 'slate', x: 2, y: 57, w: 96, h: 14, zIndex: 3, opacity: 0.95 },
+            { name: 'party_6_status', type: 'list', text: '前衛: [戦][騎][盗]  |  後衛: [僧][魔][司] (各HP/MP/状態)', note: '最下部のパーティ最大6人ステータス一覧枠', color: 'emerald', x: 2, y: 73, w: 96, h: 24, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'board_mahjong',
+          category: 'rpg',
+          icon: '🀄',
+          title: '麻雀・ボードゲーム卓上UI',
+          tags: '麻雀 ボードゲーム テーブルゲーム 対戦 16:9',
+          aspectRatio: '16:9',
+          desc: '四方のプレイヤー情報枠、中央卓上（場風・ドラ・残り牌・捨て牌）、右下鳴き/アクションボタン、最下部手牌エリア。',
+          concept: '4人対戦テーブルゲームの標準レイアウト。卓中央の場況と自分の手牌・アクション選択を明瞭に分離。',
+          elements: [
+            { name: 'top_player_info', type: 'panel', text: '対面 (北) 25,000点', note: '画面上部の対面プレイヤー情報と手牌（裏面）', color: 'slate', x: 32, y: 2, w: 36, h: 10, zIndex: 3, opacity: 0.9 },
+            { name: 'left_player_info', type: 'panel', text: '上家 (西)\n24,000点', note: '左側のプレイヤー情報枠', color: 'slate', x: 2, y: 24, w: 14, h: 38, zIndex: 3, opacity: 0.9 },
+            { name: 'right_player_info', type: 'panel', text: '下家 (南)\n26,000点', note: '右側のプレイヤー情報枠', color: 'slate', x: 84, y: 24, w: 14, h: 38, zIndex: 3, opacity: 0.9 },
+            { name: 'center_table_area', type: 'panel', text: '東1局 0本場 | 残 42 | ドラ [發]\n（四方の捨て牌・河エリア）', note: '中央の卓上情報（局数・本場・残り枚数・捨て牌）', color: 'emerald', x: 20, y: 16, w: 60, h: 52, zIndex: 1, opacity: 0.7 },
+            { name: 'action_call_btns', type: 'list', text: '[ポン] [チー] [カン] [リーチ] [ロン] [スキップ]', note: '手牌右上にポップアップ表示される鳴き・宣言ボタン群', color: 'rose', x: 46, y: 70, w: 50, h: 10, zIndex: 5, opacity: 0.98 },
+            { name: 'my_hand_tiles', type: 'list', text: '自分 (東) 25,000点  |  手牌 13枚 + ツモ牌', note: '最下部の自分の手牌エリア（クリックで打牌）', color: 'blue', x: 10, y: 82, w: 80, h: 16, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+
+        // --- [音ゲー・格闘・パズル (8種)] ---
+        {
+          id: 'rhythm',
+          category: 'rhythm',
+          icon: '🎵',
+          title: '音ゲー・レーン落下型',
+          tags: '音ゲー リズム ノーツ 16:9',
+          aspectRatio: '16:9',
+          desc: '中央レーン＆判定ライン、左上楽曲情報＆ライフ、右上スコア＆達成率、中央上コンボ表示。',
+          concept: 'ノーツの視認性を妨げない高コントラスト設計。判定文字とコンボを視線移動の少ない中央付近に集約。',
+          elements: [
+            { name: 'lane_area', type: 'panel', text: '4/6-KEY NOTES LANE', note: 'ノーツが降ってくる中央レーン背景（半透明ブラック）', color: 'slate', x: 30, y: 12, w: 40, h: 86, zIndex: 1, opacity: 0.85 },
+            { name: 'judge_line', type: 'gauge', text: 'JUDGE LINE', note: 'ノーツのタイミング判定ライン（押下時にレーンごとに発光）', color: 'cyan', x: 30, y: 82, w: 40, h: 4, zIndex: 4, opacity: 1 },
+            { name: 'combo_display', type: 'text', text: '342 COMBO', note: 'レーン中央上のコンボ数表示（更新ごとにバウンス）', color: 'amber', x: 38, y: 24, w: 24, h: 12, zIndex: 5, opacity: 1 },
+            { name: 'judge_text', type: 'text', text: 'PERFECT!', note: '判定結果テキスト（PERFECT/GREAT/GOOD/MISS）', color: 'rose', x: 40, y: 68, w: 20, h: 8, zIndex: 5, opacity: 1 },
+            { name: 'song_life_panel', type: 'panel', text: '♪ Song Title [EXPERT]\nLIFE ████████░░ 80%', note: '左上の楽曲情報とライフゲージ', color: 'emerald', x: 2, y: 3, w: 26, h: 15, zIndex: 3, opacity: 0.95 },
+            { name: 'score_rate_panel', type: 'panel', text: 'SCORE 0,948,200\n98.45% (S+)', note: '右上の現在スコアと達成率・ランク表示', color: 'blue', x: 72, y: 3, w: 20, h: 15, zIndex: 3, opacity: 0.95 },
+            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上ポーズボタン', color: 'slate', x: 93, y: 3, w: 5, h: 9, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'fighting',
+          category: 'rhythm',
+          icon: '🥊',
+          title: '2D格闘ゲーム',
+          tags: '格ゲー 対戦 1P 2P 16:9',
+          aspectRatio: '16:9',
+          desc: '上部1P/2P体力ゲージ＆タイマー＆ラウンド表示、左下/右下超必殺技ゲージ、中央上コンボ/KO表示。',
+          concept: '対戦格闘のスタンダード。中央から左右へ減る体力バーと、下部の超必殺技ゲージで視認性を統一。',
+          elements: [
+            { name: 'p1_hp_gauge', type: 'gauge', text: '1P HP (右→左へ減少)', note: '1P側体力ゲージ（中央から左に向かって減少）', color: 'emerald', x: 4, y: 4, w: 40, h: 7, zIndex: 3, opacity: 1 },
+            { name: 'match_timer', type: 'text', text: '99', note: '上部中央のカウントダウンタイマー', color: 'amber', x: 46, y: 3, w: 8, h: 11, zIndex: 4, opacity: 1 },
+            { name: 'p2_hp_gauge', type: 'gauge', text: '2P HP (左→右へ減少)', note: '2P側体力ゲージ（中央から右に向かって減少）', color: 'emerald', x: 56, y: 4, w: 40, h: 7, zIndex: 3, opacity: 1 },
+            { name: 'p1_rounds', type: 'text', text: '● ○ (1P)', note: '1Pラウンド勝利数マーカー', color: 'amber', x: 30, y: 12, w: 14, h: 5, zIndex: 3, opacity: 1 },
+            { name: 'p2_rounds', type: 'text', text: '(2P) ○ ○', note: '2Pラウンド勝利数マーカー', color: 'amber', x: 56, y: 12, w: 14, h: 5, zIndex: 3, opacity: 1 },
+            { name: 'center_ko_combo', type: 'text', text: '12 HITS! / K.O.!', note: 'コンボ数やROUND1・KOなどの演出テキスト表示枠', color: 'rose', x: 32, y: 22, w: 36, h: 12, zIndex: 5, opacity: 1 },
+            { name: 'p1_super_gauge', type: 'gauge', text: '1P SUPER [MAX]', note: '左下1P側必殺技ゲージ（ストック数表示付き）', color: 'blue', x: 4, y: 88, w: 36, h: 7, zIndex: 3, opacity: 1 },
+            { name: 'p2_super_gauge', type: 'gauge', text: '[LV.2] 2P SUPER', note: '右下2P側必殺技ゲージ', color: 'cyan', x: 60, y: 88, w: 36, h: 7, zIndex: 3, opacity: 1 },
+          ]
+        },
+        {
+          id: 'falling_puzzle',
+          category: 'rhythm',
+          icon: '🧱',
+          title: '落ち物パズル',
+          tags: 'テトリス ぷよぷよ パズル 16:9',
+          aspectRatio: '16:9',
+          desc: '中央プレイフィールド、左HOLD枠＆スコア/レベル、右NEXT枠＆連鎖・おじゃまゲージ。',
+          concept: '盤面への集中を保つシンメトリー配置。次に落ちるブロック（NEXT）とHOLDを視線移動の少ない左右上部に配置。',
+          elements: [
+            { name: 'hold_box', type: 'panel', text: 'HOLD', note: '左上のホールドブロック保持枠', color: 'cyan', x: 16, y: 8, w: 14, h: 20, zIndex: 3, opacity: 0.95 },
+            { name: 'score_level_panel', type: 'panel', text: 'SCORE\n0048,200\n\nLEVEL 8\nLINES 64', note: '左側のスコア・現在レベル・消去ライン数パネル', color: 'amber', x: 12, y: 34, w: 18, h: 36, zIndex: 3, opacity: 0.9 },
+            { name: 'puzzle_field', type: 'panel', text: 'PLAY FIELD (10 x 20)', note: '中央のメイン落ち物パズル盤面（グリッド表示）', color: 'slate', x: 34, y: 6, w: 32, h: 88, zIndex: 2, opacity: 0.9 },
+            { name: 'next_queue_panel', type: 'list', text: 'NEXT\n[1]\n[2]\n[3]', note: '右上の次ブロック（NEXT）予告リスト', color: 'blue', x: 70, y: 8, w: 14, h: 42, zIndex: 3, opacity: 0.95 },
+            { name: 'chain_garbage_gauge', type: 'gauge', text: '連鎖 / おじゃま予告', note: '右下の連鎖数表示またはおじゃまブロック予告ゲージ', color: 'rose', x: 70, y: 54, w: 18, h: 24, zIndex: 3, opacity: 0.9 },
+          ]
+        },
+        {
+          id: 'match3',
+          category: 'rhythm',
+          icon: '💎',
+          title: 'マッチ3パズル',
+          tags: 'パズル スマホ 縦画面 9:16',
+          aspectRatio: '9:16',
+          desc: '上部クリア目標・残り手数・スコア、中央パズル盤面、下部ブースターアイテムスロット＆設定。',
+          concept: 'スマホ片手プレイに最適化した縦長レイアウト。残り手数と目標アイテムを最上部で常に確認可能。',
+          elements: [
+            { name: 'top_goal_moves_bar', type: 'panel', text: '目標: 💎x15 🍀x10 | 残り 18手 | SCORE 12,400', note: '上部のステージ目標アイコン・残りターン数・スコアバー', color: 'amber', x: 4, y: 3, w: 92, h: 14, zIndex: 3, opacity: 0.95 },
+            { name: 'match3_board', type: 'panel', text: 'MATCH-3 GRID BOARD (8 x 8)', note: '中央の正方形パズル盤面（スワイプでピース入れ替え）', color: 'purple', x: 4, y: 20, w: 92, h: 54, zIndex: 2, opacity: 0.9 },
+            { name: 'booster_slots', type: 'list', text: '[🔨ハンマー] [💣ボム] [🌈レインボー] [🔀シャッフル]', note: '下部の特殊ブースターアイテム4枠（残数バッジ付き）', color: 'cyan', x: 4, y: 77, w: 92, h: 11, zIndex: 4, opacity: 0.95 },
+            { name: 'bottom_settings_bar', type: 'panel', text: '[⚙️ 設定]   STAGE 42   [💡 ヒント]', note: '最下部の設定・ヒントボタンバー', color: 'slate', x: 4, y: 90, w: 92, h: 7, zIndex: 4, opacity: 0.9 },
+          ]
+        },
+        {
+          id: 'physics_merge',
+          category: 'rhythm',
+          icon: '🍉',
+          title: '物理マージパズル',
+          tags: 'スイカゲーム 物理 パズル マージ 9:16',
+          aspectRatio: '9:16',
+          desc: '左上スコア＆ハイスコア、右上NEXT球体枠、中央落下ボックス（デッドライン付き）、下部進化チャート。',
+          concept: 'スイカゲーム系の物理演算マージパズル向け縦画面構成。進化の順番を常に下部に表示して直感性を確保。',
+          elements: [
+            { name: 'score_best_panel', type: 'panel', text: 'SCORE: 2,480\nBEST: 3,120', note: '左上の現在スコアと自己ベスト表示', color: 'amber', x: 4, y: 3, w: 50, h: 12, zIndex: 3, opacity: 0.95 },
+            { name: 'next_ball_box', type: 'panel', text: 'NEXT\n(🍒)', note: '右上の次に落下させるオブジェクト予告枠', color: 'cyan', x: 64, y: 3, w: 32, h: 12, zIndex: 3, opacity: 0.95 },
+            { name: 'drop_aim_guide', type: 'text', text: '▼ ドロップ位置（左右ドラッグで移動）', note: '箱の真上に表示される落下カーソルと垂直ガイド線', color: 'rose', x: 10, y: 17, w: 80, h: 6, zIndex: 4, opacity: 0.9 },
+            { name: 'physics_container_box', type: 'panel', text: 'PHYSICS MERGE BOX\n--- ここまで超えるとGAME OVER ---', note: '中央の物理演算コンテナ（上部に点線のデッドライン）', color: 'slate', x: 6, y: 24, w: 88, h: 58, zIndex: 2, opacity: 0.85 },
+            { name: 'evolution_ring_chart', type: 'list', text: '進化順: 🍒→🍓→🍇→🍊→🍎→🍐→🍑→🍍→🍈→🍉', note: '最下部の合成進化チャート一覧', color: 'emerald', x: 4, y: 85, w: 92, h: 12, zIndex: 3, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'quiz_trivia',
+          category: 'rhythm',
+          icon: '❓',
+          title: 'クイズ・トリビアゲーム',
+          tags: 'クイズ 4択 トリビア 早押し 16:9',
+          aspectRatio: '16:9',
+          desc: '上部問題数・スコア・制限時間バー、中央問題文＆画像パネル、下部4択回答ボタン（2x2グリッド）。',
+          concept: '問題文の可読性と4択ボタンの押しやすさを最優先した王道クイズ番組風レイアウト。',
+          elements: [
+            { name: 'quiz_header_bar', type: 'panel', text: 'Q 5 / 10  |  ジャンル: 科学  |  SCORE: 4,200  |  ❤️❤️❤️', note: '最上部の問題番号・ジャンル・スコア・残機バー', color: 'slate', x: 4, y: 3, w: 92, h: 9, zIndex: 3, opacity: 0.95 },
+            { name: 'time_limit_bar', type: 'gauge', text: '残り時間 12.4 秒', note: 'ヘッダー直下のカウントダウン制限時間バー', color: 'rose', x: 4, y: 14, w: 92, h: 4, zIndex: 4, opacity: 1 },
+            { name: 'question_panel', type: 'panel', text: 'ここに問題文が表示されます。画像付き問題の場合は左にサムネイルを配置します。', note: '中央の大きく見やすい問題文表示カード', color: 'purple', x: 8, y: 21, w: 84, h: 32, zIndex: 2, opacity: 0.95 },
+            { name: 'choice_btn_1', type: 'button', text: 'A. 選択肢1のテキスト', note: '左上選択肢ボタン（正解で緑、不正解で赤に変化）', color: 'blue', x: 8, y: 57, w: 40, h: 16, zIndex: 4, opacity: 1 },
+            { name: 'choice_btn_2', type: 'button', text: 'B. 選択肢2のテキスト', note: '右上選択肢ボタン', color: 'blue', x: 52, y: 57, w: 40, h: 16, zIndex: 4, opacity: 1 },
+            { name: 'choice_btn_3', type: 'button', text: 'C. 選択肢3のテキスト', note: '左下選択肢ボタン', color: 'blue', x: 8, y: 77, w: 40, h: 16, zIndex: 4, opacity: 1 },
+            { name: 'choice_btn_4', type: 'button', text: 'D. 選択肢4のテキスト', note: '右下選択肢ボタン', color: 'blue', x: 52, y: 77, w: 40, h: 16, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'typing_game',
+          category: 'rhythm',
+          icon: '⌨️',
+          title: 'タイピングゲーム',
+          tags: 'タイピング 文字入力 スピード WPM 16:9',
+          aspectRatio: '16:9',
+          desc: '上部残り時間・WPM・正確率、中央お題ワード＆ローマ字入力ガイド、下部ミス演出・仮想キーボードガイド。',
+          concept: '視線を中央のお題とローマ字ガイドに一点集中させ、入力済み文字をリアルタイムで色替えする構成。',
+          elements: [
+            { name: 'typing_stats_bar', type: 'panel', text: '⏱️ 45.2s  |  SCORE: 8,400  |  WPM: 320  |  正確率: 98.2%', note: '上部のタイム・スコア・タイピング速度・正確率バー', color: 'amber', x: 6, y: 4, w: 88, h: 10, zIndex: 3, opacity: 0.95 },
+            { name: 'combo_meter', type: 'gauge', text: 'COMBO 48 (MAX FEVER!)', note: '連続ノーミス入力コンボゲージ', color: 'emerald', x: 20, y: 17, w: 60, h: 5, zIndex: 3, opacity: 0.95 },
+            { name: 'prompt_word_box', type: 'panel', text: '超弩級のゴージャスお嬢様\n[choudokyuu no go-jasu ojousama]', note: '中央のお題（漢字かな）と下段のローマ字ガイド（入力済みは薄色/緑）', color: 'blue', x: 10, y: 26, w: 80, h: 34, zIndex: 4, opacity: 0.95 },
+            { name: 'virtual_keyboard_guide', type: 'list', text: '[Q][W][E][R][T][Y][U][I][O][P] ... 次に押すキーをハイライト', note: '下部の仮想キーボード＆指ガイド（初心者モードで表示切替可）', color: 'slate', x: 14, y: 65, w: 72, h: 28, zIndex: 2, opacity: 0.85 },
+          ]
+        },
+        {
+          id: 'escape_room',
+          category: 'rhythm',
+          icon: '🔑',
+          title: '脱出ゲーム・ポイント＆クリック',
+          tags: '脱出ゲーム 謎解き 探索 アドベンチャー 16:9',
+          aspectRatio: '16:9',
+          desc: '中央部屋ビュー＋左右/下視点移動矢印、右サイド所持アイテム欄＆拡大調査ボタン、左上メモ/ヒントボタン。',
+          concept: '部屋の細部をクリック探索しやすい広いメインビューと、アイテムの選択・組み合わせが直感的な右ドック。',
+          elements: [
+            { name: 'room_main_view', type: 'image', text: 'ROOM VIEWPORT (クリックで調査・拡大)', note: '部屋や謎解きギミックを描画するメイン領域', color: 'slate', x: 2, y: 2, w: 78, h: 96, zIndex: 1, opacity: 0.7 },
+            { name: 'hint_memo_btns', type: 'list', text: '[💡 ヒント] [📝 メモ] [⚙️]', note: '左上のヒント・手書きメモ・設定ボタン', color: 'amber', x: 4, y: 4, w: 22, h: 8, zIndex: 4, opacity: 0.95 },
+            { name: 'nav_arrow_left', type: 'button', text: '◀', note: '左の壁へ視点移動する半透明矢印ボタン', color: 'cyan', x: 3, y: 42, w: 6, h: 16, zIndex: 4, opacity: 0.8 },
+            { name: 'nav_arrow_right', type: 'button', text: '▶', note: '右の壁へ視点移動する半透明矢印ボタン', color: 'cyan', x: 73, y: 42, w: 6, h: 16, zIndex: 4, opacity: 0.8 },
+            { name: 'nav_arrow_back', type: 'button', text: '▼ 戻る', note: '拡大画面から元の視点へ戻る下部矢印ボタン', color: 'cyan', x: 34, y: 88, w: 14, h: 8, zIndex: 4, opacity: 0.85 },
+            { name: 'item_inventory_dock', type: 'list', text: '所持アイテム\n[🔑 古い鍵]\n[🔋 電池]\n[📄 暗号メモ]\n[🔍 拡大調査]', note: '右サイドの所持アイテム一覧（選択して使用・ダブルクリックで拡大）', color: 'purple', x: 82, y: 2, w: 16, h: 96, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+
+        // --- [放置・SLG・ADV・スマホ (8種)] ---
+        {
+          id: 'idle',
+          category: 'sim',
+          icon: '💰',
+          title: '放置クリッカー',
+          tags: '放置ゲー クリッカー インクリメンタル 16:9',
+          aspectRatio: '16:9',
+          desc: '上部通貨・秒間生産量、左クリック対象＆演出エリア、右アップグレード/施設購入リスト、下部実績・転生タブ。',
+          concept: '数値の増加が気持ちよく見えるレイアウト。右ペインの施設リストを見ながら連打・放置が可能。',
+          elements: [
+            { name: 'top_currency_bar', type: 'panel', text: '🍪 1.24M (+45.2K/s) | 💎 120', note: '最上部のメイン通貨・毎秒生産量・プレミアム通貨表示', color: 'amber', x: 0, y: 0, w: 100, h: 10, zIndex: 3, opacity: 1 },
+            { name: 'main_click_target', type: 'button', text: 'CLICK TARGET!', note: '左側の巨大クリック対象（押下時に縮小バウンス＆+数値フロート演出）', color: 'rose', x: 6, y: 18, w: 34, h: 46, zIndex: 2, opacity: 1 },
+            { name: 'dps_stats_panel', type: 'panel', text: 'Click: +250 | Auto: 45.2K/s | x2.5', note: 'クリック単価・自動生産量・倍率ボーナスのサマリー', color: 'slate', x: 4, y: 68, w: 38, h: 16, zIndex: 2, opacity: 1 },
+            { name: 'upgrade_list_panel', type: 'list', text: 'アップグレード / 施設購入リスト (スクロール)', note: '右側の購入リスト（購入可能は明るく、資金不足はグレーアウト）', color: 'cyan', x: 46, y: 13, w: 52, h: 72, zIndex: 2, opacity: 1 },
+            { name: 'bottom_prestige_tabs', type: 'panel', text: '施設 | 強化 | 実績 | 転生 (Prestige) | 設定', note: '画面下部の機能・実績・転生切替タブバー', color: 'blue', x: 0, y: 88, w: 100, h: 12, zIndex: 3, opacity: 1 },
+          ]
+        },
+        {
+          id: 'slg',
+          category: 'sim',
+          icon: '🏙️',
+          title: '経営・街づくりSLG',
+          tags: 'シミュレーション 都市開発 建築 16:9',
+          aspectRatio: '16:9',
+          desc: '上部資源バー（資金・資材・人口・日付/速度）、左通知/タスク一覧、下部建築カテゴリ＆メニュー、右下ミニマップ。',
+          concept: 'マップ操作とデータ閲覧を両立するSLG標準レイアウト。左にタスク、下に建築バーを集約。',
+          elements: [
+            { name: 'top_resource_bar', type: 'panel', text: '💰 45,200 | 🪵 320 | 👥 1,240 | 2026/04 [❚❚][▶][▶▶]', note: '最上部の資金・資材・人口・日付・再生速度バー', color: 'amber', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'task_notification_list', type: 'list', text: '📋 タスク・通知\n・住宅を3軒建てる\n・電力不足の警告', note: '左側の進行中ミッション・イベント通知リスト', color: 'emerald', x: 1, y: 11, w: 20, h: 42, zIndex: 3, opacity: 0.9 },
+            { name: 'map_viewport', type: 'panel', text: 'CITY / MAP VIEWPORT', note: 'ドラッグ＆ズーム可能な街づくりメインマップ領域', color: 'slate', x: 22, y: 10, w: 76, h: 72, zIndex: 1, opacity: 0.35 },
+            { name: 'minimap', type: 'image', text: 'WORLD MAP', note: '右下の全体ミニマップ', color: 'cyan', x: 78, y: 62, w: 20, h: 20, zIndex: 3, opacity: 0.95 },
+            { name: 'bottom_build_toolbar', type: 'list', text: '[道路] [住宅] [商業] [工業] [インフラ] [撤去]', note: '下部固定の建築カテゴリ＆施設選択ツールバー', color: 'blue', x: 0, y: 85, w: 100, h: 15, zIndex: 5, opacity: 1 },
+          ]
+        },
+        {
+          id: 'farming_life',
+          category: 'sim',
+          icon: '🌾',
+          title: '農業・スローライフ HUD',
+          tags: '牧場 農業 スローライフ クラフト 16:9',
+          aspectRatio: '16:9',
+          desc: '右上時計・季節・天候・所持金、右下体力/スタミナバー、下部中央10スロットホットバー、左上クエスト通知。',
+          concept: '温かみのある牧場・農業ゲーム標準UI。画面中央の畑作業を邪魔せず、道具切替ホットバーを下部に配置。',
+          elements: [
+            { name: 'quest_tracker', type: 'panel', text: '📌 カブを10個収穫する (4/10)', note: '左上の進行中クエスト・依頼メモ', color: 'emerald', x: 2, y: 3, w: 24, h: 9, zIndex: 3, opacity: 0.85 },
+            { name: 'clock_weather_gold', type: 'panel', text: '🌸 春 14日 (晴れ)\nAM 10:20  |  💰 3,450 G', note: '右上の季節・日付・天候アイコン・時刻・所持金ウィジェット', color: 'amber', x: 76, y: 3, w: 22, h: 17, zIndex: 4, opacity: 0.95 },
+            { name: 'hotbar_slots', type: 'list', text: '道具ホットバー [1:クワ][2:ジョウロ][3:斧][4:種][5][6][7][8][9][0]', note: '下部中央のツール・アイテム切替ホットバー（ホイールまたは数字キー）', color: 'blue', x: 18, y: 84, w: 64, h: 13, zIndex: 4, opacity: 0.95 },
+            { name: 'energy_hp_bars', type: 'gauge', text: '⚡ 体力\n85%', note: '右下の縦型エネルギー（スタミナ）＆HPゲージ', color: 'emerald', x: 92, y: 66, w: 6, h: 30, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'adv',
+          category: 'sim',
+          icon: '📖',
+          title: 'ノベル / ADV',
+          tags: 'アドベンチャー ギャルゲー 会話 16:9',
+          aspectRatio: '16:9',
+          desc: '中央立ち絵エリア、下部名前枠＆メッセージウィンドウ、右下オート/スキップ/バックログ/セーブボタン。',
+          concept: '立ち絵と背景の演出を最大限に活かし、下部のテキスト枠とシステムボタンを読みやすく整理。',
+          elements: [
+            { name: 'chara_standing_area', type: 'image', text: 'キャラクター立ち絵エリア', note: '中央のキャラクター立ち絵表示領域（表情差分・スライド演出）', color: 'purple', x: 28, y: 8, w: 44, h: 66, zIndex: 2, opacity: 0.85 },
+            { name: 'speaker_name_tag', type: 'panel', text: 'キャラクター名', note: 'メッセージ枠の左上に重なる話者名プレート', color: 'amber', x: 8, y: 64, w: 20, h: 7, zIndex: 4, opacity: 1 },
+            { name: 'dialogue_box', type: 'panel', text: 'ここに会話テキストが1文字ずつタイプライター表示されます...', note: '半透明ダークのメッセージウィンドウ（クリックで次へ進む）', color: 'slate', x: 8, y: 71, w: 84, h: 23, zIndex: 3, opacity: 0.95 },
+            { name: 'quick_menu_bar', type: 'list', text: 'AUTO | SKIP | LOG | SAVE | LOAD', note: 'メッセージ枠右下に並ぶシステム操作ボタン群', color: 'blue', x: 56, y: 89, w: 35, h: 5, zIndex: 5, opacity: 1 },
+          ]
+        },
+        {
+          id: 'court_mystery',
+          category: 'sim',
+          icon: '⚖️',
+          title: '推理・法廷尋問ADV',
+          tags: '推理 法廷 尋問 証拠 逆転 16:9',
+          aspectRatio: '16:9',
+          desc: '左上ペナルティゲージ、右上証拠品ファイルボタン、中央証人立ち絵、下部証言ウィンドウ＆「ゆさぶる」「つきつける」ボタン。',
+          concept: '証言の矛盾を突く尋問パート専用UI。アクションボタンを視認性高く配置し、緊張感を演出。',
+          elements: [
+            { name: 'penalty_gauge', type: 'gauge', text: '信用度 / ペナルティ ★★★★★', note: '左上の誤答ペナルティゲージ（0になると有罪/ゲームオーバー）', color: 'rose', x: 2, y: 3, w: 28, h: 8, zIndex: 4, opacity: 0.95 },
+            { name: 'evidence_record_btn', type: 'button', text: '📂 証拠品・人物ファイル', note: '右上の証拠品一覧モーダルを開くボタン', color: 'amber', x: 74, y: 3, w: 24, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'witness_stage', type: 'image', text: '証人立ち絵＆法廷背景', note: '中央の証人キャラクター表示領域（汗・動揺エフェクト対応）', color: 'purple', x: 24, y: 12, w: 52, h: 54, zIndex: 1, opacity: 0.85 },
+            { name: 'btn_press', type: 'button', text: '◀ ゆさぶる', note: '左下の証言を掘り下げるボタン', color: 'cyan', x: 4, y: 60, w: 18, h: 10, zIndex: 5, opacity: 1 },
+            { name: 'btn_present', type: 'button', text: 'つきつける！ ▶', note: '右下の証拠品を突きつけて矛盾を指摘するボタン', color: 'rose', x: 78, y: 60, w: 18, h: 10, zIndex: 5, opacity: 1 },
+            { name: 'testimony_box', type: 'panel', text: '証言 [3/5]: 「あの夜、私は確かに時計台の鐘が鳴るのを聞いたんです！」', note: '下部の証言テキスト枠（左右クリックで前後の証言へ移動）', color: 'slate', x: 4, y: 72, w: 92, h: 24, zIndex: 3, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'inspection_desk',
+          category: 'sim',
+          icon: '📋',
+          title: '審査・検品パズル（窓口業務系）',
+          tags: '検品 審査 窓口 入国審査 書類 16:9',
+          aspectRatio: '16:9',
+          desc: '左上窓口（申請者＆会話）、右下作業デスク（書類・物品の拡大検品エリア）、右上ルールブック、左下承認/却下スタンプ。',
+          concept: 'Papers, Please系の窓口審査レイアウト。左の申請者情報と右のデスク上の書類・ルールを見比べやすい2分割構造。',
+          elements: [
+            { name: 'top_day_quota_bar', type: 'panel', text: 'DAY 4  |  ⏱️ 14:30  |  ノルマ: 6/10  |  所持金: 120G  |  警告: 0/3', note: '最上部の日数・業務時間・ノルマ・ミス警告バー', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'booth_applicant_view', type: 'image', text: '窓口ブース（申請者・外見・会話吹出）', note: '左上の申請者表示＆会話ウィンドウ', color: 'purple', x: 2, y: 11, w: 34, h: 52, zIndex: 2, opacity: 0.9 },
+            { name: 'stamp_action_dock', type: 'panel', text: '[🟢 承認 (APPROVE)]   [🔴 却下 (DENY)]', note: '左下の承認・却下スタンプおよび呼び出しベル枠', color: 'rose', x: 2, y: 66, w: 34, h: 31, zIndex: 4, opacity: 0.95 },
+            { name: 'inspection_desk_area', type: 'panel', text: '検品作業デスク（書類・提出物をドラッグして並べて照合）', note: '右側の広いデスク領域（書類・検品ツールを自由に配置）', color: 'amber', x: 38, y: 11, w: 60, h: 66, zIndex: 1, opacity: 0.85 },
+            { name: 'tools_rulebook_bar', type: 'list', text: '[📖 ルールブック] [🔍 拡大鏡] [⚖️ 秤] [✨ 魔力スキャン]', note: '右下の検品ツール・マニュアル呼び出しドック', color: 'cyan', x: 38, y: 80, w: 60, h: 17, zIndex: 4, opacity: 0.95 },
+          ]
+        },
+        {
+          id: 'mobile_rpg_home',
+          category: 'sim',
+          icon: '📱',
+          title: 'スマホ縦画面RPGホーム',
+          tags: 'モバイル ソシャゲ ホーム画面 縦持ち 9:16',
+          aspectRatio: '9:16',
+          desc: '上部ランク・スタミナ・課金石、中央看板キャラ＆吹き出し、右側お知らせ/ミッション/プレゼント、右下出撃ボタン、最下部ナビ。',
+          concept: '片手操作に最適化したソシャゲ定番の縦画面ホームUI。出撃ボタンと下部ナビを親指圏内に配置。',
+          elements: [
+            { name: 'top_player_bar', type: 'panel', text: 'Rank 45 | ⚡ 112/140 | 💎 3,450 | 💰 120K', note: '最上部のプレイヤーランク・スタミナ・石・所持金バー', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'banner_carousel', type: 'image', text: '開催中イベントバナー', note: '左上のスライド式イベント告知バナー', color: 'amber', x: 3, y: 10, w: 46, h: 10, zIndex: 3, opacity: 0.95 },
+            { name: 'right_icon_menu', type: 'list', text: '🎁BOX\n📋任務\n📢告知\n⚙️設定', note: '右端縦並びのクイックアイコン群（未読赤バッジ付き）', color: 'cyan', x: 82, y: 10, w: 15, h: 36, zIndex: 4, opacity: 0.9 },
+            { name: 'main_chara_visual', type: 'image', text: '看板キャラクター立ち絵 (タップでボイス)', note: '中央のお気に入りキャラクター立ち絵＆セリフ吹き出し', color: 'purple', x: 10, y: 22, w: 70, h: 48, zIndex: 2, opacity: 0.85 },
+            { name: 'quest_start_btn', type: 'button', text: '⚔️ クエスト出撃', note: '右下の最も目立つメイン出撃ボタン', color: 'rose', x: 54, y: 74, w: 42, h: 12, zIndex: 5, opacity: 1 },
+            { name: 'bottom_nav_bar', type: 'panel', text: 'ホーム | 編成 | 強化 | ガチャ | ショップ', note: '最下部の5タブ・グローバルナビゲーションバー', color: 'blue', x: 0, y: 89, w: 100, h: 11, zIndex: 5, opacity: 1 },
+          ]
+        },
+        {
+          id: 'mobile_gacha',
+          category: 'sim',
+          icon: '🌠',
+          title: 'スマホ縦画面ガチャ・召喚画面',
+          tags: 'ガチャ 召喚 ソシャゲ モバイル 9:16',
+          aspectRatio: '9:16',
+          desc: '上部所持石＆ガチャ種別タブ、中央ピックアップ演出バナー、提供割合/天井交換ゲージ、下部1回/10連召喚ボタン。',
+          concept: 'ピックアップキャラの魅力を最大化し、天井（交換ポイント）と10連ボタンを分かりやすく配置。',
+          elements: [
+            { name: 'gacha_top_bar', type: 'panel', text: '[◀ 戻る]   召喚・ガチャ   |  💎 6,200  🎟️ 12', note: '最上部の戻るボタン・所持石・ガチャチケット数', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'gacha_banner_tabs', type: 'list', text: '[限定PU] [恒常] [武器] [フレンド]', note: 'ヘッダー直下のガチャ筐体切替タブ', color: 'blue', x: 2, y: 9, w: 96, h: 7, zIndex: 4, opacity: 0.95 },
+            { name: 'pickup_visual_area', type: 'image', text: '★5 限定キャラ PICK UP!!\n（アニメーション演出エリア）', note: '中央の大きく華やかなピックアップバナー＆キャラ紹介', color: 'purple', x: 3, y: 18, w: 94, h: 44, zIndex: 2, opacity: 0.9 },
+            { name: 'pity_rate_bar', type: 'gauge', text: '天井交換Pt: 140 / 200  |  [提供割合]', note: 'バナー下の天井カウントゲージと提供割合モーダルボタン', color: 'amber', x: 4, y: 64, w: 92, h: 8, zIndex: 3, opacity: 0.95 },
+            { name: 'btn_pull_1', type: 'button', text: '1回召喚\n(💎 300)', note: '左下の単発ガチャボタン', color: 'cyan', x: 4, y: 74, w: 44, h: 12, zIndex: 5, opacity: 1 },
+            { name: 'btn_pull_10', type: 'button', text: '10回召喚 (SR以上確定)\n(💎 3,000)', note: '右下の10連ガチャメインボタン（光沢強調）', color: 'rose', x: 52, y: 74, w: 44, h: 12, zIndex: 5, opacity: 1 },
+            { name: 'bottom_nav_bar', type: 'panel', text: 'ホーム | 編成 | 強化 | ガチャ | ショップ', note: '最下部のナビゲーションバー', color: 'blue', x: 0, y: 89, w: 100, h: 11, zIndex: 5, opacity: 1 },
+          ]
+        },
+
+        // --- [システム・メタ画面 (8種)] ---
+        {
+          id: 'title_screen',
+          category: 'system',
+          icon: '✨',
+          title: 'タイトル画面',
+          tags: 'タイトル スタート画面 メニュー システム 16:9',
+          aspectRatio: '16:9',
+          desc: '中央上ゲームロゴ枠、中央下メニューボタン群（NEW GAME / CONTINUE / OPTION / EXIT）、左下バージョン、右下コピーライト。',
+          concept: 'ゲームの顔となる王道タイトル画面。背景アートを活かしつつボタンの視認性とフォーカス演出を重視。',
+          elements: [
+            { name: 'game_logo_area', type: 'image', text: 'GAME TITLE LOGO', note: '中央上部のタイトルロゴ画像枠（軽く浮遊するアニメーション）', color: 'purple', x: 22, y: 12, w: 56, h: 28, zIndex: 3, opacity: 0.95 },
+            { name: 'btn_new_game', type: 'button', text: 'NEW GAME', note: '新規プレイ開始ボタン（初期フォーカス）', color: 'blue', x: 36, y: 48, w: 28, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'btn_continue', type: 'button', text: 'CONTINUE', note: 'セーブデータから再開（データなし時は非活性）', color: 'blue', x: 36, y: 58, w: 28, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'btn_option', type: 'button', text: 'OPTION', note: '設定モーダルを開くボタン', color: 'slate', x: 36, y: 68, w: 28, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'btn_exit', type: 'button', text: 'EXIT', note: 'ゲーム終了ボタン', color: 'slate', x: 36, y: 78, w: 28, h: 8, zIndex: 4, opacity: 1 },
+            { name: 'version_text', type: 'text', text: 'Ver. 1.0.0', note: '左下のビルドバージョン表記', color: 'slate', x: 2, y: 92, w: 16, h: 5, zIndex: 2, opacity: 0.8 },
+            { name: 'copyright_text', type: 'text', text: '© 2026 Studio Name', note: '右下のコピーライト表記', color: 'slate', x: 74, y: 92, w: 24, h: 5, zIndex: 2, opacity: 0.8 },
+          ]
+        },
+        {
+          id: 'settings_modal',
+          category: 'system',
+          icon: '⚙️',
+          title: '設定（オプション）モーダル',
+          tags: 'オプション 設定 音量 キーコンフィグ システム 16:9',
+          aspectRatio: '16:9',
+          desc: '中央モーダル枠、左カテゴリタブ（音量/画面/操作）、右スライダー＆トグルリスト、下部デフォルトに戻す・保存して閉じるボタン。',
+          concept: 'ゲーム中の一時停止からも呼び出せる汎用オーバーレイ設定画面。',
+          elements: [
+            { name: 'modal_backdrop_frame', type: 'modal', text: 'OPTION / SETTINGS', note: '中央に配置するメイン設定モーダル枠（背景暗転オーバーレイ付き）', color: 'slate', x: 14, y: 10, w: 72, h: 80, zIndex: 1, opacity: 0.95 },
+            { name: 'settings_cat_tabs', type: 'list', text: '▶ 音量 (AUDIO)\n   画面 (DISPLAY)\n   操作 (CONTROLS)\n   言語 (LANGUAGE)', note: 'モーダル左側の設定カテゴリ切替タブ', color: 'blue', x: 16, y: 20, w: 20, h: 54, zIndex: 3, opacity: 1 },
+            { name: 'settings_controls_list', type: 'list', text: 'マスター音量 [━━━━●━━] 80%\nBGM音量     [━━━●━━━] 60%\nSE音量      [━━━━━●━] 90%\nフルスクリーン [ON / OFF]', note: 'モーダル右側のスライダー・トグル・ドロップダウン項目リスト', color: 'cyan', x: 38, y: 20, w: 46, h: 54, zIndex: 3, opacity: 1 },
+            { name: 'btn_reset_default', type: 'button', text: 'デフォルトに戻す', note: 'モーダル左下の設定初期化ボタン', color: 'rose', x: 16, y: 78, w: 20, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'btn_save_close', type: 'button', text: '保存して閉じる', note: 'モーダル右下の設定反映＆モーダル閉じるボタン', color: 'emerald', x: 64, y: 78, w: 20, h: 9, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'shop_trade',
+          category: 'system',
+          icon: '🛒',
+          title: 'ショップ・売買画面',
+          tags: 'ショップ 店 売買 購入 売却 システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部購入/売却タブ＆所持金、左商品一覧リスト、右上店主立ち絵＆セリフ、右下選択アイテム詳細＆購入数量・確定ボタン。',
+          concept: 'RPGやローグライクの定番ショップUI。商品比較と個数指定購入を1画面でスムーズに完結。',
+          elements: [
+            { name: 'shop_header_bar', type: 'panel', text: '[◀ 戻る]  [買う] [売る] [限定品]    |    🪙 所持金: 12,500 G', note: '最上部の売買切替タブと現在所持金表示', color: 'amber', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'shop_item_list', type: 'list', text: '商品一覧 (スクロール)\n・回復薬 (100G)\n・鋼の剣 (1,200G)\n・魔法の指輪 (3,500G)', note: '左側の購入/売却対象アイテムリスト（価格・所持数付き）', color: 'blue', x: 2, y: 12, w: 54, h: 85, zIndex: 3, opacity: 0.95 },
+            { name: 'shopkeeper_area', type: 'image', text: '店主立ち絵＆「いらっしゃい！良い品があるよ」', note: '右上の店主グラフィックと吹き出しセリフ', color: 'purple', x: 58, y: 12, w: 40, h: 34, zIndex: 2, opacity: 0.9 },
+            { name: 'item_detail_buy_panel', type: 'panel', text: '鋼の剣 | ATK +28\n数量: [-] 1 [+]  合計: 1,200 G', note: '右中央の選択アイテム説明と数量セレクター', color: 'slate', x: 58, y: 49, w: 40, h: 32, zIndex: 3, opacity: 0.95 },
+            { name: 'btn_confirm_buy', type: 'button', text: '購入を確定する', note: '右下の購入実行ボタン（資金不足時は非活性）', color: 'emerald', x: 58, y: 84, w: 40, h: 13, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'result_screen',
+          category: 'system',
+          icon: '🏆',
+          title: 'リザルト・スコア集計画面',
+          tags: 'クリア リザルト ランク 報酬 システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部CLEAR＆ランク評価、左スコア内訳パネル、右獲得報酬・ドロップアイテム一覧、下部RETRY / NEXT / TITLEボタン。',
+          concept: 'クリアの達成感を演出する2カラム構成。スコアのカウントアップ演出とドロップ品のハイライトに対応。',
+          elements: [
+            { name: 'clear_banner', type: 'panel', text: 'STAGE CLEAR!!   RANK [ S ]', note: '最上部のクリア見出しと大きく強調されたランク評価バッジ', color: 'amber', x: 10, y: 5, w: 80, h: 14, zIndex: 3, opacity: 0.95 },
+            { name: 'score_breakdown_panel', type: 'panel', text: 'クリアタイム: 02:14\n撃破ボーナス: +12,000\nノーダメージ: +5,000\n合計スコア: 48,500', note: '左側のスコア内訳・ハイスコア更新ラベル表示枠', color: 'blue', x: 6, y: 23, w: 42, h: 54, zIndex: 3, opacity: 0.92 },
+            { name: 'rewards_drop_list', type: 'list', text: '獲得報酬・ドロップアイテム\n・経験値 +1,200 EXP\n・ゴールド +850 G\n・[SSR] 炎の結晶 x1', note: '右側の獲得経験値バー・ドロップアイテム一覧', color: 'emerald', x: 52, y: 23, w: 42, h: 54, zIndex: 3, opacity: 0.92 },
+            { name: 'btn_retry', type: 'button', text: 'RETRY', note: '左下リトライボタン', color: 'slate', x: 16, y: 82, w: 20, h: 11, zIndex: 4, opacity: 1 },
+            { name: 'btn_next_stage', type: 'button', text: 'NEXT STAGE ▶', note: '中央下の次のステージへ進むメインボタン', color: 'blue', x: 40, y: 82, w: 22, h: 11, zIndex: 4, opacity: 1 },
+            { name: 'btn_back_title', type: 'button', text: 'TITLE', note: '右下タイトルへ戻るボタン', color: 'slate', x: 66, y: 82, w: 18, h: 11, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'party_select',
+          category: 'system',
+          icon: '👥',
+          title: 'キャラ選択・パーティ編成',
+          tags: '編成 キャラ選択 パーティ チーム システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部編成プリセット＆総戦闘力、中央上4人パーティスロット、下部所持キャラ一覧グリッド、右下おまかせ編成＆決定ボタン。',
+          concept: 'ドラッグまたはクリックで直感的にメンバーを入れ替えられるチーム編成画面。',
+          elements: [
+            { name: 'party_header', type: 'panel', text: '[◀ 戻る]  パーティ編成 [チーム1][チーム2][チーム3]  |  総戦力: 18,450', note: '最上部のチーム切替タブと合計戦闘力表示', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'active_party_slots', type: 'list', text: '編成中メンバー [1:リーダー] [2:前衛] [3:後衛] [4:支援]', note: '上半分の4枠パーティカード（立ち絵・属性・Lv表示）', color: 'purple', x: 3, y: 12, w: 94, h: 36, zIndex: 3, opacity: 0.92 },
+            { name: 'roster_filter_bar', type: 'panel', text: 'フィルタ: [全属性] [炎] [水] [風]  |  ソート: [Lv順]', note: '所持キャラ一覧の絞り込み・並び替えバー', color: 'cyan', x: 3, y: 50, w: 68, h: 7, zIndex: 3, opacity: 0.9 },
+            { name: 'character_roster_grid', type: 'list', text: '所持キャラクター一覧グリッド (スクロール)', note: '左下の控えキャラクターアイコン一覧', color: 'blue', x: 3, y: 59, w: 68, h: 38, zIndex: 2, opacity: 0.9 },
+            { name: 'btn_auto_party', type: 'button', text: '✨ おまかせ編成', note: '右下の自動最適編成ボタン', color: 'amber', x: 74, y: 59, w: 23, h: 15, zIndex: 4, opacity: 1 },
+            { name: 'btn_confirm_party', type: 'button', text: '編成を確定して出撃', note: '右下の決定・出撃ボタン', color: 'emerald', x: 74, y: 78, w: 23, h: 19, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'skill_tree',
+          category: 'system',
+          icon: '🌳',
+          title: 'スキルツリー・強化画面',
+          tags: 'スキルツリー 育成 強化 ノード システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部残りSP＆リセットボタン、左〜中央ノードグラフ領域、右サイド選択スキル詳細＆習得ボタン。',
+          concept: 'ドラッグ＆ズーム対応のノードグラフと、選択中スキルの効果・前提条件を表示する右インスペクタの2ペイン構成。',
+          elements: [
+            { name: 'sp_header_bar', type: 'panel', text: '[◀ 戻る]  スキルツリー  |  残りSP: 14  |  [🔄 振り直し]', note: '最上部の残りスキルポイントとリセットボタン', color: 'amber', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'tree_branch_tabs', type: 'list', text: '[⚔️ 攻撃系] [🛡️ 防御系] [✨ 魔法系]', note: '左上のツリー系統切替タブ', color: 'blue', x: 2, y: 11, w: 64, h: 7, zIndex: 3, opacity: 0.95 },
+            { name: 'skill_node_canvas', type: 'panel', text: 'SKILL NODE GRAPH CANVAS\n(線とアイコンで繋がるスキルツリー領域)', note: '中央のスキルノード配置エリア（習得済は発光、未解放は暗色）', color: 'slate', x: 2, y: 20, w: 64, h: 77, zIndex: 1, opacity: 0.85 },
+            { name: 'skill_detail_panel', type: 'panel', text: '選択スキル: 烈火斬り (Lv 2/5)\n必要SP: 2\n効果: 炎属性ダメージが +15% 上昇する。', note: '右側の選択ノード詳細・次レベル効果・前提条件表示', color: 'purple', x: 68, y: 11, w: 30, h: 68, zIndex: 3, opacity: 0.95 },
+            { name: 'btn_learn_skill', type: 'button', text: 'スキルを習得する (SP -2)', note: '右下の習得実行ボタン', color: 'emerald', x: 68, y: 82, w: 30, h: 15, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'world_map',
+          category: 'system',
+          icon: '🗺️',
+          title: 'ステージ選択・ワールドマップ',
+          tags: 'ワールドマップ ステージ選択 クエスト システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部チャプター切替＆コンプ率、中央マップ＆ステージピン群、右サイド選択ステージ詳細・推奨Lv・ドロップ＆出撃ボタン。',
+          concept: '冒険の広がりを感じさせるマップビューと、選択ステージの攻略情報を右カードで即座に確認できる構成。',
+          elements: [
+            { name: 'chapter_header', type: 'panel', text: '[◀ 戻る]  Chapter 2: 蒼氷の渓谷  |  ★ 24 / 36  |  [難易度: NORMAL]', note: '最上部のチャプター名・星獲得数・難易度切替バー', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'world_map_canvas', type: 'image', text: 'WORLD MAP & STAGE NODES\n(2-1 ★★★) ── (2-2 ★★☆) ── (2-3 BOSS)', note: '左〜中央のワールドマップ背景とステージノードピン', color: 'cyan', x: 2, y: 12, w: 64, h: 85, zIndex: 1, opacity: 0.85 },
+            { name: 'stage_info_card', type: 'panel', text: 'STAGE 2-3: 氷竜の巣\n推奨Lv: 25 | 消費スタミナ: 15\n主なドロップ: 氷結晶 / 銀の剣', note: '右上の選択中ステージ概要・出現エネミー・報酬プレビュー', color: 'blue', x: 68, y: 12, w: 30, h: 66, zIndex: 3, opacity: 0.95 },
+            { name: 'btn_enter_stage', type: 'button', text: '⚔️ このステージに挑戦', note: '右下の出撃決定ボタン', color: 'rose', x: 68, y: 81, w: 30, h: 16, zIndex: 4, opacity: 1 },
+          ]
+        },
+        {
+          id: 'collection_codex',
+          category: 'system',
+          icon: '📚',
+          title: '実績・図鑑コレクション画面',
+          tags: '図鑑 実績 トロフィー コレクション システム 16:9',
+          aspectRatio: '16:9',
+          desc: '上部カテゴリタブ＆達成率バー、左コレクション一覧グリッド（未解放はシルエット）、右詳細ビュー＆フレーバーテキスト。',
+          concept: 'やり込み要素の進捗が一目で分かる達成率ゲージと、収集欲を刺激する図鑑詳細ペインの2カラム構成。',
+          elements: [
+            { name: 'codex_header', type: 'panel', text: '[◀ 戻る]  [モンスター図鑑] [アイテム] [実績・トロフィー]', note: '最上部の図鑑・実績カテゴリ切替タブ', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
+            { name: 'completion_gauge', type: 'gauge', text: 'コンプリート率: 68.5% (137 / 200)', note: 'ヘッダー直下の全体収集・達成率プログレスバー', color: 'emerald', x: 2, y: 11, w: 96, h: 6, zIndex: 3, opacity: 0.95 },
+            { name: 'collection_grid', type: 'list', text: '図鑑 / 実績グリッド一覧\n[No.001 済] [No.002 済] [No.003 ???]', note: '左側のアイコン一覧（未発見項目はシルエット＆???表記）', color: 'blue', x: 2, y: 20, w: 56, h: 77, zIndex: 2, opacity: 0.92 },
+            { name: 'entry_detail_view', type: 'panel', text: 'No.001 スライム\n討伐数: 142 | 弱点: 炎\n「森の入り口に生息するぷるぷるの魔物…」', note: '右側の拡大イラスト・ステータス・フレーバーテキスト・達成報酬枠', color: 'purple', x: 60, y: 20, w: 38, h: 77, zIndex: 3, opacity: 0.95 },
+          ]
+        },
+      ];
 
       // --- アプリケーション状態 ---
       let state = {
         aspectRatio: '16:9',
         snap: 2,
-        screenName: 'バトルHUD',
-        screenConcept: '視認性重視のダーク系UI。半透明パネルとアクセントカラーで情報を整理。',
+        screenName: 'アクションRPG HUD',
+        screenConcept: '',
         targetEnv: 'generic',
         exportFormat: 'markdown',
         elements: [],
@@ -1272,10 +2196,12 @@
         nextCounter: 1,
       };
 
-      // Undo / Redo 履歴スタック
       let history = [];
       let historyIndex = -1;
       let dragState = null;
+      let currentPresetCategory = 'all';
+      let currentPresetRatio = 'all';
+      let currentPresetQuery = '';
 
       // --- DOM参照 ---
       const viewportEl = document.getElementById('canvas-viewport');
@@ -1307,6 +2233,8 @@
       const propW = document.getElementById('prop-w');
       const propH = document.getElementById('prop-h');
       const propZ = document.getElementById('prop-z');
+      const propOpacity = document.getElementById('prop-opacity');
+      const propOpacityVal = document.getElementById('prop-opacity-val');
       const propLocked = document.getElementById('prop-locked');
       const colorPickerEl = document.getElementById('color-picker');
 
@@ -1315,22 +2243,22 @@
       const fmtJsonBtn = document.getElementById('fmt-json');
       const exportOutputEl = document.getElementById('export-output');
 
+      const modalPresets = document.getElementById('modal-presets');
+      const presetSearchInput = document.getElementById('preset-search-input');
+      const presetGridEl = document.getElementById('preset-grid');
       const modalImport = document.getElementById('modal-import');
       const importFileInput = document.getElementById('import-file-input');
       const importTextarea = document.getElementById('import-textarea');
       const importError = document.getElementById('import-error');
+      const modalClear = document.getElementById('modal-clear');
       const modalHelp = document.getElementById('modal-help');
       const toastEl = document.getElementById('toast');
 
       // --- ユーティリティ ---
-      function genId() {
-        return 'el_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-      }
+      function genId() { return 'el_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
       function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
       function round1(v) { return Math.round(v * 10) / 10; }
-      function snapVal(v) {
-        return state.snap > 0 ? round1(Math.round(v / state.snap) * state.snap) : round1(v);
-      }
+      function snapVal(v) { return state.snap > 0 ? round1(Math.round(v / state.snap) * state.snap) : round1(v); }
       function getColor(id) { return COLORS.find(c => c.id === id) || COLORS[0]; }
       function escapeHtml(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1347,7 +2275,7 @@
       // --- 永続化 & 履歴管理 ---
       function saveToStorage() {
         try {
-          const payload = {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
             aspectRatio: state.aspectRatio,
             snap: state.snap,
             screenName: state.screenName,
@@ -1355,9 +2283,8 @@
             targetEnv: state.targetEnv,
             elements: state.elements,
             nextCounter: state.nextCounter,
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (e) { /* 容量超過等は無視 */ }
+          }));
+        } catch (e) { /* 無視 */ }
       }
 
       function loadFromStorage() {
@@ -1367,7 +2294,7 @@
           const data = JSON.parse(raw);
           if (!data || !Array.isArray(data.elements)) return false;
           state.aspectRatio = ASPECT_RATIOS[data.aspectRatio] ? data.aspectRatio : '16:9';
-          state.snap = [0, 1, 2, 5].includes(Number(data.snap)) ? Number(data.snap) : 2;
+          state.snap = [0, 2, 5].includes(Number(data.snap)) ? Number(data.snap) : 2;
           state.screenName = data.screenName || '';
           state.screenConcept = data.screenConcept || '';
           state.targetEnv = TARGET_ENV_NOTES[data.targetEnv] ? data.targetEnv : 'generic';
@@ -1375,9 +2302,7 @@
           state.nextCounter = Number(data.nextCounter) || (data.elements.length + 1);
           state.selectedId = data.elements[0]?.id || null;
           return true;
-        } catch (e) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
 
       function snapshot() {
@@ -1391,10 +2316,7 @@
 
       function pushHistory() {
         const snap = snapshot();
-        if (history[historyIndex] === snap) {
-          saveToStorage();
-          return;
-        }
+        if (history[historyIndex] === snap) { saveToStorage(); return; }
         history = history.slice(0, historyIndex + 1);
         history.push(snap);
         if (history.length > MAX_HISTORY) history.shift();
@@ -1429,76 +2351,106 @@
       // --- キャンバスサイズ計算 ---
       function updateCanvasSize() {
         const rect = viewportEl.getBoundingClientRect();
-        const padX = 56;
-        const padY = 64;
-        const availW = Math.max(160, rect.width - padX);
-        const availH = Math.max(160, rect.height - padY);
+        const availW = Math.max(160, rect.width - 56);
+        const availH = Math.max(160, rect.height - 64);
         const ratio = ASPECT_RATIOS[state.aspectRatio];
         let w, h;
-        if (availW / availH > ratio) {
-          h = availH;
-          w = h * ratio;
-        } else {
-          w = availW;
-          h = w / ratio;
-        }
+        if (availW / availH > ratio) { h = availH; w = h * ratio; }
+        else { w = availW; h = w / ratio; }
         stageEl.style.width = `${Math.floor(w)}px`;
         stageEl.style.height = `${Math.floor(h)}px`;
       }
 
-      // --- プリセットテンプレート ---
-      function applyPreset(key) {
-        if (key === 'empty') {
-          state.screenName = '新規UI画面';
-          state.screenConcept = '';
-          state.elements = [];
-          state.selectedId = null;
-          state.nextCounter = 1;
-        } else if (key === 'rpg') {
-          state.aspectRatio = '16:9';
-          state.screenName = 'アクションRPG バトルHUD';
-          state.screenConcept = '左上にステータス、右上にミニマップ、下中央にスキルホットバーを配置した王道HUD。';
-          state.elements = [
-            { id: genId(), name: 'status_panel', type: 'panel', text: '', note: '左上ステータス背景（半透明ダーク）', color: 'slate', x: 2, y: 4, w: 30, h: 18, zIndex: 1, visible: true, locked: false },
-            { id: genId(), name: 'player_avatar', type: 'image', text: 'AVATAR', note: 'キャラ顔アイコン', color: 'purple', x: 3, y: 6, w: 8, h: 14, zIndex: 2, visible: true, locked: false },
-            { id: genId(), name: 'hp_gauge', type: 'gauge', text: 'HP 850/1000', note: '体力ゲージ（緑→瀕死で赤点滅）', color: 'emerald', x: 12, y: 7, w: 18, h: 5, zIndex: 3, visible: true, locked: false },
-            { id: genId(), name: 'mp_gauge', type: 'gauge', text: 'MP 120/200', note: '魔力ゲージ（青）', color: 'blue', x: 12, y: 14, w: 16, h: 4, zIndex: 4, visible: true, locked: false },
-            { id: genId(), name: 'minimap', type: 'image', text: 'MINI MAP', note: '右上ミニマップ', color: 'cyan', x: 82, y: 4, w: 16, h: 24, zIndex: 5, visible: true, locked: false },
-            { id: genId(), name: 'skill_bar', type: 'list', text: 'Skill 1-4', note: '横並び4スロットのスキルバー', color: 'amber', x: 30, y: 84, w: 40, h: 12, zIndex: 6, visible: true, locked: false },
-            { id: genId(), name: 'menu_btn', type: 'button', text: 'MENU', note: 'ポーズメニュー開閉', color: 'blue', x: 88, y: 88, w: 10, h: 8, zIndex: 7, visible: true, locked: false },
-          ];
-          state.nextCounter = 8;
-        } else if (key === 'adv') {
-          state.aspectRatio = '16:9';
-          state.screenName = 'ADV / ノベルゲーム画面';
-          state.screenConcept = '背景と立ち絵を広く見せ、下部にメッセージウィンドウとシステムボタンを集約。';
-          state.elements = [
-            { id: genId(), name: 'character_sprite', type: 'image', text: '立ち絵', note: '会話中のキャラクター立ち絵（中央配置）', color: 'purple', x: 34, y: 10, w: 32, h: 66, zIndex: 1, visible: true, locked: false },
-            { id: genId(), name: 'name_plate', type: 'panel', text: 'キャラクター名', note: '話者名プレート（メッセージ枠の左上）', color: 'amber', x: 8, y: 66, w: 20, h: 7, zIndex: 2, visible: true, locked: false },
-            { id: genId(), name: 'message_window', type: 'panel', text: 'ここに会話テキストが表示されます...', note: '半透明のメッセージ枠。クリックで次へ進む', color: 'slate', x: 8, y: 73, w: 84, h: 22, zIndex: 3, visible: true, locked: false },
-            { id: genId(), name: 'system_menu', type: 'list', text: 'AUTO / SKIP / LOG / SAVE', note: '右下に横並びのシステム操作ボタン群', color: 'blue', x: 58, y: 90, w: 33, h: 5, zIndex: 4, visible: true, locked: false },
-          ];
-          state.nextCounter = 5;
-        } else if (key === 'mobile') {
-          state.aspectRatio = '9:16';
-          state.screenName = 'スマホ縦画面 ホームUI';
-          state.screenConcept = '片手操作を意識し、主要ボタンとナビゲーションを画面下部に配置。';
-          state.elements = [
-            { id: genId(), name: 'top_status_bar', type: 'panel', text: 'Lv.12 | スタミナ 80/100 | 12,400G', note: '上部リソースバー', color: 'slate', x: 4, y: 2, w: 92, h: 7, zIndex: 1, visible: true, locked: false },
-            { id: genId(), name: 'main_visual', type: 'image', text: 'メインキャラ / フィールド', note: '中央メインエリア', color: 'purple', x: 6, y: 12, w: 88, h: 54, zIndex: 2, visible: true, locked: false },
-            { id: genId(), name: 'quest_btn', type: 'button', text: 'クエスト出撃', note: '一番目立つメインCTAボタン', color: 'rose', x: 16, y: 72, w: 68, h: 10, zIndex: 3, visible: true, locked: false },
-            { id: genId(), name: 'bottom_nav', type: 'list', text: 'ホーム | 編成 | ガチャ | ショップ', note: '下部固定の4タブナビゲーションバー', color: 'blue', x: 2, y: 88, w: 96, h: 10, zIndex: 4, visible: true, locked: false },
-          ];
-          state.nextCounter = 5;
-        } else {
+      // --- プリセットギャラリー描画＆適用 ---
+      function renderPresetGallery() {
+        presetGridEl.innerHTML = '';
+        const q = currentPresetQuery.trim().toLowerCase();
+
+        const list = PRESETS.filter(p => {
+          const matchCat = currentPresetCategory === 'all' || p.category === currentPresetCategory;
+          if (!matchCat) return false;
+          const matchRatio = currentPresetRatio === 'all' || p.aspectRatio === currentPresetRatio;
+          if (!matchRatio) return false;
+          if (!q) return true;
+          const haystack = `${p.title} ${p.desc} ${p.tags || ''} ${p.aspectRatio}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (list.length === 0) {
+          presetGridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-dim);">一致するプリセットが見つかりませんでした。</div>';
           return;
         }
+
+        list.forEach(p => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'preset-card';
+
+          // ミニワイヤーフレームのステージサイズ計算（最大幅190px、最大高90pxに収める）
+          const ratio = ASPECT_RATIOS[p.aspectRatio] || (16 / 9);
+          let sw = 160, sh = 90;
+          if (ratio >= 1) {
+            sh = 86;
+            sw = Math.min(196, Math.round(sh * ratio));
+            sh = Math.round(sw / ratio);
+          } else {
+            sh = 90;
+            sw = Math.round(sh * ratio);
+          }
+
+          const previewElsHtml = p.elements
+            .slice()
+            .sort((a, b) => a.zIndex - b.zIndex)
+            .map(el => {
+              const c = getColor(el.color);
+              return `<div class="preset-preview-el" style="left:${el.x}%;top:${el.y}%;width:${el.w}%;height:${el.h}%;background:${c.bg};border:1px solid ${c.border};opacity:${el.opacity !== undefined ? el.opacity : 1};"></div>`;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <div class="preset-preview-wrap">
+              <div class="preset-preview-stage" style="width:${sw}px;height:${sh}px;">
+                ${previewElsHtml}
+              </div>
+            </div>
+            <div class="preset-card-top">
+              <span class="preset-icon">${p.icon}</span>
+              <div class="preset-badges">
+                <span class="mini-badge ratio">${p.aspectRatio}</span>
+                <span class="mini-badge">${p.elements.length}要素</span>
+              </div>
+            </div>
+            <div class="preset-title">${escapeHtml(p.title)}</div>
+            <div class="preset-desc">${escapeHtml(p.desc)}</div>
+          `;
+          card.addEventListener('click', () => {
+            applyPresetById(p.id);
+            modalPresets.classList.remove('open');
+          });
+          presetGridEl.appendChild(card);
+        });
+      }
+
+      function applyPresetById(presetId) {
+        const p = PRESETS.find(item => item.id === presetId);
+        if (!p) return;
+        state.aspectRatio = p.aspectRatio;
+        state.screenName = p.title;
+        state.screenConcept = p.concept;
+        state.elements = p.elements.map(el => ({
+          ...el,
+          id: genId(),
+          visible: true,
+          locked: false,
+          opacity: el.opacity !== undefined ? el.opacity : 1,
+        }));
+        state.nextCounter = state.elements.length + 1;
         state.selectedId = state.elements[0]?.id || null;
         updateAspectUI();
         updateCanvasSize();
         pushHistory();
         renderAll();
-        showToast('テンプレートを適用しました');
+        showToast(`プリセット「${p.title}」を読み込みました`);
       }
 
       // --- 要素操作 ---
@@ -1518,6 +2470,7 @@
           w: meta.w,
           h: meta.h,
           zIndex: maxZ + 1,
+          opacity: 1,
           visible: true,
           locked: false,
         };
@@ -1527,8 +2480,8 @@
         renderAll();
       }
 
-      function duplicateSelected() {
-        const src = state.elements.find(e => e.id === state.selectedId);
+      function duplicateElementById(id) {
+        const src = state.elements.find(e => e.id === id);
         if (!src) return;
         const maxZ = state.elements.reduce((m, e) => Math.max(m, e.zIndex), 0);
         const copy = {
@@ -1547,10 +2500,9 @@
         showToast('要素を複製しました');
       }
 
-      function deleteSelected() {
-        if (!state.selectedId) return;
-        state.elements = state.elements.filter(e => e.id !== state.selectedId);
-        state.selectedId = null;
+      function deleteElementById(id) {
+        state.elements = state.elements.filter(e => e.id !== id);
+        if (state.selectedId === id) state.selectedId = null;
         pushHistory();
         renderAll();
       }
@@ -1580,17 +2532,11 @@
       }
 
       // --- スマートガイド計算 ---
-      function hideGuides() {
-        guideV.style.display = 'none';
-        guideH.style.display = 'none';
-      }
+      function hideGuides() { guideV.style.display = 'none'; guideH.style.display = 'none'; }
 
       function computeSmartSnap(movingEl, x, y, w, h) {
-        const THRESHOLD = 1.0; // %
-        let bestX = x, bestY = y;
-        let showV = null, showH = null;
-
-        // キャンバス中央・端の候補
+        const THRESHOLD = 1.0;
+        let bestX = x, bestY = y, showV = null, showH = null;
         const vTargets = [0, 50, 100];
         const hTargets = [0, 50, 100];
 
@@ -1600,38 +2546,24 @@
           hTargets.push(other.y, other.y + other.h / 2, other.y + other.h);
         });
 
-        // X方向チェック（左端・中央・右端）
         for (const t of vTargets) {
           if (Math.abs(x - t) < THRESHOLD) { bestX = t; showV = t; break; }
           if (Math.abs((x + w / 2) - t) < THRESHOLD) { bestX = t - w / 2; showV = t; break; }
           if (Math.abs((x + w) - t) < THRESHOLD) { bestX = t - w; showV = t; break; }
         }
-
-        // Y方向チェック（上端・中央・下端）
         for (const t of hTargets) {
           if (Math.abs(y - t) < THRESHOLD) { bestY = t; showH = t; break; }
           if (Math.abs((y + h / 2) - t) < THRESHOLD) { bestY = t - h / 2; showH = t; break; }
           if (Math.abs((y + h) - t) < THRESHOLD) { bestY = t - h; showH = t; break; }
         }
 
-        if (showV !== null) {
-          guideV.style.left = `${showV}%`;
-          guideV.style.display = 'block';
-        } else {
-          guideV.style.display = 'none';
-        }
+        if (showV !== null) { guideV.style.left = `${showV}%`; guideV.style.display = 'block'; }
+        else guideV.style.display = 'none';
 
-        if (showH !== null) {
-          guideH.style.top = `${showH}%`;
-          guideH.style.display = 'block';
-        } else {
-          guideH.style.display = 'none';
-        }
+        if (showH !== null) { guideH.style.top = `${showH}%`; guideH.style.display = 'block'; }
+        else guideH.style.display = 'none';
 
-        return {
-          x: round1(clamp(bestX, 0, 100 - w)),
-          y: round1(clamp(bestY, 0, 100 - h)),
-        };
+        return { x: round1(clamp(bestX, 0, 100 - w)), y: round1(clamp(bestY, 0, 100 - h)) };
       }
 
       // --- 描画処理 ---
@@ -1643,10 +2575,9 @@
       }
 
       function renderCanvas() {
-        // ガイド線以外の既存要素を削除
         Array.from(stageEl.querySelectorAll('.ui-box')).forEach(n => n.remove());
-
         const sorted = [...state.elements].sort((a, b) => a.zIndex - b.zIndex);
+
         sorted.forEach(el => {
           if (el.visible === false) return;
           const isSelected = el.id === state.selectedId;
@@ -1660,6 +2591,7 @@
           box.style.width = `${el.w}%`;
           box.style.height = `${el.h}%`;
           box.style.zIndex = el.zIndex;
+          box.style.opacity = el.opacity !== undefined ? el.opacity : 1;
           box.style.backgroundColor = colorObj.bg;
           box.style.border = `1.5px solid ${colorObj.border}`;
 
@@ -1689,19 +2621,15 @@
               state.selectedId = el.id;
               renderAll();
             }
-            if (!el.locked) {
-              startDrag(e, el, 'move');
-            }
+            if (!el.locked) startDrag(e, el, 'move');
           });
 
           if (isSelected) {
-            // リアルタイム座標・サイズバッジ
             const badge = document.createElement('div');
             badge.className = 'live-coords-badge';
             badge.textContent = `X:${el.x}% Y:${el.y}% W:${el.w}% H:${el.h}%`;
             box.appendChild(badge);
 
-            // ロックされていなければ8方向ハンドル表示
             if (!el.locked) {
               ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach(dir => {
                 const h = document.createElement('div');
@@ -1740,12 +2668,10 @@
             <div class="layer-actions">
               <button class="layer-mini-btn" data-act="up" title="前面へ">▲</button>
               <button class="layer-mini-btn" data-act="down" title="背面へ">▼</button>
-              <button class="layer-mini-btn ${el.visible === false ? 'active-hide' : ''}" data-act="vis" title="表示/非表示">
-                ${el.visible === false ? '✕' : '👁'}
-              </button>
-              <button class="layer-mini-btn ${el.locked ? 'active-lock' : ''}" data-act="lock" title="ロック切替">
-                ${el.locked ? '🔒' : '🔓'}
-              </button>
+              <button class="layer-mini-btn ${el.visible === false ? 'active-hide' : ''}" data-act="vis" title="表示/非表示">${el.visible === false ? '✕' : '👁'}</button>
+              <button class="layer-mini-btn ${el.locked ? 'active-lock' : ''}" data-act="lock" title="ロック切替">${el.locked ? '🔒' : '🔓'}</button>
+              <button class="layer-mini-btn" data-act="dup" title="複製">❐</button>
+              <button class="layer-mini-btn del-btn" data-act="del" title="削除">🗑</button>
             </div>
           `;
 
@@ -1758,6 +2684,8 @@
               if (act === 'down') moveZOrder(el.id, -1);
               if (act === 'vis') { el.visible = el.visible === false ? true : false; pushHistory(); renderAll(); }
               if (act === 'lock') { el.locked = !el.locked; pushHistory(); renderAll(); }
+              if (act === 'dup') duplicateElementById(el.id);
+              if (act === 'del') deleteElementById(el.id);
               return;
             }
             state.selectedId = el.id;
@@ -1790,6 +2718,10 @@
         if (document.activeElement !== propW) propW.value = el.w;
         if (document.activeElement !== propH) propH.value = el.h;
         if (document.activeElement !== propZ) propZ.value = el.zIndex;
+
+        const op = el.opacity !== undefined ? el.opacity : 1;
+        propOpacity.value = op;
+        propOpacityVal.textContent = `${Math.round(op * 100)}%`;
         propLocked.checked = !!el.locked;
 
         colorPickerEl.innerHTML = '';
@@ -1821,11 +2753,9 @@
           elements: sorted.map(e => ({
             name: e.name,
             type: e.type,
-            x: e.x,
-            y: e.y,
-            w: e.w,
-            h: e.h,
+            x: e.x, y: e.y, w: e.w, h: e.h,
             zIndex: e.zIndex,
+            opacity: e.opacity !== undefined ? e.opacity : 1,
             text: e.text || '',
             note: e.note || '',
           })),
@@ -1856,8 +2786,9 @@
           lines.push(`（表示中のUI要素がありません）`);
         } else {
           data.elements.forEach((el, i) => {
+            const opTxt = el.opacity < 1 ? `, opacity: ${el.opacity}` : '';
             lines.push(`${i + 1}. **${el.name}** (\`${el.type}\`)`);
-            lines.push(`   - 配置・サイズ: X:${el.x}%, Y:${el.y}%, W:${el.w}%, H:${el.h}% (zIndex: ${el.zIndex})`);
+            lines.push(`   - 配置・サイズ: X:${el.x}%, Y:${el.y}%, W:${el.w}%, H:${el.h}% (zIndex: ${el.zIndex}${opTxt})`);
             if (el.text) lines.push(`   - 表示テキスト: "${el.text}"`);
             if (el.note) lines.push(`   - 役割・挙動メモ: ${el.note}`);
           });
@@ -1877,11 +2808,9 @@
         canvas.height = height;
         const ctx = canvas.getContext('2d');
 
-        // 背景
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, width, height);
 
-        // グリッド（5%間隔）
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
         ctx.lineWidth = 1;
         for (let i = 5; i < 100; i += 5) {
@@ -1891,7 +2820,6 @@
           ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
         }
 
-        // 要素描画
         const sorted = [...state.elements].filter(e => e.visible !== false).sort((a, b) => a.zIndex - b.zIndex);
         sorted.forEach(el => {
           const c = getColor(el.color);
@@ -1900,26 +2828,28 @@
           const rw = (el.w / 100) * width;
           const rh = (el.h / 100) * height;
 
+          ctx.save();
+          ctx.globalAlpha = el.opacity !== undefined ? el.opacity : 1;
           ctx.fillStyle = c.bg;
           ctx.fillRect(rx, ry, rw, rh);
           ctx.strokeStyle = c.border;
           ctx.lineWidth = 2.5;
           ctx.strokeRect(rx, ry, rw, rh);
 
-          // 要素名と座標
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 16px sans-serif';
           ctx.fillText(`${el.name} (${el.type})`, rx + 8, ry + 22);
 
           if (el.text) {
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
             ctx.font = '14px sans-serif';
             ctx.fillText(el.text, rx + 8, ry + rh / 2 + 5);
           }
 
-          ctx.fillStyle = 'rgba(226,232,240,0.75)';
+          ctx.fillStyle = 'rgba(226,232,240,0.78)';
           ctx.font = '12px monospace';
           ctx.fillText(`X:${el.x}% Y:${el.y}% W:${el.w}% H:${el.h}%`, rx + 8, ry + rh - 8);
+          ctx.restore();
         });
 
         const link = document.createElement('a');
@@ -1982,9 +2912,7 @@
 
       function onPointerUp() {
         hideGuides();
-        if (dragState && dragState.moved) {
-          pushHistory();
-        }
+        if (dragState && dragState.moved) pushHistory();
         dragState = null;
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
@@ -2010,7 +2938,7 @@
 
       snapSelectEl.addEventListener('change', (e) => {
         state.snap = Number(e.target.value);
-        stageEl.classList.remove('grid-1', 'grid-2', 'grid-5');
+        stageEl.classList.remove('grid-2', 'grid-5');
         if (state.snap > 0) stageEl.classList.add(`grid-${state.snap}`);
         saveToStorage();
       });
@@ -2019,25 +2947,59 @@
         btn.addEventListener('click', () => addElement(btn.dataset.type));
       });
 
-      document.getElementById('btn-apply-preset').addEventListener('click', () => {
-        const val = document.getElementById('preset-select').value;
-        if (val) applyPreset(val);
-      });
-
       document.querySelectorAll('#align-controls button').forEach(btn => {
         btn.addEventListener('click', () => alignSelected(btn.dataset.align));
       });
 
       stageEl.addEventListener('pointerdown', (e) => {
-        if (e.target === stageEl) {
-          state.selectedId = null;
-          renderAll();
-        }
+        if (e.target === stageEl) { state.selectedId = null; renderAll(); }
       });
 
-      // Undo / Redo
       btnUndo.addEventListener('click', () => applyHistory(historyIndex - 1));
       btnRedo.addEventListener('click', () => applyHistory(historyIndex + 1));
+
+      // プリセットギャラリーモーダル
+      document.getElementById('btn-open-presets').addEventListener('click', () => {
+        currentPresetQuery = '';
+        presetSearchInput.value = '';
+        renderPresetGallery();
+        modalPresets.classList.add('open');
+        setTimeout(() => presetSearchInput.focus(), 50);
+      });
+      presetSearchInput.addEventListener('input', (e) => {
+        currentPresetQuery = e.target.value;
+        renderPresetGallery();
+      });
+      document.getElementById('btn-presets-close').addEventListener('click', () => modalPresets.classList.remove('open'));
+      document.getElementById('btn-presets-cancel').addEventListener('click', () => modalPresets.classList.remove('open'));
+      document.querySelectorAll('#preset-filter-tabs .filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentPresetCategory = tab.dataset.cat;
+          document.querySelectorAll('#preset-filter-tabs .filter-tab').forEach(t => t.classList.toggle('active', t === tab));
+          renderPresetGallery();
+        });
+      });
+      document.querySelectorAll('#preset-ratio-tabs .ratio-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentPresetRatio = tab.dataset.ratio;
+          document.querySelectorAll('#preset-ratio-tabs .ratio-tab').forEach(t => t.classList.toggle('active', t === tab));
+          renderPresetGallery();
+        });
+      });
+
+      // 全消去モーダル
+      document.getElementById('btn-clear-canvas').addEventListener('click', () => modalClear.classList.add('open'));
+      document.getElementById('btn-clear-close').addEventListener('click', () => modalClear.classList.remove('open'));
+      document.getElementById('btn-clear-cancel').addEventListener('click', () => modalClear.classList.remove('open'));
+      document.getElementById('btn-clear-confirm').addEventListener('click', () => {
+        state.elements = [];
+        state.selectedId = null;
+        state.nextCounter = 1;
+        modalClear.classList.remove('open');
+        pushHistory();
+        renderAll();
+        showToast('キャンバスを全消去しました');
+      });
 
       // 画面全体設定
       screenNameInput.addEventListener('input', () => { state.screenName = screenNameInput.value; saveToStorage(); renderExport(); });
@@ -2075,6 +3037,16 @@
       bindProp(propH, 'h', true);
       bindProp(propZ, 'zIndex', true);
 
+      propOpacity.addEventListener('input', () => {
+        const el = state.elements.find(e => e.id === state.selectedId);
+        if (!el) return;
+        el.opacity = parseFloat(propOpacity.value);
+        propOpacityVal.textContent = `${Math.round(el.opacity * 100)}%`;
+        renderCanvas();
+        renderExport();
+      });
+      propOpacity.addEventListener('change', () => pushHistory());
+
       propLocked.addEventListener('change', () => {
         const el = state.elements.find(e => e.id === state.selectedId);
         if (!el) return;
@@ -2083,8 +3055,8 @@
         renderAll();
       });
 
-      document.getElementById('btn-duplicate').addEventListener('click', duplicateSelected);
-      document.getElementById('btn-delete').addEventListener('click', deleteSelected);
+      document.getElementById('btn-duplicate').addEventListener('click', () => state.selectedId && duplicateElementById(state.selectedId));
+      document.getElementById('btn-delete').addEventListener('click', () => state.selectedId && deleteElementById(state.selectedId));
 
       // 右タブ切替
       function switchTab(name) {
@@ -2100,11 +3072,7 @@
       document.getElementById('btn-quick-export').addEventListener('click', () => switchTab('export'));
 
       // 出力設定
-      targetEnvSelect.addEventListener('change', () => {
-        state.targetEnv = targetEnvSelect.value;
-        saveToStorage();
-        renderExport();
-      });
+      targetEnvSelect.addEventListener('change', () => { state.targetEnv = targetEnvSelect.value; saveToStorage(); renderExport(); });
       fmtMarkdownBtn.addEventListener('click', () => {
         state.exportFormat = 'markdown';
         fmtMarkdownBtn.classList.add('active');
@@ -2118,7 +3086,6 @@
         renderExport();
       });
 
-      // コピー（iFrame対応のため execCommand 使用）
       document.getElementById('btn-copy-export').addEventListener('click', () => {
         exportOutputEl.select();
         exportOutputEl.setSelectionRange(0, 99999);
@@ -2132,8 +3099,9 @@
       });
 
       document.getElementById('btn-export-png').addEventListener('click', exportCanvasAsPng);
+      document.getElementById('btn-header-png').addEventListener('click', exportCanvasAsPng);
 
-      // JSONファイルダウンロード保存
+      // JSON保存
       document.getElementById('btn-download-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(buildExportData(), null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2183,6 +3151,7 @@
             w: clamp(Number(item.w) || 20, 2, 100),
             h: clamp(Number(item.h) || 15, 2, 100),
             zIndex: Number(item.zIndex) || (i + 1),
+            opacity: item.opacity !== undefined ? clamp(Number(item.opacity), 0.1, 1) : 1,
             visible: item.visible !== false,
             locked: !!item.locked,
           }));
@@ -2209,19 +3178,18 @@
         const tag = document.activeElement?.tagName;
         const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
-        // Undo / Redo は入力欄外で有効
         if (!isTyping && (e.ctrlKey || e.metaKey)) {
           const k = e.key.toLowerCase();
           if (k === 'z' && !e.shiftKey) { e.preventDefault(); applyHistory(historyIndex - 1); return; }
           if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); applyHistory(historyIndex + 1); return; }
-          if (k === 'd' && state.selectedId) { e.preventDefault(); duplicateSelected(); return; }
+          if (k === 'd' && state.selectedId) { e.preventDefault(); duplicateElementById(state.selectedId); return; }
         }
 
         if (isTyping) return;
 
         if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) {
           e.preventDefault();
-          deleteSelected();
+          deleteElementById(state.selectedId);
         } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && state.selectedId) {
           const el = state.elements.find(item => item.id === state.selectedId);
           if (!el || el.locked) return;
@@ -2242,10 +3210,10 @@
       window.addEventListener('load', () => {
         const restored = loadFromStorage();
         if (!restored) {
-          applyPreset('rpg');
+          applyPresetById('arpg');
         } else {
           snapSelectEl.value = String(state.snap);
-          stageEl.classList.remove('grid-1', 'grid-2', 'grid-5');
+          stageEl.classList.remove('grid-2', 'grid-5');
           if (state.snap > 0) stageEl.classList.add(`grid-${state.snap}`);
           targetEnvSelect.value = state.targetEnv;
           updateAspectUI();

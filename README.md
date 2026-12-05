@@ -1,6 +1,6 @@
-# Game UI Wireframe & AI Prompt Generator Pro
+# Game UI Wireframe & AI Prompt Generator Pro (40 Presets)
 
-ゲームUIのワイヤーフレームを組んで、AI向けプロンプトを書き出す単一HTMLアプリです。
+ゲームUIのワイヤーフレームを組んで、AI向けプロンプトを書き出す単一HTMLアプリです。40ジャンルのプリセットから選べます。
 
 ## 使う
 
