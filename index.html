@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game UI Wireframe & AI Prompt Generator Pro (40 Presets)</title>
+  <title>UI Wireframe & AI Prompt Generator Pro (100 Presets)</title>
   <style>
     /* ==========================================================================
        デザインシステム・CSS変数（完全オフライン・ダークモード基調）
@@ -807,6 +807,53 @@
       flex-direction: column;
       gap: 10px;
     }
+    .preset-group-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .group-tab {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .group-tab:hover { color: var(--text-main); border-color: #475569; }
+    .group-tab.active {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-color: #6366f1;
+      color: #fff;
+    }
+    .preset-fav-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-dim);
+      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .preset-fav-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .preset-fav-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      color: #fbbf24;
+    }
     .preset-search-wrap {
       position: relative;
       display: flex;
@@ -1046,16 +1093,16 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">Game UI Builder <span class="pro-badge">PRO</span></div>
-          <div class="brand-sub">完全オフライン・40ジャンルプリセット対応</div>
+          <div class="brand-title">UI Layout Builder <span class="pro-badge">PRO</span></div>
+          <div class="brand-sub">ゲーム・実用アプリ対応 / 100種プリセット・完全オフライン</div>
         </div>
       </div>
 
       <!-- 中央：プリセットギャラリー・アスペクト比・スナップ・履歴 -->
       <div class="toolbar-group">
-        <button id="btn-open-presets" class="btn btn-preset" title="40種類の定番ジャンルUIプリセットから選ぶ">
+        <button id="btn-open-presets" class="btn btn-preset" title="100種類のゲーム・実用UIプリセットから選ぶ">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          プリセット選択 (40種)
+          プリセット選択 (100種)
         </button>
 
         <div class="toolbar-divider"></div>
@@ -1307,25 +1354,37 @@
     <div class="modal-box modal-wide">
       <div class="modal-header">
         <div>
-          <h3>定番ジャンル UIプリセット選択（40種類・完全オフライン）</h3>
-          <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">カードをクリックすると、アスペクト比とAI向けメモ付きの構成を一括読み込みします。</p>
+          <h3>ゲーム＆実用UI プリセット選択（全100種類・完全オフライン）</h3>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">カードをクリックすると、アスペクト比とAI向けメモ付きの構成を一括読み込みします。★でよく使うUIをピン留めできます。</p>
         </div>
         <button class="btn btn-icon btn-sm" id="btn-presets-close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="preset-controls-bar">
+          <div class="preset-group-tabs" id="preset-group-tabs">
+            <button class="group-tab active" data-group="all">すべて (100)</button>
+            <button class="group-tab" data-group="game">🎮 ゲーム系 (50)</button>
+            <button class="group-tab" data-group="util">📱 実用・端末系 (50)</button>
+            <button class="group-tab" data-group="fav">★ お気に入り (<span id="fav-count">0</span>)</button>
+          </div>
           <div class="preset-search-wrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="preset-search-input" class="preset-search-input" placeholder="ジャンル名やキーワードで検索（例: 音ゲー, 脱出, 審査, 麻雀, 9:16）..." />
+            <input type="text" id="preset-search-input" class="preset-search-input" placeholder="ジャンル名やキーワードで検索（例: 宅配, ATM, OS, 音ゲー, 株, 9:16）..." />
           </div>
           <div class="preset-filter-row">
             <div class="preset-filter-tabs" id="preset-filter-tabs">
-              <button class="filter-tab active" data-cat="all">すべて (40)</button>
-              <button class="filter-tab" data-cat="action">アクション・STG (8)</button>
-              <button class="filter-tab" data-cat="rpg">RPG・カード・戦略 (8)</button>
-              <button class="filter-tab" data-cat="rhythm">音ゲー・格闘・パズル (8)</button>
-              <button class="filter-tab" data-cat="sim">放置・SLG・ADV・スマホ (8)</button>
-              <button class="filter-tab" data-cat="system">システム・メタ画面 (8)</button>
+              <button class="filter-tab active" data-cat="all">全カテゴリ</button>
+              <button class="filter-tab" data-cat="action" data-group="game">アクション・STG (8)</button>
+              <button class="filter-tab" data-cat="rpg" data-group="game">RPG・カード・戦略 (8)</button>
+              <button class="filter-tab" data-cat="rhythm" data-group="game">音ゲー・格闘・パズル (8)</button>
+              <button class="filter-tab" data-cat="sim" data-group="game">放置・SLG・ADV・スマホ (8)</button>
+              <button class="filter-tab" data-cat="system" data-group="game">システム・メタ画面 (8)</button>
+              <button class="filter-tab" data-cat="special" data-group="game">特殊ゲーム・サブ画面 (10)</button>
+              <button class="filter-tab" data-cat="app" data-group="util">実用・スマホ/Webアプリ (12)</button>
+              <button class="filter-tab" data-cat="tool" data-group="util">業務・配信・ツール (8)</button>
+              <button class="filter-tab" data-cat="os" data-group="util">フェイクOS・レトロ・ネット (8)</button>
+              <button class="filter-tab" data-cat="life" data-group="util">生活・金融・予約アプリ (12)</button>
+              <button class="filter-tab" data-cat="terminal" data-group="util">業務ソフト・公共端末・計器 (10)</button>
             </div>
             <div class="ratio-filter-group" id="preset-ratio-tabs" title="アスペクト比で絞り込み">
               <button class="ratio-tab active" data-ratio="all">比率:すべて</button>
@@ -1430,6 +1489,7 @@
       'use strict';
 
       const STORAGE_KEY = 'game_ui_builder_pro_v2';
+      const FAV_STORAGE_KEY = 'game_ui_builder_favs_v1';
       const MAX_HISTORY = 50;
 
       const TYPE_META = {
@@ -1463,724 +1523,949 @@
       };
 
       // =========================================================================
-      // 40種類の定番ジャンル・オフラインプリセット定義
+      // 全100種類（ゲーム系50種＋実用・端末系50種）オフラインプリセット定義
       // =========================================================================
+      const mkE = (name, type, text, note, color, x, y, w, h, zIndex = 2, opacity = 0.95) => ({
+        name, type, text, note, color, x, y, w, h, zIndex, opacity
+      });
+      const mkP = (id, category, group, icon, title, aspectRatio, tags, desc, concept, elements) => ({
+        id, category, group, icon, title, aspectRatio, tags, desc, concept, elements
+      });
+
       const PRESETS = [
-        // --- [アクション・STG (8種)] ---
-        {
-          id: 'stg',
-          category: 'action',
-          icon: '🚀',
-          title: '縦スクロールSTG',
-          tags: 'シューティング 弾幕 アーケード 4:3',
-          aspectRatio: '4:3',
-          desc: '左プレイエリア、右サイドパネル（スコア・ハイスコア・残機・ボム・パワー表示）の王道構成。',
-          concept: '弾幕の視認性を最優先し、プレイ領域と右側の情報HUDを明確に分離した硬派なSTGレイアウト。',
-          elements: [
-            { name: 'playfield_area', type: 'panel', text: '弾幕プレイ領域', note: '自機・敵・弾幕を描画するメインフィールド（クリッピング枠）', color: 'slate', x: 2, y: 3, w: 66, h: 94, zIndex: 1, opacity: 0.7 },
-            { name: 'boss_hp_bar', type: 'gauge', text: 'BOSS HP', note: 'ボス出現時のみプレイ領域最上部に表示される体力バー', color: 'rose', x: 5, y: 5, w: 60, h: 4, zIndex: 5, opacity: 1 },
-            { name: 'hiscore_display', type: 'text', text: 'HI-SCORE 098,540,000', note: 'ハイスコア表示（右揃え・等幅フォント）', color: 'amber', x: 70, y: 5, w: 28, h: 7, zIndex: 2, opacity: 1 },
-            { name: 'score_display', type: 'text', text: 'SCORE 012,345,600', note: '現在スコア表示（加算時に軽く跳ねる演出）', color: 'amber', x: 70, y: 14, w: 28, h: 7, zIndex: 2, opacity: 1 },
-            { name: 'lives_gauge', type: 'gauge', text: 'PLAYER ★★★☆☆', note: '残機アイコン表示（星や自機アイコン横並び）', color: 'rose', x: 70, y: 26, w: 28, h: 8, zIndex: 2, opacity: 1 },
-            { name: 'bomb_gauge', type: 'gauge', text: 'BOMB ◆◆◆☆☆', note: 'ボム残数表示', color: 'emerald', x: 70, y: 36, w: 28, h: 8, zIndex: 2, opacity: 1 },
-            { name: 'power_gauge', type: 'gauge', text: 'POWER 3.45 / 4.00', note: 'ショット火力ゲージ（MAX時に点滅強調）', color: 'blue', x: 70, y: 49, w: 28, h: 7, zIndex: 2, opacity: 1 },
-            { name: 'graze_counter', type: 'text', text: 'GRAZE 428 / POINT 120', note: 'グレイズ数・点アイテム取得数カウンター', color: 'cyan', x: 70, y: 60, w: 28, h: 8, zIndex: 2, opacity: 1 },
-          ]
-        },
-        {
-          id: 'metroidvania',
-          category: 'action',
-          icon: '🗡️',
-          title: '横スクロールアクション / メトロイドヴァニア',
-          tags: '探索アクション プラットフォーム 2D 16:9',
-          aspectRatio: '16:9',
-          desc: '左上ライフ・エネルギー・所持金、右上ミニマップ、左下装備切替スロットを配置した探索アクション向けHUD。',
-          concept: '美しい2D背景アートを邪魔しない最小限の装飾。探索の要となるミニマップを右上に常時表示。',
-          elements: [
-            { name: 'life_hearts', type: 'gauge', text: '♥♥♥♥♥♡♡♡', note: '左上のライフ（ハートやマスクアイコンの横並び）', color: 'rose', x: 3, y: 4, w: 24, h: 6, zIndex: 3, opacity: 1 },
-            { name: 'energy_gauge', type: 'gauge', text: 'SOUL / MP 75%', note: 'ライフ直下のスキル・回復用エネルギーゲージ', color: 'cyan', x: 3, y: 11, w: 18, h: 4, zIndex: 3, opacity: 1 },
-            { name: 'currency_display', type: 'text', text: '🪙 1,420', note: '所持通貨・ソウル数カウンター', color: 'amber', x: 3, y: 16, w: 14, h: 5, zIndex: 3, opacity: 1 },
-            { name: 'exploration_minimap', type: 'image', text: 'ROOM MAP (探索率 42%)', note: '右上のグリッド部屋型ミニマップ（未踏破エリアを暗く表示）', color: 'blue', x: 78, y: 4, w: 19, h: 20, zIndex: 3, opacity: 0.85 },
-            { name: 'equip_switch_slot', type: 'list', text: '武器 [L] | サブ魔法 [R]', note: '左下の現在装備中の武器・アビリティ切替スロット', color: 'purple', x: 3, y: 82, w: 22, h: 14, zIndex: 4, opacity: 0.9 },
-          ]
-        },
-        {
-          id: 'survivor',
-          category: 'action',
-          icon: '🦇',
-          title: 'ヴァンサバ系サバイバー',
-          tags: 'ローグライク アクション サバイバー 16:9',
-          aspectRatio: '16:9',
-          desc: '上部全幅EXPバー、中央上タイマー＆撃破数、左上武器/パッシブアイコン枠、右上ポーズボタン。',
-          concept: '全方位から敵が迫るため、UIは極力上部エッジに薄く集約し、プレイ視野を最大限に確保。',
-          elements: [
-            { name: 'exp_gauge', type: 'gauge', text: 'EXP BAR', note: '画面最上部を横切る経験値バー（満タンでレベルアップモーダル起動）', color: 'cyan', x: 0, y: 0, w: 100, h: 4, zIndex: 5, opacity: 1 },
-            { name: 'level_badge', type: 'text', text: 'LV. 14', note: 'EXPバー右端下の現在レベル表示', color: 'amber', x: 90, y: 5, w: 8, h: 6, zIndex: 4, opacity: 1 },
-            { name: 'timer_display', type: 'text', text: '14:32', note: '上部中央の生存タイマー（大きく見やすい等幅数字）', color: 'slate', x: 42, y: 6, w: 16, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'weapon_slots_panel', type: 'list', text: '武器枠 [1][2][3][4][5][6]', note: '左上の装備中武器6スロット（レベル星表示付き）', color: 'blue', x: 2, y: 6, w: 28, h: 7, zIndex: 4, opacity: 0.9 },
-            { name: 'passive_slots_panel', type: 'list', text: 'パッシブ [1][2][3][4][5][6]', note: '武器枠の直下に並ぶパッシブアイテム6スロット', color: 'purple', x: 2, y: 14, w: 28, h: 7, zIndex: 4, opacity: 0.9 },
-            { name: 'kill_coin_counter', type: 'text', text: '💀 2,480  🪙 1,250', note: 'タイマー右隣の討伐数・獲得ゴールドカウンター', color: 'amber', x: 66, y: 6, w: 22, h: 6, zIndex: 4, opacity: 1 },
-            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上ポーズボタン', color: 'slate', x: 92, y: 13, w: 6, h: 8, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'fps',
-          category: 'action',
-          icon: '🎯',
-          title: 'FPS / TPS HUD',
-          tags: 'シューター ガンアクション バトロワ 16:9',
-          aspectRatio: '16:9',
-          desc: '上部コンパス、中央クロスヘア、左下HP/アーマー、右下武器/弾薬/スキル、右上キルログ。',
-          concept: '画面中央の視界を邪魔しない透明感重視のタクティカルHUD。照準と残弾数を直感的に把握可能。',
-          elements: [
-            { name: 'compass_bar', type: 'panel', text: 'W --- NW --- N [005] --- NE --- E', note: '上部中央の方角コンパスとピン表示', color: 'slate', x: 30, y: 2, w: 40, h: 6, zIndex: 3, opacity: 0.85 },
-            { name: 'minimap_top_left', type: 'image', text: 'RADAR / MAP', note: '左上ミニマップ（味方・発砲敵・エリア収縮表示）', color: 'cyan', x: 2, y: 3, w: 16, h: 24, zIndex: 3, opacity: 0.85 },
-            { name: 'kill_feed_top_right', type: 'list', text: 'PlayerA [AR] PlayerB\nPlayerC [SR] PlayerD', note: '右上のキルログ（数秒でフェードアウト）', color: 'rose', x: 74, y: 3, w: 24, h: 16, zIndex: 3, opacity: 0.85 },
-            { name: 'crosshair_center', type: 'image', text: '╋', note: '画面中央のレティクル/クロスヘア（命中時にヒットマーカー）', color: 'emerald', x: 47, y: 45, w: 6, h: 10, zIndex: 5, opacity: 1 },
-            { name: 'hp_armor_panel', type: 'gauge', text: '🛡️ 100  |  ✚ HP 100', note: '左下のアーマー＆体力バー', color: 'emerald', x: 2, y: 84, w: 24, h: 12, zIndex: 4, opacity: 0.9 },
-            { name: 'tactical_skills', type: 'list', text: '[Q] スキル  [E] グレネード', note: '中央下のタクティカルスキル枠', color: 'amber', x: 42, y: 86, w: 24, h: 10, zIndex: 4, opacity: 0.9 },
-            { name: 'ammo_weapon_panel', type: 'panel', text: '30 / 120  [ASSAULT RIFLE]', note: '右下のマガジン残弾数・予備弾数・装備武器アイコン', color: 'blue', x: 72, y: 82, w: 26, h: 14, zIndex: 4, opacity: 0.9 },
-          ]
-        },
-        {
-          id: 'racing',
-          category: 'action',
-          icon: '🏎️',
-          title: 'レースゲーム HUD',
-          tags: 'ドライブ レーシング スピードメーター 16:9',
-          aspectRatio: '16:9',
-          desc: '左上順位＆ラップ数、右上タイム＆ミニコース図、右下スピードメーター＆ギア、中央上通知枠。',
-          concept: '高速走行中でも一瞬で順位・ラップ・コーナー形状・速度を視認できるスポーティな配置。',
-          elements: [
-            { name: 'position_lap_panel', type: 'panel', text: '1st / 12   LAP 2/3', note: '左上の現在順位（大きく強調）とラップ数表示', color: 'amber', x: 3, y: 4, w: 24, h: 14, zIndex: 3, opacity: 0.9 },
-            { name: 'race_alert_banner', type: 'text', text: 'FINAL LAP! / WRONG WAY!', note: '中央上部に一時表示されるラップ更新・逆走警告バナー', color: 'rose', x: 32, y: 8, w: 36, h: 9, zIndex: 5, opacity: 0.95 },
-            { name: 'lap_timer_panel', type: 'panel', text: 'TIME 01:24.58\nBEST 00:41.12', note: '右上の合計タイム・ベストラップ表示（等幅フォント）', color: 'slate', x: 74, y: 4, w: 23, h: 12, zIndex: 3, opacity: 0.9 },
-            { name: 'course_minimap', type: 'image', text: 'COURSE MAP', note: '右側のコース全体図と各車両のドットマーカー', color: 'cyan', x: 80, y: 18, w: 17, h: 28, zIndex: 3, opacity: 0.85 },
-            { name: 'boost_nitro_gauge', type: 'gauge', text: 'NITRO / BOOST', note: '右下スピードメーター左隣のニトロ残量バー', color: 'blue', x: 56, y: 86, w: 18, h: 8, zIndex: 4, opacity: 0.9 },
-            { name: 'speedometer_gear', type: 'panel', text: '248 km/h  [GEAR 5]', note: '右下のタコメーター・デジタル速度計・ギア表示', color: 'emerald', x: 76, y: 74, w: 21, h: 22, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'stealth_horror',
-          category: 'action',
-          icon: '🔦',
-          title: 'ステルス・ホラー探索 HUD',
-          tags: 'ホラー ステルス サバイバル 隠密 16:9',
-          aspectRatio: '16:9',
-          desc: '中央の視認/騒音インジケーター、左下スタミナ＆懐中電灯バッテリー、右下クイックアイテム、中央下インタラクト表示。',
-          concept: '没入感を削がない極限まで抑えたミニマルHUD。暗闇でも視認できる淡い発光表現を想定。',
-          elements: [
-            { name: 'visibility_eye_indicator', type: 'image', text: '👁️ 隠密状態 (開くと発見)', note: '画面中央上の敵からの視認度・騒音インジケーター', color: 'amber', x: 45, y: 6, w: 10, h: 10, zIndex: 4, opacity: 0.85 },
-            { name: 'objective_hint', type: 'text', text: '目標: 地下室の鍵を探す', note: '左上に控えめに表示される現在の探索目標（フェード可）', color: 'slate', x: 3, y: 4, w: 26, h: 7, zIndex: 3, opacity: 0.75 },
-            { name: 'interact_prompt', type: 'text', text: '[E] 古びたドアを調べる', note: '対象物に近づいた時のみ中央下に浮かび上がる操作プロンプト', color: 'cyan', x: 38, y: 66, w: 24, h: 7, zIndex: 5, opacity: 0.95 },
-            { name: 'stamina_battery_panel', type: 'gauge', text: '🏃 スタミナ 80% | 🔦 電池 45%', note: '左下のダッシュ用スタミナと懐中電灯バッテリー残量', color: 'emerald', x: 3, y: 84, w: 26, h: 12, zIndex: 4, opacity: 0.85 },
-            { name: 'quick_item_slot', type: 'list', text: '[1] 回復薬  [2] 電池  [3] 鍵', note: '右下の所持重要アイテム・クイックスロット', color: 'rose', x: 73, y: 84, w: 24, h: 12, zIndex: 4, opacity: 0.85 },
-          ]
-        },
-        {
-          id: 'runner_2d',
-          category: 'action',
-          icon: '🏃',
-          title: '2Dランゲーム',
-          tags: 'エンドレスラン アクション ジャンプ 16:9',
-          aspectRatio: '16:9',
-          desc: '左上ライフ＆フィーバーゲージ、中央上走行距離＆コイン数、右上ポーズ、左下スライディング・右下ジャンプボタン。',
-          concept: '高速スクロール中に直感的に反応できるシンプル構成。タッチ操作にも対応しやすい左右下部ボタン配置。',
-          elements: [
-            { name: 'life_fever_panel', type: 'gauge', text: '❤️❤️❤️ | FEVER 65%', note: '左上の残機ハートとフィーバー/無敵ゲージ', color: 'rose', x: 2, y: 3, w: 26, h: 12, zIndex: 4, opacity: 0.95 },
-            { name: 'distance_coin_panel', type: 'panel', text: '1,480 m   |   🪙 325', note: '上部中央の走行距離・スコア・獲得コイン表示', color: 'amber', x: 34, y: 3, w: 32, h: 10, zIndex: 4, opacity: 0.95 },
-            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上のポーズボタン', color: 'slate', x: 92, y: 3, w: 6, h: 9, zIndex: 4, opacity: 0.95 },
-            { name: 'slide_btn', type: 'button', text: 'SLIDE [↓]', note: '左下のスライディング/しゃがみ操作ボタン', color: 'cyan', x: 3, y: 78, w: 18, h: 18, zIndex: 5, opacity: 0.85 },
-            { name: 'jump_btn', type: 'button', text: 'JUMP [Space]', note: '右下のジャンプ（2段ジャンプ対応）操作ボタン', color: 'blue', x: 79, y: 78, w: 18, h: 18, zIndex: 5, opacity: 0.85 },
-          ]
-        },
-        {
-          id: 'fishing',
-          category: 'action',
-          icon: '🎣',
-          title: '釣りミニゲーム HUD',
-          tags: '釣り ミニゲーム タイミング ゲージ 16:9',
-          aspectRatio: '16:9',
-          desc: '上部ターゲット距離/魚影バー、中央テンションゲージ＆ヒットゾーン、左下釣果/装備情報、右下リール操作ボタン。',
-          concept: 'テンションとヒットゾーンの駆け引きに集中できる明快なゲージ配置。',
-          elements: [
-            { name: 'fish_distance_bar', type: 'gauge', text: '🐟 ターゲット距離: 18m / 30m', note: '上部の魚までの残り距離＆引き寄せ進捗バー', color: 'cyan', x: 18, y: 5, w: 64, h: 8, zIndex: 3, opacity: 0.95 },
-            { name: 'tension_hit_gauge', type: 'gauge', text: 'TENSION GAUGE  [=== HIT ZONE ===]', note: '中央の糸テンションゲージ（赤ゾーン超過で糸切れ、緑ゾーン維持で巻き上げ）', color: 'emerald', x: 22, y: 44, w: 56, h: 10, zIndex: 4, opacity: 0.95 },
-            { name: 'catch_equip_panel', type: 'panel', text: '竿: カーボンロッド\nエサ: ルアー (残り12)\n本日の釣果: 5匹', note: '左下の現在の装備・エサ残数・釣果サマリー', color: 'amber', x: 3, y: 74, w: 28, h: 22, zIndex: 3, opacity: 0.9 },
-            { name: 'reel_action_btn', type: 'button', text: '長押しで巻く [REEL]', note: '右下のメインリール巻き上げアクションボタン', color: 'rose', x: 72, y: 74, w: 24, h: 22, zIndex: 4, opacity: 1 },
-          ]
-        },
+        // ==================== 1. アクション・STG (8種) ====================
+        mkP('stg_v', 'action', 'game', '🚀', '縦STG', '4:3', 'シューティング 弾幕 縦スクロール 4:3',
+          '左プレイエリア、右サイドパネル（スコア・残機・ボム・パワー）の王道縦STG構成。',
+          '弾幕の視認性を最優先し、プレイ領域と右側HUDを明確に分離した硬派なレイアウト。', [
+          mkE('playfield', 'panel', '弾幕プレイ領域', '自機・敵・弾幕を描画するメインフィールド', 'slate', 2, 3, 66, 94, 1, 0.7),
+          mkE('boss_hp', 'gauge', 'BOSS HP', 'ボス出現時のみ上部に表示する体力バー', 'rose', 5, 5, 60, 4, 5, 1),
+          mkE('hiscore', 'text', 'HI-SCORE 98,540,000', 'ハイスコア表示（等幅フォント）', 'amber', 70, 5, 28, 7, 2, 1),
+          mkE('score', 'text', 'SCORE 12,345,600', '現在スコア表示', 'amber', 70, 14, 28, 7, 2, 1),
+          mkE('lives', 'gauge', 'PLAYER ★★★☆☆', '残機アイコン表示', 'rose', 70, 26, 28, 8, 2, 1),
+          mkE('bombs', 'gauge', 'BOMB ◆◆◆☆☆', 'ボム残数表示', 'emerald', 70, 36, 28, 8, 2, 1),
+          mkE('power', 'gauge', 'POWER 3.45 / 4.00', 'ショット火力ゲージ', 'blue', 70, 48, 28, 7, 2, 1),
+        ]),
+        mkP('stg_h', 'action', 'game', '✈️', '横STG', '16:9', 'シューティング 横スクロール グラディウス 16:9',
+          '上部スコア・残機・ハイスコア、下部パワーアップカプセル選択バーを備えた横STG構成。',
+          '横長の視野を広く保ち、下部にパワーアップゲージを配置するアーケード定番設計。', [
+          mkE('top_hud', 'panel', '1P 0048,200   HI 0999,900   残機 x3', '最上部のスコア・残機バー', 'amber', 2, 2, 96, 7, 4, 0.9),
+          mkE('boss_bar', 'gauge', 'BOSS SHIELD', 'ボス戦時に上部に表示される体力バー', 'rose', 24, 11, 52, 4, 4, 0.95),
+          mkE('play_area', 'panel', '横スクロールSTG プレイ領域', '自機・敵編隊・地形の描画領域', 'slate', 2, 11, 96, 74, 1, 0.3),
+          mkE('powerup_bar', 'list', '[SPEED UP] [MISSILE] [DOUBLE] [LASER] [OPTION] [SHIELD]', '下部のカプセル獲得でカーソルが進むパワーアップバー', 'cyan', 6, 87, 88, 10, 5, 0.95),
+        ]),
+        mkP('arpg', 'action', 'game', '⚔️', 'アクションRPG', '16:9', 'ARPG ソウルライク ボスHP 装備 16:9',
+          '左上HP/MP/スタミナ、左下十字装備スロット、右下ソウル数、下部ボスHPバー。',
+          '戦闘視界を広く保ち、ボス戦時のみ下部に巨大HPバーを表示する硬派ARPG構成。', [
+          mkE('hp_bar', 'gauge', 'HP (体力)', '左上の赤い体力ゲージ', 'rose', 3, 4, 28, 4, 3, 1),
+          mkE('mp_bar', 'gauge', 'MP / FP', 'HP直下の青い魔力ゲージ', 'blue', 3, 9, 22, 3.5, 3, 1),
+          mkE('stamina_bar', 'gauge', 'STAMINA', '緑のスタミナゲージ（自動回復）', 'emerald', 3, 13.5, 25, 3.5, 3, 1),
+          mkE('equip_cross', 'list', '十字装備 [魔法][右手][左手][回復x5]', '左下の4方向クイック装備スロット', 'slate', 3, 68, 18, 27, 4, 0.9),
+          mkE('boss_hp', 'gauge', '古龍ヴァルハザード HP 12,400/15,000', 'ボス戦時の下部中央巨大HPバー', 'rose', 24, 84, 52, 9, 5, 0.95),
+          mkE('souls', 'panel', '✨ 42,850 SOULS', '右下の所持ソウル/経験値表示', 'amber', 80, 86, 17, 8, 4, 0.9),
+        ]),
+        mkP('survivor', 'action', 'game', '🦇', 'ヴァンサバ系', '16:9', 'サバイバー ローグライク 16:9',
+          '上部全幅EXPバー、中央上タイマー＆撃破数、左上武器/パッシブ6枠、右上ポーズ。',
+          '全方位から敵が迫るため、UIを上端に薄く集約してプレイ視野を最大化。', [
+          mkE('exp_bar', 'gauge', 'EXP BAR', '最上部全幅の経験値バー', 'cyan', 0, 0, 100, 4, 5, 1),
+          mkE('level_txt', 'text', 'LV. 14', '右端の現在レベル', 'amber', 90, 5, 8, 6, 4, 1),
+          mkE('timer', 'text', '14:32', '中央上の生存タイマー', 'slate', 42, 6, 16, 9, 4, 1),
+          mkE('weapons', 'list', '武器 [1][2][3][4][5][6]', '左上の装備武器6スロット', 'blue', 2, 6, 28, 7, 4, 0.9),
+          mkE('passives', 'list', 'パッシブ [1][2][3][4][5][6]', '左上のパッシブ6スロット', 'purple', 2, 14, 28, 7, 4, 0.9),
+          mkE('kills_gold', 'text', '💀 2,480  🪙 1,250', '討伐数・獲得ゴールド', 'amber', 66, 6, 22, 6, 4, 1),
+          mkE('pause_btn', 'button', '❚❚', '右上ポーズボタン', 'slate', 92, 13, 6, 8, 4, 1),
+        ]),
+        mkP('fps', 'action', 'game', '🎯', 'FPS / TPS', '16:9', 'シューター ガンアクション 16:9',
+          '上部コンパス、左上ミニマップ、右上キルログ、中央クロスヘア、左下HP/アーマー、右下弾薬。',
+          '中央の視界を邪魔しない透明感重視のタクティカルHUD。', [
+          mkE('compass', 'panel', 'W --- NW --- N [005] --- NE --- E', '上部中央の方角コンパス', 'slate', 30, 2, 40, 6, 3, 0.85),
+          mkE('radar', 'image', 'RADAR / MAP', '左上ミニマップ', 'cyan', 2, 3, 16, 24, 3, 0.85),
+          mkE('kill_feed', 'list', 'PlayerA [AR] PlayerB\nPlayerC [SR] PlayerD', '右上キルログ', 'rose', 74, 3, 24, 16, 3, 0.85),
+          mkE('crosshair', 'image', '╋', '中央レティクル/クロスヘア', 'emerald', 47, 45, 6, 10, 5, 1),
+          mkE('hp_armor', 'gauge', '🛡️ 100 | ✚ HP 100', '左下アーマー＆体力バー', 'emerald', 2, 84, 24, 12, 4, 0.9),
+          mkE('skills', 'list', '[Q] スキル [E] グレネード', '中央下スキル枠', 'amber', 42, 86, 24, 10, 4, 0.9),
+          mkE('ammo', 'panel', '30 / 120 [ASSAULT RIFLE]', '右下残弾数・装備武器', 'blue', 72, 82, 26, 14, 4, 0.9),
+        ]),
+        mkP('platformer', 'action', 'game', '🍄', '2Dプラットフォーマー', '16:9', '横スクロール アクション ジャンプ 16:9',
+          '左上残機・ライフハート・コイン数、右上タイム＆スコア、左下パワーアップストック枠。',
+          'クラシックな横スクロールアクションの明快な情報配置。', [
+          mkE('life_coins', 'panel', '❤️❤️❤️  |  🪙 x42  |  👤 x3', '左上のライフ・コイン・残機表示', 'rose', 2, 3, 34, 8, 4, 0.95),
+          mkE('stage_time', 'panel', 'WORLD 1-2  |  ⏱️ 284  |  SCORE 014,500', '右上のワールド名・残り時間・スコア', 'amber', 60, 3, 38, 8, 4, 0.95),
+          mkE('stock_item', 'image', 'STOCK\n[🌟]', '中央上のストックアイテム枠', 'cyan', 46, 3, 8, 12, 4, 0.95),
+          mkE('play_canvas', 'panel', '2D PLATFORMER STAGE VIEW', 'キャラクター・足場・敵を描画するステージ領域', 'slate', 2, 16, 96, 80, 1, 0.3),
+        ]),
+        mkP('stealth', 'action', 'game', '🔦', 'ステルスアクション', '16:9', 'ステルス 隠密 ホラー 16:9',
+          '中央上視認インジケーター、左上目標、中央下インタラクト、左下スタミナ、右下ガジェット。',
+          '没入感を損なわない極限まで抑えたミニマルHUD。', [
+          mkE('eye_indicator', 'image', '👁️ 隠密状態', '敵からの視認度・騒音インジケーター', 'amber', 45, 5, 10, 10, 4, 0.85),
+          mkE('objective', 'text', '目標: 警備室の端末をハックする', '左上の現在目標メモ', 'slate', 3, 4, 28, 7, 3, 0.8),
+          mkE('interact', 'text', '[E] ダクトを開ける', '対象接近時に表示する操作プロンプト', 'cyan', 38, 66, 24, 7, 5, 0.95),
+          mkE('stamina', 'gauge', '🏃 スタミナ 85% | 🔇 静音', '左下スタミナ＆騒音バー', 'emerald', 3, 84, 26, 12, 4, 0.85),
+          mkE('gadgets', 'list', '[1] 麻酔銃 [2] 煙幕 [3] 音 decoy', '右下クイックガジェット枠', 'blue', 72, 84, 25, 12, 4, 0.85),
+        ]),
+        mkP('battleroyale', 'action', 'game', '🪂', 'バトロワHUD', '16:9', 'バトルロイヤル スクワッド 収縮 16:9',
+          '右上残り人数/部隊数/キル数＆ミニマップ、左下味方スクワッドHP、中央下HP/シールド、右下武器2枠。',
+          '部隊連携と安全地帯収縮の把握に特化したバトルロイヤル定番レイアウト。', [
+          mkE('compass_br', 'panel', 'N --- 015 --- NE --- E (ピン距離 120m)', '上部コンパス＆味方ピン', 'slate', 28, 2, 44, 5, 3, 0.85),
+          mkE('alive_stats', 'panel', '生存: 24 | 部隊: 8 | キル: 4', '右上ステータスバー', 'amber', 74, 2, 24, 6, 4, 0.9),
+          mkE('br_minimap', 'image', 'SAFE ZONE MAP\n収縮まで 01:15', '右上ミニマップ＆収縮タイマー', 'cyan', 80, 9, 18, 24, 3, 0.88),
+          mkE('squad_hp', 'list', '味方A [Shield/HP]\n味方B [Shield/HP]\n味方C [DOWN!]', '左下スクワッドメンバー体力', 'emerald', 2, 68, 20, 26, 4, 0.9),
+          mkE('my_hp_shield', 'gauge', 'SHIELD 100 | HP 100', '中央下自分のシールド＆体力', 'blue', 34, 86, 32, 10, 4, 0.95),
+          mkE('weapon_slots', 'panel', '[1] R-301 (28/180)\n[2] ショットガン (6/24)', '右下メイン/サブ武器＆回復スロット', 'purple', 72, 80, 26, 16, 4, 0.9),
+        ]),
 
-        // --- [RPG・カード・戦略 (8種)] ---
-        {
-          id: 'turn_rpg',
-          category: 'rpg',
-          icon: '🛡️',
-          title: 'ターン制コマンドRPG',
-          tags: 'JRPG コマンドバトル パーティ 16:9',
-          aspectRatio: '16:9',
-          desc: '上部敵ステータス＆行動順バー、中央バトルエリア、左下コマンドメニュー、右下パーティステータス。',
-          concept: 'JRPG定番のコマンド選択型バトル画面。コマンドとパーティのHP/MPが一目で分かる構造。',
-          elements: [
-            { name: 'enemy_status_bar', type: 'panel', text: 'ドラゴン Lv.30  HP 4,500/5,000', note: '上部中央のターゲット敵ステータス＆バフ表示', color: 'rose', x: 18, y: 2, w: 64, h: 9, zIndex: 3, opacity: 0.95 },
-            { name: 'turn_order_bar', type: 'list', text: '行動順: [勇]>[敵]>[魔]>[僧]', note: '右上のタイムライン・行動順アイコン列', color: 'amber', x: 84, y: 2, w: 14, h: 40, zIndex: 3, opacity: 1 },
-            { name: 'battle_stage_area', type: 'image', text: 'BATTLE STAGE AREA', note: '中央の敵グループ・エフェクト描画領域', color: 'purple', x: 16, y: 14, w: 66, h: 46, zIndex: 1, opacity: 0.75 },
-            { name: 'command_menu', type: 'list', text: '▶ たたかう\n   まほう / スキル\n   アイテム\n   ぼうぎょ', note: '左下のメインコマンド選択ウィンドウ', color: 'blue', x: 2, y: 64, w: 28, h: 33, zIndex: 4, opacity: 1 },
-            { name: 'party_status_panel', type: 'list', text: '勇者 HP120/MP40 | 魔法使い HP80/MP95 | 僧侶 HP95/MP80 | 盗賊 HP100/MP30', note: '右下のパーティ4人ステータスカード一覧', color: 'emerald', x: 32, y: 64, w: 66, h: 33, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'arpg',
-          category: 'rpg',
-          icon: '⚔️',
-          title: 'アクションRPG / ソウルライク HUD',
-          tags: 'ARPG ソウルライク ボスHP 装備スロット 16:9',
-          aspectRatio: '16:9',
-          desc: '左上HP/FP/スタミナゲージ、左下十字装備スロット（右手・左手・魔法・アイテム）、右下ソウル所持数、下部ボスHPバー。',
-          concept: '硬派なダークファンタジー向けHUD。画面中央の戦闘視界を広く保ち、ボス戦時のみ下部に巨大HPバーを表示。',
-          elements: [
-            { name: 'hp_gauge', type: 'gauge', text: 'HP (体力)', note: '左上の赤い体力ゲージ（ダメージ時に遅延減少演出）', color: 'rose', x: 3, y: 4, w: 28, h: 4, zIndex: 3, opacity: 1 },
-            { name: 'fp_gauge', type: 'gauge', text: 'FP / MP (魔力)', note: 'HP直下の青い魔力・戦技ゲージ', color: 'blue', x: 3, y: 9, w: 22, h: 3.5, zIndex: 3, opacity: 1 },
-            { name: 'stamina_gauge', type: 'gauge', text: 'STAMINA (スタミナ)', note: 'FP直下の緑のスタミナゲージ（自動回復）', color: 'emerald', x: 3, y: 13.5, w: 25, h: 3.5, zIndex: 3, opacity: 1 },
-            { name: 'equip_cross_slots', type: 'list', text: '十字装備枠 [魔法] [右手] [左手] [回復瓶 x5]', note: '左下の4方向クイック切替装備スロット', color: 'slate', x: 3, y: 68, w: 18, h: 27, zIndex: 4, opacity: 0.9 },
-            { name: 'boss_hp_bar', type: 'gauge', text: '古龍ヴァルハザード  HP 12,400 / 15,000', note: 'ボス戦時のみ画面下部中央に出現する巨大なボス体力バー', color: 'rose', x: 24, y: 84, w: 52, h: 9, zIndex: 5, opacity: 0.95 },
-            { name: 'souls_counter', type: 'panel', text: '✨ 42,850 SOULS', note: '右下の獲得経験値（ソウル/ルーン）カウンター', color: 'amber', x: 80, y: 86, w: 17, h: 8, zIndex: 4, opacity: 0.9 },
-          ]
-        },
-        {
-          id: 'card',
-          category: 'rpg',
-          icon: '🃏',
-          title: 'カード構築ローグライク',
-          tags: 'デッキ構築 スレスパ ローグライク 16:9',
-          aspectRatio: '16:9',
-          desc: '上部階層・HP・ゴールド・レリック欄、中央敵＆自キャラ、左下エナジー＆山札、中央下手札、右下捨て札＆ターン終了。',
-          concept: 'Slay the Spire系の情報整理を踏襲。手札の視認性と敵の次行動（インテント）が一目で分かる構成。',
-          elements: [
-            { name: 'top_status_bar', type: 'panel', text: 'HP 68/80 | 145G | Floor 12', note: '最上部の共通ステータスバー（HP・所持金・階層・設定）', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 3, opacity: 1 },
-            { name: 'relic_bar', type: 'list', text: 'Relics [🏺][🗡️][🛡️][💍]', note: '所持レリックアイコン横並び（ホバーでツールチップ）', color: 'amber', x: 2, y: 9, w: 70, h: 7, zIndex: 3, opacity: 1 },
-            { name: 'player_area', type: 'image', text: 'PLAYER (Block 12)', note: '左側プレイヤーキャラ＆HPバー表示領域', color: 'blue', x: 14, y: 30, w: 18, h: 30, zIndex: 2, opacity: 1 },
-            { name: 'enemy_intent_icon', type: 'text', text: '⚔️ 攻撃 18', note: '敵頭上の次ターン行動予告（インテント）', color: 'rose', x: 68, y: 20, w: 14, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'enemy_area', type: 'image', text: 'ENEMY (HP 120/150)', note: '右側エネミー＆HPバー表示領域', color: 'purple', x: 64, y: 30, w: 22, h: 30, zIndex: 2, opacity: 1 },
-            { name: 'energy_orb', type: 'text', text: '⚡ 3/3', note: '左下の現在エナジー表示（円形オーブ）', color: 'amber', x: 3, y: 68, w: 10, h: 14, zIndex: 5, opacity: 1 },
-            { name: 'draw_pile_btn', type: 'button', text: '山札 (14)', note: 'クリックで山札一覧モーダルを開く', color: 'cyan', x: 3, y: 85, w: 10, h: 12, zIndex: 4, opacity: 1 },
-            { name: 'hand_cards_area', type: 'list', text: 'HAND CARDS (5)', note: '扇状に並ぶ手札エリア（ホバーで拡大・ドラッグで使用）', color: 'blue', x: 16, y: 70, w: 68, h: 28, zIndex: 4, opacity: 1 },
-            { name: 'end_turn_btn', type: 'button', text: 'ターン終了', note: 'ターン終了ボタン', color: 'rose', x: 86, y: 70, w: 12, h: 11, zIndex: 5, opacity: 1 },
-            { name: 'discard_pile_btn', type: 'button', text: '捨て札 (6)', note: 'クリックで捨て札一覧モーダルを開く', color: 'slate', x: 87, y: 85, w: 10, h: 12, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'autobattler',
-          category: 'rpg',
-          icon: '♟️',
-          title: 'オートバトラー / タクティクス',
-          tags: 'オートチェス TFT 戦略 ショップ シナジー 16:9',
-          aspectRatio: '16:9',
-          desc: '上部ラウンド＆タイマー、左シナジー一覧、右プレイヤー順位表、下部ユニット購入ショップ＆リロール/レベルアップ。',
-          concept: '盤面配置とショップ購入を素早く往復できる構成。シナジー発動状況を左端に縦一覧で表示。',
-          elements: [
-            { name: 'top_round_timer', type: 'panel', text: 'ROUND 3-2  |  ⏱️ 00:25  |  🪙 34G (利子+3)  |  配置 6/7', note: '上部中央のラウンド進行・準備タイマー・所持金バー', color: 'amber', x: 18, y: 2, w: 64, h: 9, zIndex: 4, opacity: 0.95 },
-            { name: 'synergy_list', type: 'list', text: 'シナジー\n・戦士 (4/4)\n・魔法使い (2/3)\n・エルフ (2/2)', note: '左端の発動中シナジー・クラスボーナス縦リスト', color: 'purple', x: 2, y: 14, w: 15, h: 56, zIndex: 3, opacity: 0.9 },
-            { name: 'battle_board_area', type: 'panel', text: 'HEX / GRID BATTLE BOARD', note: '中央のユニット配置・自動戦闘盤面', color: 'slate', x: 19, y: 14, w: 62, h: 56, zIndex: 1, opacity: 0.45 },
-            { name: 'player_ranking', type: 'list', text: '順位表\n1. You (88HP)\n2. CPU_A (74HP)\n3. CPU_B (60HP)', note: '右端の全プレイヤー体力・順位リスト', color: 'rose', x: 83, y: 14, w: 15, h: 56, zIndex: 3, opacity: 0.9 },
-            { name: 'reroll_lvl_panel', type: 'panel', text: '[レベルUP 4G]\n[リロール 2G]', note: '左下の経験値購入・ショップ更新ボタン枠', color: 'blue', x: 2, y: 73, w: 18, h: 24, zIndex: 4, opacity: 0.95 },
-            { name: 'unit_shop_bar', type: 'list', text: 'ユニット購入ショップ [枠1] [枠2] [枠3] [枠4] [枠5]', note: '下部の5体ユニット購入カードスロット', color: 'emerald', x: 22, y: 73, w: 76, h: 24, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'tower_defense',
-          category: 'rpg',
-          icon: '🏰',
-          title: 'タワーディフェンス',
-          tags: 'TD 防衛 戦略 ウェーブ 16:9',
-          aspectRatio: '16:9',
-          desc: '左上ウェーブ・拠点ライフ・コスト、右上倍速/一時停止/次ウェーブ早送り、下部配置ユニットカード列＆スキル。',
-          concept: '敵の進行ルートを広く視認しながら、下部からタワーやユニットをドラッグ配置できる王道TD構成。',
-          elements: [
-            { name: 'td_status_bar', type: 'panel', text: 'WAVE 8/15  |  ❤️ 拠点 18/20  |  ⚡ コスト 45', note: '左上のウェーブ数・残存拠点耐久・配置コスト表示', color: 'amber', x: 2, y: 2, w: 46, h: 9, zIndex: 4, opacity: 0.95 },
-            { name: 'td_speed_controls', type: 'list', text: '[次WAVE呼出] [1x / 2x] [❚❚]', note: '右上の早送り・倍速・一時停止コントロール', color: 'slate', x: 70, y: 2, w: 28, h: 9, zIndex: 4, opacity: 0.95 },
-            { name: 'td_map_area', type: 'panel', text: 'TOWER DEFENSE ROUTE MAP', note: '敵の進行ルートとタワー配置マスを描画するメイン領域', color: 'slate', x: 2, y: 13, w: 96, h: 63, zIndex: 1, opacity: 0.4 },
-            { name: 'tower_deploy_dock', type: 'list', text: '配置ユニット/タワー [弓 10] [魔 15] [盾 12] [砲 25] [支援 18]', note: '下部のドラッグ配置用タワー＆ユニットカード一覧', color: 'blue', x: 2, y: 78, w: 78, h: 19, zIndex: 4, opacity: 0.95 },
-            { name: 'commander_skill_btn', type: 'button', text: '☄️ 全体スキル\n(READY)', note: '右下のクールダウン制・切り札メテオ/支援スキルボタン', color: 'rose', x: 82, y: 78, w: 16, h: 19, zIndex: 5, opacity: 1 },
-          ]
-        },
-        {
-          id: 'inventory_screen',
-          category: 'rpg',
-          icon: '🎒',
-          title: 'ハクスラ・インベントリ＆装備画面',
-          tags: '装備 インベントリ アイテム ステータス 16:9',
-          aspectRatio: '16:9',
-          desc: '上部タブ＆所持金、左キャラクター装備スロット＆ステータス詳細、右グリッドインベントリ＆ソート、下部アイテム比較ツールチップ。',
-          concept: '装備変更時のステータス増減（緑/赤）を直感的に比較できるハクスラ定番の2ペイン構成。',
-          elements: [
-            { name: 'top_nav_gold', type: 'panel', text: '[装備] [アイテム] [スキル] [マップ]    🪙 24,800 G', note: '最上部のメニュータブ切替と所持金表示', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'char_equip_slots', type: 'panel', text: 'キャラ立ち絵＆装備枠\n[頭][武器][鎧][盾][アクセ]', note: '左上のキャラクターモデルと各部位の装備スロット', color: 'purple', x: 2, y: 12, w: 42, h: 46, zIndex: 3, opacity: 0.9 },
-            { name: 'char_stats_panel', type: 'panel', text: 'ATK 245 (+18) | DEF 180 | CRIT 24% | SPD 112', note: '左下の詳細ステータス一覧（装備比較時は差分を色分け）', color: 'emerald', x: 2, y: 60, w: 42, h: 37, zIndex: 3, opacity: 0.9 },
-            { name: 'inventory_sort_bar', type: 'list', text: 'ソート: [レア度順] [入手順] [種別フィルタ]', note: '右上のインベントリ並び替え・フィルタバー', color: 'blue', x: 46, y: 12, w: 52, h: 7, zIndex: 3, opacity: 0.95 },
-            { name: 'inventory_grid', type: 'list', text: 'インベントリグリッド (8 x 5 スロット)', note: '右中央のアイテムアイコン一覧（レア度別枠色付き）', color: 'cyan', x: 46, y: 21, w: 52, h: 48, zIndex: 2, opacity: 0.9 },
-            { name: 'item_compare_tooltip', type: 'modal', text: '選択中: 炎の大剣 [Legendary] ATK+85 (現在装備と比較: +18)', note: '右下のアイテム詳細＆現在装備との比較ツールチップ枠', color: 'amber', x: 46, y: 71, w: 52, h: 26, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'dungeon_3d',
-          category: 'rpg',
-          icon: '🧭',
-          title: '3DダンジョンRPG',
-          tags: 'DRPG ウィザードリィ 一人称 迷宮 4:3',
-          aspectRatio: '4:3',
-          desc: '左上3D一人称迷宮ビュー、右上オートマッピング＆コンパス、中央下メッセージログ、最下部パーティ6人ステータス。',
-          concept: '古典的かつ機能美あふれる4:3の3DダンジョンRPG構成。迷宮・地図・ログ・パーティを1画面に集約。',
-          elements: [
-            { name: 'first_person_view', type: 'image', text: '3D FIRST-PERSON DUNGEON VIEW', note: '左上の一人称視点ダンジョン描画ウィンドウ', color: 'purple', x: 2, y: 3, w: 62, h: 52, zIndex: 2, opacity: 0.9 },
-            { name: 'compass_floor_info', type: 'panel', text: 'B3F  (X:12, Y:08)  方角: [N]', note: '右上の階層・現在座標・コンパス表示', color: 'amber', x: 66, y: 3, w: 32, h: 9, zIndex: 3, opacity: 0.95 },
-            { name: 'automap_panel', type: 'image', text: 'AUTO MAP (グリッド地図)', note: '右側の踏破済みオートマッピング領域', color: 'cyan', x: 66, y: 14, w: 32, h: 41, zIndex: 3, opacity: 0.9 },
-            { name: 'dungeon_message_log', type: 'panel', text: '目の前に鉄格子の扉がある。[調べる] [キャンプ]', note: '中央下の探索ログ・イベントテキスト・クイックコマンド枠', color: 'slate', x: 2, y: 57, w: 96, h: 14, zIndex: 3, opacity: 0.95 },
-            { name: 'party_6_status', type: 'list', text: '前衛: [戦][騎][盗]  |  後衛: [僧][魔][司] (各HP/MP/状態)', note: '最下部のパーティ最大6人ステータス一覧枠', color: 'emerald', x: 2, y: 73, w: 96, h: 24, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'board_mahjong',
-          category: 'rpg',
-          icon: '🀄',
-          title: '麻雀・ボードゲーム卓上UI',
-          tags: '麻雀 ボードゲーム テーブルゲーム 対戦 16:9',
-          aspectRatio: '16:9',
-          desc: '四方のプレイヤー情報枠、中央卓上（場風・ドラ・残り牌・捨て牌）、右下鳴き/アクションボタン、最下部手牌エリア。',
-          concept: '4人対戦テーブルゲームの標準レイアウト。卓中央の場況と自分の手牌・アクション選択を明瞭に分離。',
-          elements: [
-            { name: 'top_player_info', type: 'panel', text: '対面 (北) 25,000点', note: '画面上部の対面プレイヤー情報と手牌（裏面）', color: 'slate', x: 32, y: 2, w: 36, h: 10, zIndex: 3, opacity: 0.9 },
-            { name: 'left_player_info', type: 'panel', text: '上家 (西)\n24,000点', note: '左側のプレイヤー情報枠', color: 'slate', x: 2, y: 24, w: 14, h: 38, zIndex: 3, opacity: 0.9 },
-            { name: 'right_player_info', type: 'panel', text: '下家 (南)\n26,000点', note: '右側のプレイヤー情報枠', color: 'slate', x: 84, y: 24, w: 14, h: 38, zIndex: 3, opacity: 0.9 },
-            { name: 'center_table_area', type: 'panel', text: '東1局 0本場 | 残 42 | ドラ [發]\n（四方の捨て牌・河エリア）', note: '中央の卓上情報（局数・本場・残り枚数・捨て牌）', color: 'emerald', x: 20, y: 16, w: 60, h: 52, zIndex: 1, opacity: 0.7 },
-            { name: 'action_call_btns', type: 'list', text: '[ポン] [チー] [カン] [リーチ] [ロン] [スキップ]', note: '手牌右上にポップアップ表示される鳴き・宣言ボタン群', color: 'rose', x: 46, y: 70, w: 50, h: 10, zIndex: 5, opacity: 0.98 },
-            { name: 'my_hand_tiles', type: 'list', text: '自分 (東) 25,000点  |  手牌 13枚 + ツモ牌', note: '最下部の自分の手牌エリア（クリックで打牌）', color: 'blue', x: 10, y: 82, w: 80, h: 16, zIndex: 4, opacity: 0.95 },
-          ]
-        },
+        // ==================== 2. RPG・カード・戦略 (8種) ====================
+        mkP('turn_rpg', 'rpg', 'game', '🛡️', 'ターン制コマンドRPG', '16:9', 'JRPG コマンドバトル パーティ 16:9',
+          '上部敵ステータス、右上行動順、中央バトルステージ、左下コマンド、右下パーティ4人枠。',
+          'JRPG定番のコマンド選択型バトル画面。', [
+          mkE('enemy_bar', 'panel', 'ドラゴン Lv.30  HP 4,500/5,000', '上部ターゲット敵ステータス', 'rose', 18, 2, 64, 9, 3, 0.95),
+          mkE('turn_order', 'list', '行動順: [勇]>[敵]>[魔]>[僧]', '右上タイムライン行動順', 'amber', 84, 2, 14, 40, 3, 1),
+          mkE('battle_stage', 'image', 'BATTLE STAGE AREA', '中央の敵・エフェクト領域', 'purple', 16, 14, 66, 46, 1, 0.75),
+          mkE('cmd_menu', 'list', '▶ たたかう\n   まほう\n   アイテム\n   ぼうぎょ', '左下コマンドウィンドウ', 'blue', 2, 64, 28, 33, 4, 1),
+          mkE('party_panel', 'list', '勇者 HP120/MP40 | 魔 HP80/MP95 | 僧 HP95/MP80 | 盗 HP100/MP30', '右下パーティ4人ステータス', 'emerald', 32, 64, 66, 33, 4, 1),
+        ]),
+        mkP('card_rogue', 'rpg', 'game', '🃏', 'カード構築ローグライク', '16:9', 'デッキ構築 スレスパ カード 16:9',
+          '上部HP/ゴールド/レリック、中央自キャラ＆敵インテント、左下エナジー/山札、中央下手札、右下ターン終了。',
+          'Slay the Spire系の情報整理を踏襲したデッキ構築バトルUI。', [
+          mkE('top_bar', 'panel', 'HP 68/80 | 145G | Floor 12', '最上部ステータスバー', 'slate', 0, 0, 100, 8, 3, 1),
+          mkE('relics', 'list', 'Relics [🏺][🗡️][🛡️][💍]', '所持レリック一覧', 'amber', 2, 9, 70, 7, 3, 1),
+          mkE('player', 'image', 'PLAYER (Block 12)', '左側プレイヤー領域', 'blue', 14, 30, 18, 30, 2, 1),
+          mkE('enemy_intent', 'text', '⚔️ 攻撃 18', '敵の次ターン行動予告', 'rose', 68, 20, 14, 8, 4, 1),
+          mkE('enemy', 'image', 'ENEMY (HP 120/150)', '右側エネミー領域', 'purple', 64, 30, 22, 30, 2, 1),
+          mkE('energy', 'text', '⚡ 3/3', '左下エナジーオーブ', 'amber', 3, 68, 10, 14, 5, 1),
+          mkE('draw_pile', 'button', '山札 (14)', '山札一覧モーダル', 'cyan', 3, 85, 10, 12, 4, 1),
+          mkE('hand_cards', 'list', 'HAND CARDS (5)', '扇状に並ぶ手札エリア', 'blue', 16, 70, 68, 28, 4, 1),
+          mkE('end_turn', 'button', 'ターン終了', 'ターン終了ボタン', 'rose', 86, 70, 12, 11, 5, 1),
+          mkE('discard', 'button', '捨て札 (6)', '捨て札一覧モーダル', 'slate', 87, 85, 10, 12, 4, 1),
+        ]),
+        mkP('srpg', 'rpg', 'game', '♟️', 'タクティクスSRPG', '16:9', 'シミュレーションRPG マス目 戦略 16:9',
+          '上部ターン＆勝利条件、中央クォータービュー/グリッド盤面、左下選択ユニット詳細、右下地形＆コマンド。',
+          'FEやFFT系の戦略マス目バトル向けUI。ユニット情報と地形補正を即座に確認可能。', [
+          mkE('turn_goal', 'panel', 'TURN 4 (自軍フェイズ)  |  勝利条件: 敵将の撃破', '上部ターン表示・勝利条件', 'amber', 2, 2, 62, 8, 4, 0.95),
+          mkE('phase_end_btn', 'button', 'フェイズ終了', '右上ターン終了ボタン', 'rose', 82, 2, 16, 8, 4, 1),
+          mkE('tactics_grid', 'panel', 'TACTICS GRID MAP (移動範囲青 / 攻撃範囲赤)', '中央の戦略マップ盤面', 'slate', 2, 12, 96, 62, 1, 0.4),
+          mkE('unit_card', 'panel', '騎士アレン Lv.12 | HP 42/45 | 移動 6 | 装備: 銀の槍', '左下の選択中ユニット詳細カード', 'blue', 2, 76, 46, 22, 4, 0.95),
+          mkE('terrain_cmd', 'panel', '地形: 森 (回避+20% / 防御+1)  |  [攻撃][スキル][待機]', '右下の地形効果＆行動コマンド', 'emerald', 50, 76, 48, 22, 4, 0.95),
+        ]),
+        mkP('hack_inv', 'rpg', 'game', '🎒', 'ハクスラ・インベントリ', '16:9', '装備 インベントリ アイテム 比較 16:9',
+          '上部タブ＆所持金、左キャラ装備枠＆ステータス、右グリッドインベントリ＆比較ツールチップ。',
+          '装備変更時のステータス増減を直感的に比較できるハクスラ定番2ペイン構成。', [
+          mkE('nav_gold', 'panel', '[装備] [アイテム] [スキル] [マップ]   🪙 24,800 G', '最上部タブ＆所持金', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('equip_slots', 'panel', 'キャラ装備枠 [頭][武器][鎧][盾][アクセ]', '左上キャラクター＆部位装備枠', 'purple', 2, 12, 42, 46, 3, 0.9),
+          mkE('stats_panel', 'panel', 'ATK 245 (+18) | DEF 180 | CRIT 24%', '左下詳細ステータス', 'emerald', 2, 60, 42, 37, 3, 0.9),
+          mkE('inv_grid', 'list', 'インベントリグリッド (8 x 5 スロット)', '右上アイテムアイコン一覧', 'cyan', 46, 12, 52, 57, 2, 0.9),
+          mkE('compare_tip', 'modal', '選択中: 炎の大剣 [Legendary] ATK+85 (比較: +18)', '右下装備比較ツールチップ', 'amber', 46, 71, 52, 26, 4, 0.95),
+        ]),
+        mkP('rts', 'rpg', 'game', '🚩', 'RTSリアルタイム戦略', '16:9', 'RTS リアルタイムストラテジー 資源 16:9',
+          '上部資源バー（食料・木材・金・人口）、左下ミニマップ、中央下選択部隊ステータス、右下コマンドグリッド。',
+          'AoEやStarCraft系の王道RTSレイアウト。下部に操作パネルを集約しマップ視界を広く確保。', [
+          mkE('rts_resources', 'panel', '🌾 1,240 | 🪵 850 | 🪙 620 | 👥 45/60  |  ⏱️ 12:40', '最上部の資源・人口・経過時間バー', 'amber', 0, 0, 100, 7, 4, 0.95),
+          mkE('rts_viewport', 'panel', 'RTS BATTLEFIELD VIEWPORT (ドラッグで範囲選択)', 'メイン戦場マップ領域', 'slate', 0, 7, 100, 68, 1, 0.3),
+          mkE('rts_minimap', 'image', 'TACTICAL MINIMAP', '左下の全体戦況ミニマップ', 'cyan', 1, 76, 22, 23, 4, 0.95),
+          mkE('selected_units', 'list', '選択中部隊 (12体) [歩兵x8][弓兵x4] HP一覧', '中央下の選択ユニット群ステータス', 'emerald', 24, 76, 48, 23, 4, 0.95),
+          mkE('cmd_grid', 'list', 'コマンド (3x3)\n[移動][攻撃][停止][陣形][生産]', '右下の建築・生産・命令コマンドカード', 'blue', 73, 76, 26, 23, 4, 0.95),
+        ]),
+        mkP('autobattler', 'rpg', 'game', '♞', 'オートバトラー', '16:9', 'オートチェス TFT シナジー ショップ 16:9',
+          '上部ラウンド＆タイマー、左シナジー一覧、右プレイヤー順位表、下部ユニットショップ＆リロール。',
+          '盤面配置とショップ購入を素早く往復できるオートバトラー標準構成。', [
+          mkE('round_timer', 'panel', 'ROUND 3-2 | ⏱️ 00:25 | 🪙 34G | 配置 6/7', '上部ラウンド・タイマー・所持金', 'amber', 18, 2, 64, 9, 4, 0.95),
+          mkE('synergy', 'list', 'シナジー\n・戦士 (4/4)\n・魔法 (2/3)', '左端の発動中シナジー一覧', 'purple', 2, 14, 15, 56, 3, 0.9),
+          mkE('board', 'panel', 'HEX BATTLE BOARD', '中央の自動戦闘盤面', 'slate', 19, 14, 62, 56, 1, 0.45),
+          mkE('ranking', 'list', '順位表\n1. You (88)\n2. CPU (74)', '右端プレイヤー体力順位表', 'rose', 83, 14, 15, 56, 3, 0.9),
+          mkE('reroll', 'panel', '[レベルUP 4G]\n[リロール 2G]', '左下経験値・更新ボタン', 'blue', 2, 73, 18, 24, 4, 0.95),
+          mkE('unit_shop', 'list', '購入ショップ [枠1][枠2][枠3][枠4][枠5]', '下部5体ユニット購入スロット', 'emerald', 22, 73, 76, 24, 4, 0.95),
+        ]),
+        mkP('roguelike_dun', 'rpg', 'game', '🗝️', 'ローグライクダンジョン', '16:9', '不思議のダンジョン ローグライク 満腹度 16:9',
+          '上部階層・Lv・HP・満腹度・所持金、右上透過ミニマップ、下部メッセージログ＆クイックアイテム。',
+          'ターン制ダンジョン探索に必須の満腹度・ログ・透過マップを整理した構成。', [
+          mkE('dun_top', 'panel', 'B12F | Lv.18 | HP 92/110 | 🍙 78/100 | 🪙 3,200G', '最上部の階層・HP・満腹度バー', 'emerald', 2, 2, 72, 8, 4, 0.95),
+          mkE('dun_minimap', 'image', 'DUNGEON MAP (透過)', '右上の踏破済みミニマップ', 'cyan', 76, 2, 22, 28, 4, 0.8),
+          mkE('dun_view', 'panel', 'TOP-DOWN GRID DUNGEON', '中央のグリッドダンジョン描画領域', 'slate', 2, 12, 96, 62, 1, 0.35),
+          mkE('dun_log', 'panel', 'スライムに24のダメージ！\nおにぎりを拾った。', '左下の行動ログウィンドウ', 'slate', 2, 76, 64, 21, 4, 0.92),
+          mkE('dun_quick', 'list', '[持ち物] [足元] [ダッシュ] [中断]', '右下のクイックコマンド枠', 'blue', 68, 76, 30, 21, 4, 0.95),
+        ]),
+        mkP('monster_rpg', 'rpg', 'game', '🐉', 'モンスター育成RPG', '16:9', 'モンスター 捕獲 技4つ バトル 16:9',
+          '左上相手モンスターHP、右下自分モンスターHP＆EXP、左下メッセージ枠、右下4択コマンド/技枠。',
+          'モンスター対戦・捕獲RPGの定番2対2レイアウト。属性相性とPP表示に対応。', [
+          mkE('foe_box', 'panel', '野生のドラゴ Lv.24 ♂\nHP [████████░░]', '左上の相手モンスター情報枠', 'rose', 4, 6, 36, 16, 4, 0.95),
+          mkE('foe_sprite', 'image', '相手モンスター', '右上の相手モンスター表示領域', 'purple', 60, 8, 28, 34, 2, 0.85),
+          mkE('ally_sprite', 'image', '自分モンスター (背面)', '左中央の自分モンスター表示領域', 'cyan', 12, 34, 28, 34, 2, 0.85),
+          mkE('ally_box', 'panel', 'ファイアウルフ Lv.25 ♀\nHP 78/84 | EXP [████░░]', '右中央の自分モンスター情報枠', 'emerald', 56, 48, 40, 18, 4, 0.95),
+          mkE('msg_box', 'panel', 'ファイアウルフは どうする？', '左下のバトルメッセージ枠', 'slate', 2, 70, 54, 27, 4, 0.95),
+          mkE('move_cmd', 'list', '[たたかう] [バッグ]\n[モンスター] [にげる]', '右下の2x2コマンド/技選択枠', 'blue', 58, 70, 40, 27, 4, 0.95),
+        ]),
 
-        // --- [音ゲー・格闘・パズル (8種)] ---
-        {
-          id: 'rhythm',
-          category: 'rhythm',
-          icon: '🎵',
-          title: '音ゲー・レーン落下型',
-          tags: '音ゲー リズム ノーツ 16:9',
-          aspectRatio: '16:9',
-          desc: '中央レーン＆判定ライン、左上楽曲情報＆ライフ、右上スコア＆達成率、中央上コンボ表示。',
-          concept: 'ノーツの視認性を妨げない高コントラスト設計。判定文字とコンボを視線移動の少ない中央付近に集約。',
-          elements: [
-            { name: 'lane_area', type: 'panel', text: '4/6-KEY NOTES LANE', note: 'ノーツが降ってくる中央レーン背景（半透明ブラック）', color: 'slate', x: 30, y: 12, w: 40, h: 86, zIndex: 1, opacity: 0.85 },
-            { name: 'judge_line', type: 'gauge', text: 'JUDGE LINE', note: 'ノーツのタイミング判定ライン（押下時にレーンごとに発光）', color: 'cyan', x: 30, y: 82, w: 40, h: 4, zIndex: 4, opacity: 1 },
-            { name: 'combo_display', type: 'text', text: '342 COMBO', note: 'レーン中央上のコンボ数表示（更新ごとにバウンス）', color: 'amber', x: 38, y: 24, w: 24, h: 12, zIndex: 5, opacity: 1 },
-            { name: 'judge_text', type: 'text', text: 'PERFECT!', note: '判定結果テキスト（PERFECT/GREAT/GOOD/MISS）', color: 'rose', x: 40, y: 68, w: 20, h: 8, zIndex: 5, opacity: 1 },
-            { name: 'song_life_panel', type: 'panel', text: '♪ Song Title [EXPERT]\nLIFE ████████░░ 80%', note: '左上の楽曲情報とライフゲージ', color: 'emerald', x: 2, y: 3, w: 26, h: 15, zIndex: 3, opacity: 0.95 },
-            { name: 'score_rate_panel', type: 'panel', text: 'SCORE 0,948,200\n98.45% (S+)', note: '右上の現在スコアと達成率・ランク表示', color: 'blue', x: 72, y: 3, w: 20, h: 15, zIndex: 3, opacity: 0.95 },
-            { name: 'pause_btn', type: 'button', text: '❚❚', note: '右上ポーズボタン', color: 'slate', x: 93, y: 3, w: 5, h: 9, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'fighting',
-          category: 'rhythm',
-          icon: '🥊',
-          title: '2D格闘ゲーム',
-          tags: '格ゲー 対戦 1P 2P 16:9',
-          aspectRatio: '16:9',
-          desc: '上部1P/2P体力ゲージ＆タイマー＆ラウンド表示、左下/右下超必殺技ゲージ、中央上コンボ/KO表示。',
-          concept: '対戦格闘のスタンダード。中央から左右へ減る体力バーと、下部の超必殺技ゲージで視認性を統一。',
-          elements: [
-            { name: 'p1_hp_gauge', type: 'gauge', text: '1P HP (右→左へ減少)', note: '1P側体力ゲージ（中央から左に向かって減少）', color: 'emerald', x: 4, y: 4, w: 40, h: 7, zIndex: 3, opacity: 1 },
-            { name: 'match_timer', type: 'text', text: '99', note: '上部中央のカウントダウンタイマー', color: 'amber', x: 46, y: 3, w: 8, h: 11, zIndex: 4, opacity: 1 },
-            { name: 'p2_hp_gauge', type: 'gauge', text: '2P HP (左→右へ減少)', note: '2P側体力ゲージ（中央から右に向かって減少）', color: 'emerald', x: 56, y: 4, w: 40, h: 7, zIndex: 3, opacity: 1 },
-            { name: 'p1_rounds', type: 'text', text: '● ○ (1P)', note: '1Pラウンド勝利数マーカー', color: 'amber', x: 30, y: 12, w: 14, h: 5, zIndex: 3, opacity: 1 },
-            { name: 'p2_rounds', type: 'text', text: '(2P) ○ ○', note: '2Pラウンド勝利数マーカー', color: 'amber', x: 56, y: 12, w: 14, h: 5, zIndex: 3, opacity: 1 },
-            { name: 'center_ko_combo', type: 'text', text: '12 HITS! / K.O.!', note: 'コンボ数やROUND1・KOなどの演出テキスト表示枠', color: 'rose', x: 32, y: 22, w: 36, h: 12, zIndex: 5, opacity: 1 },
-            { name: 'p1_super_gauge', type: 'gauge', text: '1P SUPER [MAX]', note: '左下1P側必殺技ゲージ（ストック数表示付き）', color: 'blue', x: 4, y: 88, w: 36, h: 7, zIndex: 3, opacity: 1 },
-            { name: 'p2_super_gauge', type: 'gauge', text: '[LV.2] 2P SUPER', note: '右下2P側必殺技ゲージ', color: 'cyan', x: 60, y: 88, w: 36, h: 7, zIndex: 3, opacity: 1 },
-          ]
-        },
-        {
-          id: 'falling_puzzle',
-          category: 'rhythm',
-          icon: '🧱',
-          title: '落ち物パズル',
-          tags: 'テトリス ぷよぷよ パズル 16:9',
-          aspectRatio: '16:9',
-          desc: '中央プレイフィールド、左HOLD枠＆スコア/レベル、右NEXT枠＆連鎖・おじゃまゲージ。',
-          concept: '盤面への集中を保つシンメトリー配置。次に落ちるブロック（NEXT）とHOLDを視線移動の少ない左右上部に配置。',
-          elements: [
-            { name: 'hold_box', type: 'panel', text: 'HOLD', note: '左上のホールドブロック保持枠', color: 'cyan', x: 16, y: 8, w: 14, h: 20, zIndex: 3, opacity: 0.95 },
-            { name: 'score_level_panel', type: 'panel', text: 'SCORE\n0048,200\n\nLEVEL 8\nLINES 64', note: '左側のスコア・現在レベル・消去ライン数パネル', color: 'amber', x: 12, y: 34, w: 18, h: 36, zIndex: 3, opacity: 0.9 },
-            { name: 'puzzle_field', type: 'panel', text: 'PLAY FIELD (10 x 20)', note: '中央のメイン落ち物パズル盤面（グリッド表示）', color: 'slate', x: 34, y: 6, w: 32, h: 88, zIndex: 2, opacity: 0.9 },
-            { name: 'next_queue_panel', type: 'list', text: 'NEXT\n[1]\n[2]\n[3]', note: '右上の次ブロック（NEXT）予告リスト', color: 'blue', x: 70, y: 8, w: 14, h: 42, zIndex: 3, opacity: 0.95 },
-            { name: 'chain_garbage_gauge', type: 'gauge', text: '連鎖 / おじゃま予告', note: '右下の連鎖数表示またはおじゃまブロック予告ゲージ', color: 'rose', x: 70, y: 54, w: 18, h: 24, zIndex: 3, opacity: 0.9 },
-          ]
-        },
-        {
-          id: 'match3',
-          category: 'rhythm',
-          icon: '💎',
-          title: 'マッチ3パズル',
-          tags: 'パズル スマホ 縦画面 9:16',
-          aspectRatio: '9:16',
-          desc: '上部クリア目標・残り手数・スコア、中央パズル盤面、下部ブースターアイテムスロット＆設定。',
-          concept: 'スマホ片手プレイに最適化した縦長レイアウト。残り手数と目標アイテムを最上部で常に確認可能。',
-          elements: [
-            { name: 'top_goal_moves_bar', type: 'panel', text: '目標: 💎x15 🍀x10 | 残り 18手 | SCORE 12,400', note: '上部のステージ目標アイコン・残りターン数・スコアバー', color: 'amber', x: 4, y: 3, w: 92, h: 14, zIndex: 3, opacity: 0.95 },
-            { name: 'match3_board', type: 'panel', text: 'MATCH-3 GRID BOARD (8 x 8)', note: '中央の正方形パズル盤面（スワイプでピース入れ替え）', color: 'purple', x: 4, y: 20, w: 92, h: 54, zIndex: 2, opacity: 0.9 },
-            { name: 'booster_slots', type: 'list', text: '[🔨ハンマー] [💣ボム] [🌈レインボー] [🔀シャッフル]', note: '下部の特殊ブースターアイテム4枠（残数バッジ付き）', color: 'cyan', x: 4, y: 77, w: 92, h: 11, zIndex: 4, opacity: 0.95 },
-            { name: 'bottom_settings_bar', type: 'panel', text: '[⚙️ 設定]   STAGE 42   [💡 ヒント]', note: '最下部の設定・ヒントボタンバー', color: 'slate', x: 4, y: 90, w: 92, h: 7, zIndex: 4, opacity: 0.9 },
-          ]
-        },
-        {
-          id: 'physics_merge',
-          category: 'rhythm',
-          icon: '🍉',
-          title: '物理マージパズル',
-          tags: 'スイカゲーム 物理 パズル マージ 9:16',
-          aspectRatio: '9:16',
-          desc: '左上スコア＆ハイスコア、右上NEXT球体枠、中央落下ボックス（デッドライン付き）、下部進化チャート。',
-          concept: 'スイカゲーム系の物理演算マージパズル向け縦画面構成。進化の順番を常に下部に表示して直感性を確保。',
-          elements: [
-            { name: 'score_best_panel', type: 'panel', text: 'SCORE: 2,480\nBEST: 3,120', note: '左上の現在スコアと自己ベスト表示', color: 'amber', x: 4, y: 3, w: 50, h: 12, zIndex: 3, opacity: 0.95 },
-            { name: 'next_ball_box', type: 'panel', text: 'NEXT\n(🍒)', note: '右上の次に落下させるオブジェクト予告枠', color: 'cyan', x: 64, y: 3, w: 32, h: 12, zIndex: 3, opacity: 0.95 },
-            { name: 'drop_aim_guide', type: 'text', text: '▼ ドロップ位置（左右ドラッグで移動）', note: '箱の真上に表示される落下カーソルと垂直ガイド線', color: 'rose', x: 10, y: 17, w: 80, h: 6, zIndex: 4, opacity: 0.9 },
-            { name: 'physics_container_box', type: 'panel', text: 'PHYSICS MERGE BOX\n--- ここまで超えるとGAME OVER ---', note: '中央の物理演算コンテナ（上部に点線のデッドライン）', color: 'slate', x: 6, y: 24, w: 88, h: 58, zIndex: 2, opacity: 0.85 },
-            { name: 'evolution_ring_chart', type: 'list', text: '進化順: 🍒→🍓→🍇→🍊→🍎→🍐→🍑→🍍→🍈→🍉', note: '最下部の合成進化チャート一覧', color: 'emerald', x: 4, y: 85, w: 92, h: 12, zIndex: 3, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'quiz_trivia',
-          category: 'rhythm',
-          icon: '❓',
-          title: 'クイズ・トリビアゲーム',
-          tags: 'クイズ 4択 トリビア 早押し 16:9',
-          aspectRatio: '16:9',
-          desc: '上部問題数・スコア・制限時間バー、中央問題文＆画像パネル、下部4択回答ボタン（2x2グリッド）。',
-          concept: '問題文の可読性と4択ボタンの押しやすさを最優先した王道クイズ番組風レイアウト。',
-          elements: [
-            { name: 'quiz_header_bar', type: 'panel', text: 'Q 5 / 10  |  ジャンル: 科学  |  SCORE: 4,200  |  ❤️❤️❤️', note: '最上部の問題番号・ジャンル・スコア・残機バー', color: 'slate', x: 4, y: 3, w: 92, h: 9, zIndex: 3, opacity: 0.95 },
-            { name: 'time_limit_bar', type: 'gauge', text: '残り時間 12.4 秒', note: 'ヘッダー直下のカウントダウン制限時間バー', color: 'rose', x: 4, y: 14, w: 92, h: 4, zIndex: 4, opacity: 1 },
-            { name: 'question_panel', type: 'panel', text: 'ここに問題文が表示されます。画像付き問題の場合は左にサムネイルを配置します。', note: '中央の大きく見やすい問題文表示カード', color: 'purple', x: 8, y: 21, w: 84, h: 32, zIndex: 2, opacity: 0.95 },
-            { name: 'choice_btn_1', type: 'button', text: 'A. 選択肢1のテキスト', note: '左上選択肢ボタン（正解で緑、不正解で赤に変化）', color: 'blue', x: 8, y: 57, w: 40, h: 16, zIndex: 4, opacity: 1 },
-            { name: 'choice_btn_2', type: 'button', text: 'B. 選択肢2のテキスト', note: '右上選択肢ボタン', color: 'blue', x: 52, y: 57, w: 40, h: 16, zIndex: 4, opacity: 1 },
-            { name: 'choice_btn_3', type: 'button', text: 'C. 選択肢3のテキスト', note: '左下選択肢ボタン', color: 'blue', x: 8, y: 77, w: 40, h: 16, zIndex: 4, opacity: 1 },
-            { name: 'choice_btn_4', type: 'button', text: 'D. 選択肢4のテキスト', note: '右下選択肢ボタン', color: 'blue', x: 52, y: 77, w: 40, h: 16, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'typing_game',
-          category: 'rhythm',
-          icon: '⌨️',
-          title: 'タイピングゲーム',
-          tags: 'タイピング 文字入力 スピード WPM 16:9',
-          aspectRatio: '16:9',
-          desc: '上部残り時間・WPM・正確率、中央お題ワード＆ローマ字入力ガイド、下部ミス演出・仮想キーボードガイド。',
-          concept: '視線を中央のお題とローマ字ガイドに一点集中させ、入力済み文字をリアルタイムで色替えする構成。',
-          elements: [
-            { name: 'typing_stats_bar', type: 'panel', text: '⏱️ 45.2s  |  SCORE: 8,400  |  WPM: 320  |  正確率: 98.2%', note: '上部のタイム・スコア・タイピング速度・正確率バー', color: 'amber', x: 6, y: 4, w: 88, h: 10, zIndex: 3, opacity: 0.95 },
-            { name: 'combo_meter', type: 'gauge', text: 'COMBO 48 (MAX FEVER!)', note: '連続ノーミス入力コンボゲージ', color: 'emerald', x: 20, y: 17, w: 60, h: 5, zIndex: 3, opacity: 0.95 },
-            { name: 'prompt_word_box', type: 'panel', text: '超弩級のゴージャスお嬢様\n[choudokyuu no go-jasu ojousama]', note: '中央のお題（漢字かな）と下段のローマ字ガイド（入力済みは薄色/緑）', color: 'blue', x: 10, y: 26, w: 80, h: 34, zIndex: 4, opacity: 0.95 },
-            { name: 'virtual_keyboard_guide', type: 'list', text: '[Q][W][E][R][T][Y][U][I][O][P] ... 次に押すキーをハイライト', note: '下部の仮想キーボード＆指ガイド（初心者モードで表示切替可）', color: 'slate', x: 14, y: 65, w: 72, h: 28, zIndex: 2, opacity: 0.85 },
-          ]
-        },
-        {
-          id: 'escape_room',
-          category: 'rhythm',
-          icon: '🔑',
-          title: '脱出ゲーム・ポイント＆クリック',
-          tags: '脱出ゲーム 謎解き 探索 アドベンチャー 16:9',
-          aspectRatio: '16:9',
-          desc: '中央部屋ビュー＋左右/下視点移動矢印、右サイド所持アイテム欄＆拡大調査ボタン、左上メモ/ヒントボタン。',
-          concept: '部屋の細部をクリック探索しやすい広いメインビューと、アイテムの選択・組み合わせが直感的な右ドック。',
-          elements: [
-            { name: 'room_main_view', type: 'image', text: 'ROOM VIEWPORT (クリックで調査・拡大)', note: '部屋や謎解きギミックを描画するメイン領域', color: 'slate', x: 2, y: 2, w: 78, h: 96, zIndex: 1, opacity: 0.7 },
-            { name: 'hint_memo_btns', type: 'list', text: '[💡 ヒント] [📝 メモ] [⚙️]', note: '左上のヒント・手書きメモ・設定ボタン', color: 'amber', x: 4, y: 4, w: 22, h: 8, zIndex: 4, opacity: 0.95 },
-            { name: 'nav_arrow_left', type: 'button', text: '◀', note: '左の壁へ視点移動する半透明矢印ボタン', color: 'cyan', x: 3, y: 42, w: 6, h: 16, zIndex: 4, opacity: 0.8 },
-            { name: 'nav_arrow_right', type: 'button', text: '▶', note: '右の壁へ視点移動する半透明矢印ボタン', color: 'cyan', x: 73, y: 42, w: 6, h: 16, zIndex: 4, opacity: 0.8 },
-            { name: 'nav_arrow_back', type: 'button', text: '▼ 戻る', note: '拡大画面から元の視点へ戻る下部矢印ボタン', color: 'cyan', x: 34, y: 88, w: 14, h: 8, zIndex: 4, opacity: 0.85 },
-            { name: 'item_inventory_dock', type: 'list', text: '所持アイテム\n[🔑 古い鍵]\n[🔋 電池]\n[📄 暗号メモ]\n[🔍 拡大調査]', note: '右サイドの所持アイテム一覧（選択して使用・ダブルクリックで拡大）', color: 'purple', x: 82, y: 2, w: 16, h: 96, zIndex: 4, opacity: 0.95 },
-          ]
-        },
+        // ==================== 3. 音ゲー・格闘・パズル (8種) ====================
+        mkP('rhythm_lane', 'rhythm', 'game', '🎵', '音ゲー', '16:9', '音ゲー リズム レーン落下 16:9',
+          '中央レーン＆判定ライン、左上楽曲＆ライフ、右上スコア＆達成率、中央コンボ＆判定文字。',
+          'ノーツの視認性を妨げない高コントラスト設計。', [
+          mkE('lane', 'panel', '4/6-KEY NOTES LANE', '中央の落下レーン背景', 'slate', 30, 12, 40, 86, 1, 0.85),
+          mkE('judge_line', 'gauge', 'JUDGE LINE', 'タイミング判定ライン', 'cyan', 30, 82, 40, 4, 4, 1),
+          mkE('combo', 'text', '342 COMBO', '中央上のコンボ数表示', 'amber', 38, 24, 24, 12, 5, 1),
+          mkE('judge_txt', 'text', 'PERFECT!', '判定テキスト', 'rose', 40, 68, 20, 8, 5, 1),
+          mkE('song_life', 'panel', '♪ Song Title [EXPERT]\nLIFE 80%', '左上楽曲＆ライフ', 'emerald', 2, 3, 26, 15, 3, 0.95),
+          mkE('score_rate', 'panel', 'SCORE 948,200\n98.45% (S+)', '右上スコア＆達成率', 'blue', 72, 3, 20, 15, 3, 0.95),
+          mkE('pause', 'button', '❚❚', '右上ポーズ', 'slate', 93, 3, 5, 9, 4, 1),
+        ]),
+        mkP('fighting', 'rhythm', 'game', '🥊', '格闘ゲーム', '16:9', '格ゲー 対戦 1P 2P 16:9',
+          '上部1P/2P体力＆タイマー＆ラウンド、左下/右下超必殺技ゲージ、中央上コンボ/KO表示。',
+          '対戦格闘のスタンダード。中央から左右へ減る体力バー構成。', [
+          mkE('p1_hp', 'gauge', '1P HP (右→左)', '1P体力ゲージ', 'emerald', 4, 4, 40, 7, 3, 1),
+          mkE('timer', 'text', '99', '中央カウントダウンタイマー', 'amber', 46, 3, 8, 11, 4, 1),
+          mkE('p2_hp', 'gauge', '2P HP (左→右)', '2P体力ゲージ', 'emerald', 56, 4, 40, 7, 3, 1),
+          mkE('p1_rnd', 'text', '● ○ (1P)', '1Pラウンド勝利数', 'amber', 30, 12, 14, 5, 3, 1),
+          mkE('p2_rnd', 'text', '(2P) ○ ○', '2Pラウンド勝利数', 'amber', 56, 12, 14, 5, 3, 1),
+          mkE('ko_combo', 'text', '12 HITS! / K.O.!', 'コンボ・KO演出枠', 'rose', 32, 22, 36, 12, 5, 1),
+          mkE('p1_super', 'gauge', '1P SUPER [MAX]', '左下1P超必殺技ゲージ', 'blue', 4, 88, 36, 7, 3, 1),
+          mkE('p2_super', 'gauge', '[LV.2] 2P SUPER', '右下2P超必殺技ゲージ', 'cyan', 60, 88, 36, 7, 3, 1),
+        ]),
+        mkP('falling_puzzle', 'rhythm', 'game', '🧱', '落ち物パズル', '16:9', 'テトリス ぷよぷよ パズル 16:9',
+          '中央プレイフィールド、左HOLD＆スコア/レベル、右NEXT＆連鎖/おじゃまゲージ。',
+          '盤面への集中を保つシンメトリー配置。', [
+          mkE('hold', 'panel', 'HOLD', '左上ホールド枠', 'cyan', 16, 8, 14, 20, 3, 0.95),
+          mkE('score_lv', 'panel', 'SCORE 48,200\nLEVEL 8\nLINES 64', '左スコア・レベル枠', 'amber', 12, 34, 18, 36, 3, 0.9),
+          mkE('field', 'panel', 'PLAY FIELD (10 x 20)', '中央落ち物パズル盤面', 'slate', 34, 6, 32, 88, 2, 0.9),
+          mkE('next_q', 'list', 'NEXT [1][2][3]', '右上NEXT予告リスト', 'blue', 70, 8, 14, 42, 3, 0.95),
+          mkE('chain', 'gauge', '連鎖 / おじゃま予告', '右下連鎖・おじゃまゲージ', 'rose', 70, 54, 18, 24, 3, 0.9),
+        ]),
+        mkP('match3', 'rhythm', 'game', '💎', 'マッチ3パズル', '9:16', 'パズル スマホ 縦画面 9:16',
+          '上部クリア目標・残り手数・スコア、中央8x8盤面、下部ブースター4枠＆設定。',
+          'スマホ片手プレイに最適化した縦長マッチ3レイアウト。', [
+          mkE('goal_bar', 'panel', '目標: 💎x15 🍀x10 | 残18手 | 12,400', '上部目標・手数・スコア', 'amber', 4, 3, 92, 14, 3, 0.95),
+          mkE('board', 'panel', 'MATCH-3 GRID BOARD (8 x 8)', '中央パズル盤面', 'purple', 4, 20, 92, 54, 2, 0.9),
+          mkE('boosters', 'list', '[🔨][💣][🌈][🔀]', '下部ブースター4枠', 'cyan', 4, 77, 92, 11, 4, 0.95),
+          mkE('settings', 'panel', '[⚙️ 設定]  STAGE 42  [💡 ヒント]', '最下部設定バー', 'slate', 4, 90, 92, 7, 4, 0.9),
+        ]),
+        mkP('danmaku_mini', 'rhythm', 'game', '❤️', '弾幕ミニゲーム', '4:3', 'アンダーテール 弾幕回避 枠内回避 4:3',
+          '上部敵キャラ＆セリフ、中央の白い弾幕回避ボックス、下部HPバー＆4択アクションボタン。',
+          'Undertale風の枠内回避バトル構成。回避ボックスと下部コマンドの対比が特徴。', [
+          mkE('enemy_vis', 'image', '敵キャラクター＆セリフ吹き出し', '上部の敵グラフィック＆会話枠', 'purple', 24, 4, 52, 28, 2, 0.9),
+          mkE('bullet_box', 'panel', '弾幕回避ボックス (❤️自機を操作)', '中央の白枠弾幕回避エリア', 'slate', 22, 36, 56, 36, 3, 0.95),
+          mkE('hp_row', 'gauge', 'PLAYER LV 5   HP [██████░░] 28 / 36', '回避枠直下の体力バー', 'amber', 16, 75, 68, 7, 4, 1),
+          mkE('act_btns', 'list', '[⚔️ FIGHT] [🔊 ACT] [🎒 ITEM] [✕ MERCY]', '最下部の4大アクションボタン', 'rose', 6, 85, 88, 11, 4, 1),
+        ]),
+        mkP('rhythm_timing', 'rhythm', 'game', '🥁', 'リズムタイミング', '16:9', '太鼓 横スクロール リズム タイミング 16:9',
+          '左上コンボ＆魂ゲージ、右上スコア、中央横長レーン＆左端判定円、下部キャラ演出エリア。',
+          '横流しノーツを左端の判定円で叩くリズムゲーム定番レイアウト。', [
+          mkE('soul_gauge', 'gauge', 'ノルマゲージ [████████░░] CLEAR!', '上部のクリアノルマゲージ', 'amber', 32, 4, 64, 9, 4, 0.95),
+          mkE('score_box', 'panel', 'SCORE 420,800 | 良 124 可 8', '左上のスコア＆判定内訳', 'blue', 2, 4, 28, 14, 4, 0.95),
+          mkE('horiz_lane', 'panel', '◎ 判定円 ◀══════ ● ○ ● ● (横流しノーツレーン)', '中央の横長リズムレーン', 'rose', 2, 24, 96, 22, 3, 0.95),
+          mkE('dancer_stage', 'image', '背景演出＆マスコットダンスエリア', '下半分の演出＆フィーバー背景領域', 'purple', 2, 48, 96, 48, 1, 0.7),
+        ]),
+        mkP('tower_defense', 'rhythm', 'game', '🏰', 'タワーディフェンス', '16:9', 'TD 防衛 戦略 ウェーブ 16:9',
+          '左上ウェーブ・拠点ライフ・コスト、右上倍速/一時停止、下部配置ユニットカード＆スキル。',
+          '進行ルートを広く視認しながら下部からドラッグ配置できる王道TD構成。', [
+          mkE('td_status', 'panel', 'WAVE 8/15 | ❤️ 18/20 | ⚡ コスト 45', '左上ウェーブ・耐久・コスト', 'amber', 2, 2, 46, 9, 4, 0.95),
+          mkE('td_speed', 'list', '[次WAVE] [1x/2x] [❚❚]', '右上倍速・一時停止', 'slate', 70, 2, 28, 9, 4, 0.95),
+          mkE('td_map', 'panel', 'TOWER DEFENSE ROUTE MAP', '敵ルート・配置マス領域', 'slate', 2, 13, 96, 63, 1, 0.4),
+          mkE('deploy_dock', 'list', '配置ユニット [弓10][魔15][盾12][砲25]', '下部配置カード一覧', 'blue', 2, 78, 78, 19, 4, 0.95),
+          mkE('ult_btn', 'button', '☄️ 全体スキル', '右下切り札スキルボタン', 'rose', 82, 78, 16, 19, 5, 1),
+        ]),
+        mkP('sugoroku_board', 'rhythm', 'game', '🎲', 'すごろく・ボード', '16:9', 'ボードゲーム パーティ サイコロ 16:9',
+          '四隅に4人プレイヤー情報（順位・資産・カード数）、中央マップ盤面、下部サイコロ＆カード使用ボタン。',
+          '4人パーティ向けすごろくボードゲーム標準構成。', [
+          mkE('p1_card', 'panel', '1P (1位) 💰 2,400G', '左上1P情報', 'blue', 2, 2, 22, 12, 4, 0.95),
+          mkE('p2_card', 'panel', '2P (2位) 💰 1,850G', '右上2P情報', 'rose', 76, 2, 22, 12, 4, 0.95),
+          mkE('turn_banner', 'panel', '残り 8ターン | 目的地まで 14マス', '上部中央ターン・目的地情報', 'amber', 28, 2, 44, 9, 4, 0.95),
+          mkE('board_map', 'image', 'SUGOROKU BOARD MAP (マス目・分岐ルート)', '中央のすごろくマップ領域', 'emerald', 10, 15, 80, 62, 1, 0.65),
+          mkE('p3_card', 'panel', '3P (3位) 💰 1,200G', '左下3P情報', 'amber', 2, 84, 22, 12, 4, 0.95),
+          mkE('p4_card', 'panel', '4P (4位) 💰 900G', '右下4P情報', 'purple', 76, 84, 22, 12, 4, 0.95),
+          mkE('dice_btns', 'list', '[🎲 サイコロを振る]  [🃏 カードを使う]  [🗺️ マップ確認]', '下部中央の操作ボタン群', 'cyan', 26, 82, 48, 14, 5, 0.98),
+        ]),
 
-        // --- [放置・SLG・ADV・スマホ (8種)] ---
-        {
-          id: 'idle',
-          category: 'sim',
-          icon: '💰',
-          title: '放置クリッカー',
-          tags: '放置ゲー クリッカー インクリメンタル 16:9',
-          aspectRatio: '16:9',
-          desc: '上部通貨・秒間生産量、左クリック対象＆演出エリア、右アップグレード/施設購入リスト、下部実績・転生タブ。',
-          concept: '数値の増加が気持ちよく見えるレイアウト。右ペインの施設リストを見ながら連打・放置が可能。',
-          elements: [
-            { name: 'top_currency_bar', type: 'panel', text: '🍪 1.24M (+45.2K/s) | 💎 120', note: '最上部のメイン通貨・毎秒生産量・プレミアム通貨表示', color: 'amber', x: 0, y: 0, w: 100, h: 10, zIndex: 3, opacity: 1 },
-            { name: 'main_click_target', type: 'button', text: 'CLICK TARGET!', note: '左側の巨大クリック対象（押下時に縮小バウンス＆+数値フロート演出）', color: 'rose', x: 6, y: 18, w: 34, h: 46, zIndex: 2, opacity: 1 },
-            { name: 'dps_stats_panel', type: 'panel', text: 'Click: +250 | Auto: 45.2K/s | x2.5', note: 'クリック単価・自動生産量・倍率ボーナスのサマリー', color: 'slate', x: 4, y: 68, w: 38, h: 16, zIndex: 2, opacity: 1 },
-            { name: 'upgrade_list_panel', type: 'list', text: 'アップグレード / 施設購入リスト (スクロール)', note: '右側の購入リスト（購入可能は明るく、資金不足はグレーアウト）', color: 'cyan', x: 46, y: 13, w: 52, h: 72, zIndex: 2, opacity: 1 },
-            { name: 'bottom_prestige_tabs', type: 'panel', text: '施設 | 強化 | 実績 | 転生 (Prestige) | 設定', note: '画面下部の機能・実績・転生切替タブバー', color: 'blue', x: 0, y: 88, w: 100, h: 12, zIndex: 3, opacity: 1 },
-          ]
-        },
-        {
-          id: 'slg',
-          category: 'sim',
-          icon: '🏙️',
-          title: '経営・街づくりSLG',
-          tags: 'シミュレーション 都市開発 建築 16:9',
-          aspectRatio: '16:9',
-          desc: '上部資源バー（資金・資材・人口・日付/速度）、左通知/タスク一覧、下部建築カテゴリ＆メニュー、右下ミニマップ。',
-          concept: 'マップ操作とデータ閲覧を両立するSLG標準レイアウト。左にタスク、下に建築バーを集約。',
-          elements: [
-            { name: 'top_resource_bar', type: 'panel', text: '💰 45,200 | 🪵 320 | 👥 1,240 | 2026/04 [❚❚][▶][▶▶]', note: '最上部の資金・資材・人口・日付・再生速度バー', color: 'amber', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'task_notification_list', type: 'list', text: '📋 タスク・通知\n・住宅を3軒建てる\n・電力不足の警告', note: '左側の進行中ミッション・イベント通知リスト', color: 'emerald', x: 1, y: 11, w: 20, h: 42, zIndex: 3, opacity: 0.9 },
-            { name: 'map_viewport', type: 'panel', text: 'CITY / MAP VIEWPORT', note: 'ドラッグ＆ズーム可能な街づくりメインマップ領域', color: 'slate', x: 22, y: 10, w: 76, h: 72, zIndex: 1, opacity: 0.35 },
-            { name: 'minimap', type: 'image', text: 'WORLD MAP', note: '右下の全体ミニマップ', color: 'cyan', x: 78, y: 62, w: 20, h: 20, zIndex: 3, opacity: 0.95 },
-            { name: 'bottom_build_toolbar', type: 'list', text: '[道路] [住宅] [商業] [工業] [インフラ] [撤去]', note: '下部固定の建築カテゴリ＆施設選択ツールバー', color: 'blue', x: 0, y: 85, w: 100, h: 15, zIndex: 5, opacity: 1 },
-          ]
-        },
-        {
-          id: 'farming_life',
-          category: 'sim',
-          icon: '🌾',
-          title: '農業・スローライフ HUD',
-          tags: '牧場 農業 スローライフ クラフト 16:9',
-          aspectRatio: '16:9',
-          desc: '右上時計・季節・天候・所持金、右下体力/スタミナバー、下部中央10スロットホットバー、左上クエスト通知。',
-          concept: '温かみのある牧場・農業ゲーム標準UI。画面中央の畑作業を邪魔せず、道具切替ホットバーを下部に配置。',
-          elements: [
-            { name: 'quest_tracker', type: 'panel', text: '📌 カブを10個収穫する (4/10)', note: '左上の進行中クエスト・依頼メモ', color: 'emerald', x: 2, y: 3, w: 24, h: 9, zIndex: 3, opacity: 0.85 },
-            { name: 'clock_weather_gold', type: 'panel', text: '🌸 春 14日 (晴れ)\nAM 10:20  |  💰 3,450 G', note: '右上の季節・日付・天候アイコン・時刻・所持金ウィジェット', color: 'amber', x: 76, y: 3, w: 22, h: 17, zIndex: 4, opacity: 0.95 },
-            { name: 'hotbar_slots', type: 'list', text: '道具ホットバー [1:クワ][2:ジョウロ][3:斧][4:種][5][6][7][8][9][0]', note: '下部中央のツール・アイテム切替ホットバー（ホイールまたは数字キー）', color: 'blue', x: 18, y: 84, w: 64, h: 13, zIndex: 4, opacity: 0.95 },
-            { name: 'energy_hp_bars', type: 'gauge', text: '⚡ 体力\n85%', note: '右下の縦型エネルギー（スタミナ）＆HPゲージ', color: 'emerald', x: 92, y: 66, w: 6, h: 30, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'adv',
-          category: 'sim',
-          icon: '📖',
-          title: 'ノベル / ADV',
-          tags: 'アドベンチャー ギャルゲー 会話 16:9',
-          aspectRatio: '16:9',
-          desc: '中央立ち絵エリア、下部名前枠＆メッセージウィンドウ、右下オート/スキップ/バックログ/セーブボタン。',
-          concept: '立ち絵と背景の演出を最大限に活かし、下部のテキスト枠とシステムボタンを読みやすく整理。',
-          elements: [
-            { name: 'chara_standing_area', type: 'image', text: 'キャラクター立ち絵エリア', note: '中央のキャラクター立ち絵表示領域（表情差分・スライド演出）', color: 'purple', x: 28, y: 8, w: 44, h: 66, zIndex: 2, opacity: 0.85 },
-            { name: 'speaker_name_tag', type: 'panel', text: 'キャラクター名', note: 'メッセージ枠の左上に重なる話者名プレート', color: 'amber', x: 8, y: 64, w: 20, h: 7, zIndex: 4, opacity: 1 },
-            { name: 'dialogue_box', type: 'panel', text: 'ここに会話テキストが1文字ずつタイプライター表示されます...', note: '半透明ダークのメッセージウィンドウ（クリックで次へ進む）', color: 'slate', x: 8, y: 71, w: 84, h: 23, zIndex: 3, opacity: 0.95 },
-            { name: 'quick_menu_bar', type: 'list', text: 'AUTO | SKIP | LOG | SAVE | LOAD', note: 'メッセージ枠右下に並ぶシステム操作ボタン群', color: 'blue', x: 56, y: 89, w: 35, h: 5, zIndex: 5, opacity: 1 },
-          ]
-        },
-        {
-          id: 'court_mystery',
-          category: 'sim',
-          icon: '⚖️',
-          title: '推理・法廷尋問ADV',
-          tags: '推理 法廷 尋問 証拠 逆転 16:9',
-          aspectRatio: '16:9',
-          desc: '左上ペナルティゲージ、右上証拠品ファイルボタン、中央証人立ち絵、下部証言ウィンドウ＆「ゆさぶる」「つきつける」ボタン。',
-          concept: '証言の矛盾を突く尋問パート専用UI。アクションボタンを視認性高く配置し、緊張感を演出。',
-          elements: [
-            { name: 'penalty_gauge', type: 'gauge', text: '信用度 / ペナルティ ★★★★★', note: '左上の誤答ペナルティゲージ（0になると有罪/ゲームオーバー）', color: 'rose', x: 2, y: 3, w: 28, h: 8, zIndex: 4, opacity: 0.95 },
-            { name: 'evidence_record_btn', type: 'button', text: '📂 証拠品・人物ファイル', note: '右上の証拠品一覧モーダルを開くボタン', color: 'amber', x: 74, y: 3, w: 24, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'witness_stage', type: 'image', text: '証人立ち絵＆法廷背景', note: '中央の証人キャラクター表示領域（汗・動揺エフェクト対応）', color: 'purple', x: 24, y: 12, w: 52, h: 54, zIndex: 1, opacity: 0.85 },
-            { name: 'btn_press', type: 'button', text: '◀ ゆさぶる', note: '左下の証言を掘り下げるボタン', color: 'cyan', x: 4, y: 60, w: 18, h: 10, zIndex: 5, opacity: 1 },
-            { name: 'btn_present', type: 'button', text: 'つきつける！ ▶', note: '右下の証拠品を突きつけて矛盾を指摘するボタン', color: 'rose', x: 78, y: 60, w: 18, h: 10, zIndex: 5, opacity: 1 },
-            { name: 'testimony_box', type: 'panel', text: '証言 [3/5]: 「あの夜、私は確かに時計台の鐘が鳴るのを聞いたんです！」', note: '下部の証言テキスト枠（左右クリックで前後の証言へ移動）', color: 'slate', x: 4, y: 72, w: 92, h: 24, zIndex: 3, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'inspection_desk',
-          category: 'sim',
-          icon: '📋',
-          title: '審査・検品パズル（窓口業務系）',
-          tags: '検品 審査 窓口 入国審査 書類 16:9',
-          aspectRatio: '16:9',
-          desc: '左上窓口（申請者＆会話）、右下作業デスク（書類・物品の拡大検品エリア）、右上ルールブック、左下承認/却下スタンプ。',
-          concept: 'Papers, Please系の窓口審査レイアウト。左の申請者情報と右のデスク上の書類・ルールを見比べやすい2分割構造。',
-          elements: [
-            { name: 'top_day_quota_bar', type: 'panel', text: 'DAY 4  |  ⏱️ 14:30  |  ノルマ: 6/10  |  所持金: 120G  |  警告: 0/3', note: '最上部の日数・業務時間・ノルマ・ミス警告バー', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'booth_applicant_view', type: 'image', text: '窓口ブース（申請者・外見・会話吹出）', note: '左上の申請者表示＆会話ウィンドウ', color: 'purple', x: 2, y: 11, w: 34, h: 52, zIndex: 2, opacity: 0.9 },
-            { name: 'stamp_action_dock', type: 'panel', text: '[🟢 承認 (APPROVE)]   [🔴 却下 (DENY)]', note: '左下の承認・却下スタンプおよび呼び出しベル枠', color: 'rose', x: 2, y: 66, w: 34, h: 31, zIndex: 4, opacity: 0.95 },
-            { name: 'inspection_desk_area', type: 'panel', text: '検品作業デスク（書類・提出物をドラッグして並べて照合）', note: '右側の広いデスク領域（書類・検品ツールを自由に配置）', color: 'amber', x: 38, y: 11, w: 60, h: 66, zIndex: 1, opacity: 0.85 },
-            { name: 'tools_rulebook_bar', type: 'list', text: '[📖 ルールブック] [🔍 拡大鏡] [⚖️ 秤] [✨ 魔力スキャン]', note: '右下の検品ツール・マニュアル呼び出しドック', color: 'cyan', x: 38, y: 80, w: 60, h: 17, zIndex: 4, opacity: 0.95 },
-          ]
-        },
-        {
-          id: 'mobile_rpg_home',
-          category: 'sim',
-          icon: '📱',
-          title: 'スマホ縦画面RPGホーム',
-          tags: 'モバイル ソシャゲ ホーム画面 縦持ち 9:16',
-          aspectRatio: '9:16',
-          desc: '上部ランク・スタミナ・課金石、中央看板キャラ＆吹き出し、右側お知らせ/ミッション/プレゼント、右下出撃ボタン、最下部ナビ。',
-          concept: '片手操作に最適化したソシャゲ定番の縦画面ホームUI。出撃ボタンと下部ナビを親指圏内に配置。',
-          elements: [
-            { name: 'top_player_bar', type: 'panel', text: 'Rank 45 | ⚡ 112/140 | 💎 3,450 | 💰 120K', note: '最上部のプレイヤーランク・スタミナ・石・所持金バー', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'banner_carousel', type: 'image', text: '開催中イベントバナー', note: '左上のスライド式イベント告知バナー', color: 'amber', x: 3, y: 10, w: 46, h: 10, zIndex: 3, opacity: 0.95 },
-            { name: 'right_icon_menu', type: 'list', text: '🎁BOX\n📋任務\n📢告知\n⚙️設定', note: '右端縦並びのクイックアイコン群（未読赤バッジ付き）', color: 'cyan', x: 82, y: 10, w: 15, h: 36, zIndex: 4, opacity: 0.9 },
-            { name: 'main_chara_visual', type: 'image', text: '看板キャラクター立ち絵 (タップでボイス)', note: '中央のお気に入りキャラクター立ち絵＆セリフ吹き出し', color: 'purple', x: 10, y: 22, w: 70, h: 48, zIndex: 2, opacity: 0.85 },
-            { name: 'quest_start_btn', type: 'button', text: '⚔️ クエスト出撃', note: '右下の最も目立つメイン出撃ボタン', color: 'rose', x: 54, y: 74, w: 42, h: 12, zIndex: 5, opacity: 1 },
-            { name: 'bottom_nav_bar', type: 'panel', text: 'ホーム | 編成 | 強化 | ガチャ | ショップ', note: '最下部の5タブ・グローバルナビゲーションバー', color: 'blue', x: 0, y: 89, w: 100, h: 11, zIndex: 5, opacity: 1 },
-          ]
-        },
-        {
-          id: 'mobile_gacha',
-          category: 'sim',
-          icon: '🌠',
-          title: 'スマホ縦画面ガチャ・召喚画面',
-          tags: 'ガチャ 召喚 ソシャゲ モバイル 9:16',
-          aspectRatio: '9:16',
-          desc: '上部所持石＆ガチャ種別タブ、中央ピックアップ演出バナー、提供割合/天井交換ゲージ、下部1回/10連召喚ボタン。',
-          concept: 'ピックアップキャラの魅力を最大化し、天井（交換ポイント）と10連ボタンを分かりやすく配置。',
-          elements: [
-            { name: 'gacha_top_bar', type: 'panel', text: '[◀ 戻る]   召喚・ガチャ   |  💎 6,200  🎟️ 12', note: '最上部の戻るボタン・所持石・ガチャチケット数', color: 'slate', x: 0, y: 0, w: 100, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'gacha_banner_tabs', type: 'list', text: '[限定PU] [恒常] [武器] [フレンド]', note: 'ヘッダー直下のガチャ筐体切替タブ', color: 'blue', x: 2, y: 9, w: 96, h: 7, zIndex: 4, opacity: 0.95 },
-            { name: 'pickup_visual_area', type: 'image', text: '★5 限定キャラ PICK UP!!\n（アニメーション演出エリア）', note: '中央の大きく華やかなピックアップバナー＆キャラ紹介', color: 'purple', x: 3, y: 18, w: 94, h: 44, zIndex: 2, opacity: 0.9 },
-            { name: 'pity_rate_bar', type: 'gauge', text: '天井交換Pt: 140 / 200  |  [提供割合]', note: 'バナー下の天井カウントゲージと提供割合モーダルボタン', color: 'amber', x: 4, y: 64, w: 92, h: 8, zIndex: 3, opacity: 0.95 },
-            { name: 'btn_pull_1', type: 'button', text: '1回召喚\n(💎 300)', note: '左下の単発ガチャボタン', color: 'cyan', x: 4, y: 74, w: 44, h: 12, zIndex: 5, opacity: 1 },
-            { name: 'btn_pull_10', type: 'button', text: '10回召喚 (SR以上確定)\n(💎 3,000)', note: '右下の10連ガチャメインボタン（光沢強調）', color: 'rose', x: 52, y: 74, w: 44, h: 12, zIndex: 5, opacity: 1 },
-            { name: 'bottom_nav_bar', type: 'panel', text: 'ホーム | 編成 | 強化 | ガチャ | ショップ', note: '最下部のナビゲーションバー', color: 'blue', x: 0, y: 89, w: 100, h: 11, zIndex: 5, opacity: 1 },
-          ]
-        },
+        // ==================== 4. 放置・SLG・ADV・スマホ (8種) ====================
+        mkP('idle_clicker', 'sim', 'game', '💰', '放置クリッカー', '16:9', '放置ゲー クリッカー インクリメンタル 16:9',
+          '上部通貨・秒間生産量、左クリック対象＆統計、右アップグレード購入リスト、下部実績/転生タブ。',
+          '数値増加の爽快感と施設購入の快適さを両立するレイアウト。', [
+          mkE('top_cur', 'panel', '🍪 1.24M (+45.2K/s) | 💎 120', '最上部通貨・秒間生産量', 'amber', 0, 0, 100, 10, 3, 1),
+          mkE('click_target', 'button', 'CLICK TARGET!', '左側の巨大クリック対象', 'rose', 6, 18, 34, 46, 2, 1),
+          mkE('dps_stats', 'panel', 'Click: +250 | Auto: 45.2K/s | x2.5', '左下生産統計サマリー', 'slate', 4, 68, 38, 16, 2, 1),
+          mkE('upgrades', 'list', 'アップグレード / 施設購入リスト', '右側の購入リスト', 'cyan', 46, 13, 52, 72, 2, 1),
+          mkE('bottom_tabs', 'panel', '施設 | 強化 | 実績 | 転生 | 設定', '下部機能切替タブ', 'blue', 0, 88, 100, 12, 3, 1),
+        ]),
+        mkP('city_slg', 'sim', 'game', '🏙️', '経営・街づくりSLG', '16:9', 'シミュレーション 都市開発 建築 16:9',
+          '上部資源・人口・日付速度、左タスク一覧、中央マップ、右下ミニマップ、下部建築ツールバー。',
+          'マップ操作とデータ閲覧を両立するSLG標準レイアウト。', [
+          mkE('res_bar', 'panel', '💰 45,200 | 🪵 320 | 👥 1,240 | 2026/04 [❚❚][▶][▶▶]', '最上部資源・日付バー', 'amber', 0, 0, 100, 8, 4, 1),
+          mkE('tasks', 'list', '📋 タスク\n・住宅を3軒建てる\n・電力不足警告', '左側ミッション通知', 'emerald', 1, 11, 20, 42, 3, 0.9),
+          mkE('map_vp', 'panel', 'CITY / MAP VIEWPORT', '街づくりメインマップ', 'slate', 22, 10, 76, 72, 1, 0.35),
+          mkE('minimap', 'image', 'WORLD MAP', '右下全体ミニマップ', 'cyan', 78, 62, 20, 20, 3, 0.95),
+          mkE('build_bar', 'list', '[道路] [住宅] [商業] [工業] [インフラ] [撤去]', '下部建築ツールバー', 'blue', 0, 85, 100, 15, 5, 1),
+        ]),
+        mkP('novel_adv', 'sim', 'game', '📖', 'ノベル / ADV', '16:9', 'アドベンチャー ギャルゲー 会話 16:9',
+          '中央立ち絵エリア、下部名前プレート＆メッセージウィンドウ、右下AUTO/SKIP/LOG/SAVE。',
+          '立ち絵と背景演出を最大限に活かす王道ノベルレイアウト。', [
+          mkE('standing', 'image', 'キャラクター立ち絵エリア', '中央立ち絵表示領域', 'purple', 28, 8, 44, 66, 2, 0.85),
+          mkE('name_tag', 'panel', 'キャラクター名', '話者名プレート', 'amber', 8, 64, 20, 7, 4, 1),
+          mkE('dialogue', 'panel', 'ここに会話テキストが1文字ずつ表示されます...', '半透明メッセージウィンドウ', 'slate', 8, 71, 84, 23, 3, 0.95),
+          mkE('quick_menu', 'list', 'AUTO | SKIP | LOG | SAVE | LOAD', '右下システム操作列', 'blue', 56, 89, 35, 5, 5, 1),
+        ]),
+        mkP('mobile_rpg', 'sim', 'game', '📱', 'スマホ縦画面RPG', '9:16', 'モバイル ソシャゲ ホーム 9:16',
+          '上部ランク・スタミナ・石、左上イベントバナー、右端アイコン群、中央看板キャラ、右下出撃、下部ナビ。',
+          '片手操作に最適化したソシャゲ定番の縦画面ホームUI。', [
+          mkE('top_bar', 'panel', 'Rank 45 | ⚡ 112/140 | 💎 3,450 | 💰 120K', '最上部ステータスバー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('banner', 'image', '開催中イベントバナー', '左上イベントバナー', 'amber', 3, 10, 46, 10, 3, 0.95),
+          mkE('right_menu', 'list', '🎁BOX\n📋任務\n📢告知\n⚙️設定', '右端クイックアイコン', 'cyan', 82, 10, 15, 36, 4, 0.9),
+          mkE('chara', 'image', '看板キャラクター立ち絵', '中央キャラクター立ち絵', 'purple', 10, 22, 70, 48, 2, 0.85),
+          mkE('quest_btn', 'button', '⚔️ クエスト出撃', '右下メイン出撃ボタン', 'rose', 54, 74, 42, 12, 5, 1),
+          mkE('nav_bar', 'panel', 'ホーム | 編成 | 強化 | ガチャ | ショップ', '最下部5タブナビ', 'blue', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('mobile_gacha', 'sim', 'game', '🌠', 'スマホガチャ画面', '9:16', 'ガチャ 召喚 ソシャゲ 9:16',
+          '上部所持石、ガチャ切替タブ、中央ピックアップ演出バナー、天井ゲージ、1回/10連召喚ボタン。',
+          'ピックアップの魅力と天井ポイント・10連ボタンを明快に配置。', [
+          mkE('gacha_top', 'panel', '[◀ 戻る] 召喚 | 💎 6,200 🎟️ 12', '最上部所持石・チケット', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('gacha_tabs', 'list', '[限定PU] [恒常] [武器] [フレンド]', 'ガチャ筐体切替タブ', 'blue', 2, 9, 96, 7, 4, 0.95),
+          mkE('pickup_vis', 'image', '★5 限定キャラ PICK UP!!', '中央ピックアップバナー', 'purple', 3, 18, 94, 44, 2, 0.9),
+          mkE('pity_bar', 'gauge', '天井Pt: 140/200 | [提供割合]', '天井カウント＆提供割合', 'amber', 4, 64, 92, 8, 3, 0.95),
+          mkE('pull_1', 'button', '1回召喚 (💎300)', '左下単発ガチャ', 'cyan', 4, 74, 44, 12, 5, 1),
+          mkE('pull_10', 'button', '10回召喚 (💎3,000)', '右下10連メインボタン', 'rose', 52, 74, 44, 12, 5, 1),
+          mkE('nav_bar', 'panel', 'ホーム | 編成 | 強化 | ガチャ | ショップ', '最下部ナビ', 'blue', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('farming_life', 'sim', 'game', '🌾', '農場・スローライフ', '16:9', '牧場 農業 クラフト 16:9',
+          '左上クエストメモ、右上時計・季節・天候・所持金、下部中央10スロットホットバー、右下体力バー。',
+          '温かみのある牧場・農業ゲーム標準UI。', [
+          mkE('quest_memo', 'panel', '📌 カブを10個収穫する (4/10)', '左上進行中クエスト', 'emerald', 2, 3, 24, 9, 3, 0.85),
+          mkE('clock_gold', 'panel', '🌸 春 14日 (晴れ)\nAM 10:20 | 💰 3,450G', '右上季節・時刻・所持金', 'amber', 76, 3, 22, 17, 4, 0.95),
+          mkE('hotbar', 'list', 'ホットバー [1:クワ][2:ジョウロ][3:斧][4:種]...[0]', '下部道具切替ホットバー', 'blue', 18, 84, 64, 13, 4, 0.95),
+          mkE('stamina_v', 'gauge', '⚡体力\n85%', '右下縦型体力ゲージ', 'emerald', 92, 66, 6, 30, 4, 0.95),
+        ]),
+        mkP('raising_sim', 'sim', 'game', '🌟', '育成シミュレーション', '16:9', '育成 ステータス トレーニング 16:9',
+          '上部残りターン＆目標＆やる気/体力、左キャラ立ち絵、右5ステータス一覧、下部トレーニング選択ボタン群。',
+          'ウマ娘・パワプロ系のターン制育成ゲーム画面。体力と失敗率を確認しつつ練習を選択。', [
+          mkE('raise_top', 'panel', '残り 12ターン | 目標: 大会優勝 | やる気: 絶好調 | 体力 [████░░]', '最上部のターン・目標・体力バー', 'amber', 2, 2, 96, 10, 4, 0.95),
+          mkE('chara_view', 'image', '育成キャラクター立ち絵＆セリフ', '左側のキャラクター表示領域', 'purple', 4, 15, 42, 54, 2, 0.9),
+          mkE('param_list', 'panel', 'スピード: 640 (B)\nスタミナ: 520 (C+)\nパワー: 580 (C+)\n根性: 410 (D)\n賢さ: 490 (C)', '右側の5項目ステータス詳細', 'blue', 50, 15, 46, 54, 3, 0.95),
+          mkE('train_btns', 'list', '[🏃 スピード] [❤️ スタミナ] [💪 パワー] [🛌 お休み] [✨ スキル]', '下部のトレーニング・休養コマンド列', 'emerald', 2, 73, 96, 23, 4, 0.98),
+        ]),
+        mkP('idle_mobile_rpg', 'sim', 'game', '⚔️', '放置系縦画面RPG', '9:16', '放置RPG オートバトル スマホ 9:16',
+          '上部ステージ＆放置報酬、上半分オートバトル画面、下半分キャラ強化・装備・ガチャタブ＆強化リスト。',
+          '上半分で常に自動戦闘が進行し、下半分で片手強化し続けられる放置RPG定番構成。', [
+          mkE('stage_top', 'panel', 'STAGE 14-8  |  🪙 4.2M  |  💎 1,850', '最上部ステージ・通貨バー', 'amber', 0, 0, 100, 7, 4, 1),
+          mkE('auto_battle', 'image', 'AUTO BATTLE STAGE\n[味方パーティ ⚔️ 敵ウェーブ] (ボス挑戦ボタン)', '上半分の常時オート戦闘領域', 'purple', 0, 7, 100, 34, 2, 0.85),
+          mkE('skill_bar', 'list', 'スキル [🔥][⚡][❄️][💚]  [AUTO: ON]', '戦闘直下のスキル発動バー', 'cyan', 2, 42, 96, 8, 4, 0.95),
+          mkE('upgrade_list', 'list', 'ステータス強化リスト\n・攻撃力 Lv.142 [強化 12K]\n・体力 Lv.120 [強化 10K]\n・クリティカル Lv.85 [強化 8K]', '下半分のワンタップ強化リスト', 'blue', 2, 52, 96, 35, 3, 0.95),
+          mkE('bottom_nav', 'panel', '強化 | 仲間 | 装備 | ダンジョン | 召喚', '最下部5タブナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
 
-        // --- [システム・メタ画面 (8種)] ---
-        {
-          id: 'title_screen',
-          category: 'system',
-          icon: '✨',
-          title: 'タイトル画面',
-          tags: 'タイトル スタート画面 メニュー システム 16:9',
-          aspectRatio: '16:9',
-          desc: '中央上ゲームロゴ枠、中央下メニューボタン群（NEW GAME / CONTINUE / OPTION / EXIT）、左下バージョン、右下コピーライト。',
-          concept: 'ゲームの顔となる王道タイトル画面。背景アートを活かしつつボタンの視認性とフォーカス演出を重視。',
-          elements: [
-            { name: 'game_logo_area', type: 'image', text: 'GAME TITLE LOGO', note: '中央上部のタイトルロゴ画像枠（軽く浮遊するアニメーション）', color: 'purple', x: 22, y: 12, w: 56, h: 28, zIndex: 3, opacity: 0.95 },
-            { name: 'btn_new_game', type: 'button', text: 'NEW GAME', note: '新規プレイ開始ボタン（初期フォーカス）', color: 'blue', x: 36, y: 48, w: 28, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'btn_continue', type: 'button', text: 'CONTINUE', note: 'セーブデータから再開（データなし時は非活性）', color: 'blue', x: 36, y: 58, w: 28, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'btn_option', type: 'button', text: 'OPTION', note: '設定モーダルを開くボタン', color: 'slate', x: 36, y: 68, w: 28, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'btn_exit', type: 'button', text: 'EXIT', note: 'ゲーム終了ボタン', color: 'slate', x: 36, y: 78, w: 28, h: 8, zIndex: 4, opacity: 1 },
-            { name: 'version_text', type: 'text', text: 'Ver. 1.0.0', note: '左下のビルドバージョン表記', color: 'slate', x: 2, y: 92, w: 16, h: 5, zIndex: 2, opacity: 0.8 },
-            { name: 'copyright_text', type: 'text', text: '© 2026 Studio Name', note: '右下のコピーライト表記', color: 'slate', x: 74, y: 92, w: 24, h: 5, zIndex: 2, opacity: 0.8 },
-          ]
-        },
-        {
-          id: 'settings_modal',
-          category: 'system',
-          icon: '⚙️',
-          title: '設定（オプション）モーダル',
-          tags: 'オプション 設定 音量 キーコンフィグ システム 16:9',
-          aspectRatio: '16:9',
-          desc: '中央モーダル枠、左カテゴリタブ（音量/画面/操作）、右スライダー＆トグルリスト、下部デフォルトに戻す・保存して閉じるボタン。',
-          concept: 'ゲーム中の一時停止からも呼び出せる汎用オーバーレイ設定画面。',
-          elements: [
-            { name: 'modal_backdrop_frame', type: 'modal', text: 'OPTION / SETTINGS', note: '中央に配置するメイン設定モーダル枠（背景暗転オーバーレイ付き）', color: 'slate', x: 14, y: 10, w: 72, h: 80, zIndex: 1, opacity: 0.95 },
-            { name: 'settings_cat_tabs', type: 'list', text: '▶ 音量 (AUDIO)\n   画面 (DISPLAY)\n   操作 (CONTROLS)\n   言語 (LANGUAGE)', note: 'モーダル左側の設定カテゴリ切替タブ', color: 'blue', x: 16, y: 20, w: 20, h: 54, zIndex: 3, opacity: 1 },
-            { name: 'settings_controls_list', type: 'list', text: 'マスター音量 [━━━━●━━] 80%\nBGM音量     [━━━●━━━] 60%\nSE音量      [━━━━━●━] 90%\nフルスクリーン [ON / OFF]', note: 'モーダル右側のスライダー・トグル・ドロップダウン項目リスト', color: 'cyan', x: 38, y: 20, w: 46, h: 54, zIndex: 3, opacity: 1 },
-            { name: 'btn_reset_default', type: 'button', text: 'デフォルトに戻す', note: 'モーダル左下の設定初期化ボタン', color: 'rose', x: 16, y: 78, w: 20, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'btn_save_close', type: 'button', text: '保存して閉じる', note: 'モーダル右下の設定反映＆モーダル閉じるボタン', color: 'emerald', x: 64, y: 78, w: 20, h: 9, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'shop_trade',
-          category: 'system',
-          icon: '🛒',
-          title: 'ショップ・売買画面',
-          tags: 'ショップ 店 売買 購入 売却 システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部購入/売却タブ＆所持金、左商品一覧リスト、右上店主立ち絵＆セリフ、右下選択アイテム詳細＆購入数量・確定ボタン。',
-          concept: 'RPGやローグライクの定番ショップUI。商品比較と個数指定購入を1画面でスムーズに完結。',
-          elements: [
-            { name: 'shop_header_bar', type: 'panel', text: '[◀ 戻る]  [買う] [売る] [限定品]    |    🪙 所持金: 12,500 G', note: '最上部の売買切替タブと現在所持金表示', color: 'amber', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'shop_item_list', type: 'list', text: '商品一覧 (スクロール)\n・回復薬 (100G)\n・鋼の剣 (1,200G)\n・魔法の指輪 (3,500G)', note: '左側の購入/売却対象アイテムリスト（価格・所持数付き）', color: 'blue', x: 2, y: 12, w: 54, h: 85, zIndex: 3, opacity: 0.95 },
-            { name: 'shopkeeper_area', type: 'image', text: '店主立ち絵＆「いらっしゃい！良い品があるよ」', note: '右上の店主グラフィックと吹き出しセリフ', color: 'purple', x: 58, y: 12, w: 40, h: 34, zIndex: 2, opacity: 0.9 },
-            { name: 'item_detail_buy_panel', type: 'panel', text: '鋼の剣 | ATK +28\n数量: [-] 1 [+]  合計: 1,200 G', note: '右中央の選択アイテム説明と数量セレクター', color: 'slate', x: 58, y: 49, w: 40, h: 32, zIndex: 3, opacity: 0.95 },
-            { name: 'btn_confirm_buy', type: 'button', text: '購入を確定する', note: '右下の購入実行ボタン（資金不足時は非活性）', color: 'emerald', x: 58, y: 84, w: 40, h: 13, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'result_screen',
-          category: 'system',
-          icon: '🏆',
-          title: 'リザルト・スコア集計画面',
-          tags: 'クリア リザルト ランク 報酬 システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部CLEAR＆ランク評価、左スコア内訳パネル、右獲得報酬・ドロップアイテム一覧、下部RETRY / NEXT / TITLEボタン。',
-          concept: 'クリアの達成感を演出する2カラム構成。スコアのカウントアップ演出とドロップ品のハイライトに対応。',
-          elements: [
-            { name: 'clear_banner', type: 'panel', text: 'STAGE CLEAR!!   RANK [ S ]', note: '最上部のクリア見出しと大きく強調されたランク評価バッジ', color: 'amber', x: 10, y: 5, w: 80, h: 14, zIndex: 3, opacity: 0.95 },
-            { name: 'score_breakdown_panel', type: 'panel', text: 'クリアタイム: 02:14\n撃破ボーナス: +12,000\nノーダメージ: +5,000\n合計スコア: 48,500', note: '左側のスコア内訳・ハイスコア更新ラベル表示枠', color: 'blue', x: 6, y: 23, w: 42, h: 54, zIndex: 3, opacity: 0.92 },
-            { name: 'rewards_drop_list', type: 'list', text: '獲得報酬・ドロップアイテム\n・経験値 +1,200 EXP\n・ゴールド +850 G\n・[SSR] 炎の結晶 x1', note: '右側の獲得経験値バー・ドロップアイテム一覧', color: 'emerald', x: 52, y: 23, w: 42, h: 54, zIndex: 3, opacity: 0.92 },
-            { name: 'btn_retry', type: 'button', text: 'RETRY', note: '左下リトライボタン', color: 'slate', x: 16, y: 82, w: 20, h: 11, zIndex: 4, opacity: 1 },
-            { name: 'btn_next_stage', type: 'button', text: 'NEXT STAGE ▶', note: '中央下の次のステージへ進むメインボタン', color: 'blue', x: 40, y: 82, w: 22, h: 11, zIndex: 4, opacity: 1 },
-            { name: 'btn_back_title', type: 'button', text: 'TITLE', note: '右下タイトルへ戻るボタン', color: 'slate', x: 66, y: 82, w: 18, h: 11, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'party_select',
-          category: 'system',
-          icon: '👥',
-          title: 'キャラ選択・パーティ編成',
-          tags: '編成 キャラ選択 パーティ チーム システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部編成プリセット＆総戦闘力、中央上4人パーティスロット、下部所持キャラ一覧グリッド、右下おまかせ編成＆決定ボタン。',
-          concept: 'ドラッグまたはクリックで直感的にメンバーを入れ替えられるチーム編成画面。',
-          elements: [
-            { name: 'party_header', type: 'panel', text: '[◀ 戻る]  パーティ編成 [チーム1][チーム2][チーム3]  |  総戦力: 18,450', note: '最上部のチーム切替タブと合計戦闘力表示', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'active_party_slots', type: 'list', text: '編成中メンバー [1:リーダー] [2:前衛] [3:後衛] [4:支援]', note: '上半分の4枠パーティカード（立ち絵・属性・Lv表示）', color: 'purple', x: 3, y: 12, w: 94, h: 36, zIndex: 3, opacity: 0.92 },
-            { name: 'roster_filter_bar', type: 'panel', text: 'フィルタ: [全属性] [炎] [水] [風]  |  ソート: [Lv順]', note: '所持キャラ一覧の絞り込み・並び替えバー', color: 'cyan', x: 3, y: 50, w: 68, h: 7, zIndex: 3, opacity: 0.9 },
-            { name: 'character_roster_grid', type: 'list', text: '所持キャラクター一覧グリッド (スクロール)', note: '左下の控えキャラクターアイコン一覧', color: 'blue', x: 3, y: 59, w: 68, h: 38, zIndex: 2, opacity: 0.9 },
-            { name: 'btn_auto_party', type: 'button', text: '✨ おまかせ編成', note: '右下の自動最適編成ボタン', color: 'amber', x: 74, y: 59, w: 23, h: 15, zIndex: 4, opacity: 1 },
-            { name: 'btn_confirm_party', type: 'button', text: '編成を確定して出撃', note: '右下の決定・出撃ボタン', color: 'emerald', x: 74, y: 78, w: 23, h: 19, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'skill_tree',
-          category: 'system',
-          icon: '🌳',
-          title: 'スキルツリー・強化画面',
-          tags: 'スキルツリー 育成 強化 ノード システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部残りSP＆リセットボタン、左〜中央ノードグラフ領域、右サイド選択スキル詳細＆習得ボタン。',
-          concept: 'ドラッグ＆ズーム対応のノードグラフと、選択中スキルの効果・前提条件を表示する右インスペクタの2ペイン構成。',
-          elements: [
-            { name: 'sp_header_bar', type: 'panel', text: '[◀ 戻る]  スキルツリー  |  残りSP: 14  |  [🔄 振り直し]', note: '最上部の残りスキルポイントとリセットボタン', color: 'amber', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'tree_branch_tabs', type: 'list', text: '[⚔️ 攻撃系] [🛡️ 防御系] [✨ 魔法系]', note: '左上のツリー系統切替タブ', color: 'blue', x: 2, y: 11, w: 64, h: 7, zIndex: 3, opacity: 0.95 },
-            { name: 'skill_node_canvas', type: 'panel', text: 'SKILL NODE GRAPH CANVAS\n(線とアイコンで繋がるスキルツリー領域)', note: '中央のスキルノード配置エリア（習得済は発光、未解放は暗色）', color: 'slate', x: 2, y: 20, w: 64, h: 77, zIndex: 1, opacity: 0.85 },
-            { name: 'skill_detail_panel', type: 'panel', text: '選択スキル: 烈火斬り (Lv 2/5)\n必要SP: 2\n効果: 炎属性ダメージが +15% 上昇する。', note: '右側の選択ノード詳細・次レベル効果・前提条件表示', color: 'purple', x: 68, y: 11, w: 30, h: 68, zIndex: 3, opacity: 0.95 },
-            { name: 'btn_learn_skill', type: 'button', text: 'スキルを習得する (SP -2)', note: '右下の習得実行ボタン', color: 'emerald', x: 68, y: 82, w: 30, h: 15, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'world_map',
-          category: 'system',
-          icon: '🗺️',
-          title: 'ステージ選択・ワールドマップ',
-          tags: 'ワールドマップ ステージ選択 クエスト システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部チャプター切替＆コンプ率、中央マップ＆ステージピン群、右サイド選択ステージ詳細・推奨Lv・ドロップ＆出撃ボタン。',
-          concept: '冒険の広がりを感じさせるマップビューと、選択ステージの攻略情報を右カードで即座に確認できる構成。',
-          elements: [
-            { name: 'chapter_header', type: 'panel', text: '[◀ 戻る]  Chapter 2: 蒼氷の渓谷  |  ★ 24 / 36  |  [難易度: NORMAL]', note: '最上部のチャプター名・星獲得数・難易度切替バー', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'world_map_canvas', type: 'image', text: 'WORLD MAP & STAGE NODES\n(2-1 ★★★) ── (2-2 ★★☆) ── (2-3 BOSS)', note: '左〜中央のワールドマップ背景とステージノードピン', color: 'cyan', x: 2, y: 12, w: 64, h: 85, zIndex: 1, opacity: 0.85 },
-            { name: 'stage_info_card', type: 'panel', text: 'STAGE 2-3: 氷竜の巣\n推奨Lv: 25 | 消費スタミナ: 15\n主なドロップ: 氷結晶 / 銀の剣', note: '右上の選択中ステージ概要・出現エネミー・報酬プレビュー', color: 'blue', x: 68, y: 12, w: 30, h: 66, zIndex: 3, opacity: 0.95 },
-            { name: 'btn_enter_stage', type: 'button', text: '⚔️ このステージに挑戦', note: '右下の出撃決定ボタン', color: 'rose', x: 68, y: 81, w: 30, h: 16, zIndex: 4, opacity: 1 },
-          ]
-        },
-        {
-          id: 'collection_codex',
-          category: 'system',
-          icon: '📚',
-          title: '実績・図鑑コレクション画面',
-          tags: '図鑑 実績 トロフィー コレクション システム 16:9',
-          aspectRatio: '16:9',
-          desc: '上部カテゴリタブ＆達成率バー、左コレクション一覧グリッド（未解放はシルエット）、右詳細ビュー＆フレーバーテキスト。',
-          concept: 'やり込み要素の進捗が一目で分かる達成率ゲージと、収集欲を刺激する図鑑詳細ペインの2カラム構成。',
-          elements: [
-            { name: 'codex_header', type: 'panel', text: '[◀ 戻る]  [モンスター図鑑] [アイテム] [実績・トロフィー]', note: '最上部の図鑑・実績カテゴリ切替タブ', color: 'slate', x: 0, y: 0, w: 100, h: 9, zIndex: 4, opacity: 1 },
-            { name: 'completion_gauge', type: 'gauge', text: 'コンプリート率: 68.5% (137 / 200)', note: 'ヘッダー直下の全体収集・達成率プログレスバー', color: 'emerald', x: 2, y: 11, w: 96, h: 6, zIndex: 3, opacity: 0.95 },
-            { name: 'collection_grid', type: 'list', text: '図鑑 / 実績グリッド一覧\n[No.001 済] [No.002 済] [No.003 ???]', note: '左側のアイコン一覧（未発見項目はシルエット＆???表記）', color: 'blue', x: 2, y: 20, w: 56, h: 77, zIndex: 2, opacity: 0.92 },
-            { name: 'entry_detail_view', type: 'panel', text: 'No.001 スライム\n討伐数: 142 | 弱点: 炎\n「森の入り口に生息するぷるぷるの魔物…」', note: '右側の拡大イラスト・ステータス・フレーバーテキスト・達成報酬枠', color: 'purple', x: 60, y: 20, w: 38, h: 77, zIndex: 3, opacity: 0.95 },
-          ]
-        },
+        // ==================== 5. システム・メタ画面 (8種) ====================
+        mkP('title_screen', 'system', 'game', '✨', 'タイトル画面', '16:9', 'タイトル スタート メニュー 16:9',
+          '中央上ロゴ枠、中央下メニューボタン群（NEW/CONTINUE/OPTION/EXIT）、左下バージョン、右下コピーライト。',
+          'ゲームの顔となる王道タイトル画面。', [
+          mkE('logo', 'image', 'GAME TITLE LOGO', '中央上タイトルロゴ', 'purple', 22, 12, 56, 28, 3, 0.95),
+          mkE('btn_new', 'button', 'NEW GAME', '新規開始ボタン', 'blue', 36, 48, 28, 8, 4, 1),
+          mkE('btn_cont', 'button', 'CONTINUE', '再開ボタン', 'blue', 36, 58, 28, 8, 4, 1),
+          mkE('btn_opt', 'button', 'OPTION', '設定ボタン', 'slate', 36, 68, 28, 8, 4, 1),
+          mkE('btn_exit', 'button', 'EXIT', '終了ボタン', 'slate', 36, 78, 28, 8, 4, 1),
+          mkE('ver', 'text', 'Ver. 1.0.0', '左下バージョン', 'slate', 2, 92, 16, 5, 2, 0.8),
+          mkE('copy', 'text', '© 2026 Studio', '右下コピーライト', 'slate', 74, 92, 24, 5, 2, 0.8),
+        ]),
+        mkP('pause_option', 'system', 'game', '⚙️', 'ポーズ / オプション', '16:9', 'オプション 設定 音量 ポーズ 16:9',
+          '中央モーダル、左カテゴリタブ（音量/画面/操作）、右スライダー＆トグル、下部初期化・保存閉じる。',
+          'ゲーム中の一時停止からも呼び出せる汎用オーバーレイ設定画面。', [
+          mkE('modal_bg', 'modal', 'OPTION / SETTINGS', '中央設定モーダル枠', 'slate', 14, 10, 72, 80, 1, 0.95),
+          mkE('cat_tabs', 'list', '▶ 音量\n   画面\n   操作\n   言語', '左側カテゴリタブ', 'blue', 16, 20, 20, 54, 3, 1),
+          mkE('controls', 'list', 'マスター音量 [━━●━] 80%\nBGM音量 [━━●━] 60%\nフルスクリーン [ON/OFF]', '右側設定項目リスト', 'cyan', 38, 20, 46, 54, 3, 1),
+          mkE('btn_reset', 'button', 'デフォルトに戻す', '設定初期化ボタン', 'rose', 16, 78, 20, 9, 4, 1),
+          mkE('btn_save', 'button', '保存して閉じる', '保存＆閉じるボタン', 'emerald', 64, 78, 20, 9, 4, 1),
+        ]),
+        mkP('shop_store', 'system', 'game', '🛒', 'ショップ / ストア', '16:9', 'ショップ 店 売買 購入 16:9',
+          '上部購入/売却タブ＆所持金、左商品一覧、右上店主立ち絵＆セリフ、右下詳細＆購入確定ボタン。',
+          '商品比較と個数指定購入を1画面で完結する定番ショップUI。', [
+          mkE('shop_top', 'panel', '[◀ 戻る] [買う][売る][限定] | 🪙 12,500G', '最上部タブ＆所持金', 'amber', 0, 0, 100, 9, 4, 1),
+          mkE('item_list', 'list', '商品一覧\n・回復薬 100G\n・鋼の剣 1,200G\n・魔法の指輪 3,500G', '左側商品リスト', 'blue', 2, 12, 54, 85, 3, 0.95),
+          mkE('keeper', 'image', '店主立ち絵＆「いらっしゃい！」', '右上店主グラフィック', 'purple', 58, 12, 40, 34, 2, 0.9),
+          mkE('detail', 'panel', '鋼の剣 ATK+28 | 数量 [-] 1 [+] 合計 1,200G', '右中央アイテム詳細・数量', 'slate', 58, 49, 40, 32, 3, 0.95),
+          mkE('btn_buy', 'button', '購入を確定する', '右下購入確定ボタン', 'emerald', 58, 84, 40, 13, 4, 1),
+        ]),
+        mkP('result_score', 'system', 'game', '🏆', 'リザルト / スコア', '16:9', 'クリア リザルト ランク 報酬 16:9',
+          '上部CLEAR＆ランク評価、左スコア内訳、右獲得報酬ドロップ一覧、下部RETRY/NEXT/TITLE。',
+          'クリアの達成感を演出する2カラム構成。', [
+          mkE('clear_bar', 'panel', 'STAGE CLEAR!!   RANK [ S ]', '最上部クリア見出し＆ランク', 'amber', 10, 5, 80, 14, 3, 0.95),
+          mkE('score_box', 'panel', 'タイム: 02:14\n撃破ボーナス: +12,000\n合計スコア: 48,500', '左側スコア内訳', 'blue', 6, 23, 42, 54, 3, 0.92),
+          mkE('rewards', 'list', '獲得報酬\n・+1,200 EXP\n・+850 G\n・[SSR] 炎の結晶 x1', '右側ドロップ一覧', 'emerald', 52, 23, 42, 54, 3, 0.92),
+          mkE('btn_retry', 'button', 'RETRY', 'リトライボタン', 'slate', 16, 82, 20, 11, 4, 1),
+          mkE('btn_next', 'button', 'NEXT STAGE ▶', '次ステージボタン', 'blue', 40, 82, 22, 11, 4, 1),
+          mkE('btn_title', 'button', 'TITLE', 'タイトルへ戻る', 'slate', 66, 82, 18, 11, 4, 1),
+        ]),
+        mkP('gacha_result', 'system', 'game', '🎁', 'ガチャ結果一覧', '16:9', '10連 召喚結果 レアリティ 16:9',
+          '上部タイトル＆所持石、中央5x2の10連結果カードグリッド、下部「もう10回引く」「閉じる」ボタン。',
+          'SSR/URのNEWバッジや虹枠が映える10連結果グリッド表示。', [
+          mkE('res_header', 'panel', '召喚結果 (10回)   |   所持石: 💎 3,200', '上部タイトル＆残高', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('grid_10', 'list', '10連結果グリッド (5 x 2 カード)\n[★5 NEW!][★4][★3][★3][★4]\n[★3][★3][★4][★3][★5!]', '中央の10枚結果カード一覧（レア度別発光枠）', 'amber', 6, 13, 88, 66, 3, 0.95),
+          mkE('btn_close', 'button', '戻る / 閉じる', '左下閉じるボタン', 'slate', 22, 83, 24, 12, 4, 1),
+          mkE('btn_again', 'button', 'もう10回引く (💎3,000)', '右下再召喚ボタン', 'rose', 54, 83, 28, 12, 4, 1),
+        ]),
+        mkP('save_load', 'system', 'game', '💾', 'セーブ / ロードスロット', '16:9', 'セーブ ロード データ管理 16:9',
+          '上部SAVE/LOAD切替＆ページ番号、中央2x3のセーブスロットカード（サムネ・日時・場所・プレイ時間）。',
+          'RPGやADVで誤上書きを防ぎつつ直感的にデータ管理できるスロットUI。', [
+          mkE('sl_header', 'panel', '[◀ 戻る]   SAVE / LOAD   |   ページ [1] [2] [3] [AUTO]', '最上部モード＆ページ切替', 'slate', 0, 0, 100, 10, 4, 1),
+          mkE('slot_1', 'panel', 'SLOT 01 [サムネ]\n王都アルカディア | 2026/12/05 | 14:20', 'セーブスロット1', 'blue', 4, 14, 44, 24, 3, 0.95),
+          mkE('slot_2', 'panel', 'SLOT 02 [サムネ]\n氷竜の洞窟 | 2026/12/04 | 12:05', 'セーブスロット2', 'blue', 52, 14, 44, 24, 3, 0.95),
+          mkE('slot_3', 'panel', 'SLOT 03 [サムネ]\n始まりの村 | 2026/12/01 | 01:15', 'セーブスロット3', 'blue', 4, 42, 44, 24, 3, 0.95),
+          mkE('slot_4', 'panel', 'SLOT 04 --- NO DATA ---', '空きスロット4', 'slate', 52, 42, 44, 24, 3, 0.7),
+          mkE('slot_5', 'panel', 'SLOT 05 --- NO DATA ---', '空きスロット5', 'slate', 4, 70, 44, 24, 3, 0.7),
+          mkE('slot_6', 'panel', 'SLOT 06 --- NO DATA ---', '空きスロット6', 'slate', 52, 70, 44, 24, 3, 0.7),
+        ]),
+        mkP('world_map', 'system', 'game', '🗺️', 'ワールドマップ選択', '16:9', 'ステージ選択 ワールドマップ クエスト 16:9',
+          '上部チャプター＆星獲得数、左〜中央マップ＆ステージピン、右サイド選択ステージ詳細＆出撃ボタン。',
+          '冒険の広がりと選択ステージの攻略情報を1画面で把握できる構成。', [
+          mkE('chap_hdr', 'panel', '[◀ 戻る] Chapter 2: 蒼氷の渓谷 | ★ 24/36 | [NORMAL]', '最上部チャプター・難易度バー', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('map_area', 'image', 'WORLD MAP & STAGE NODES\n(2-1 ★★★) ── (2-2 ★★☆) ── (2-3 BOSS)', '左〜中央マップ＆ピン', 'cyan', 2, 12, 64, 85, 1, 0.85),
+          mkE('stage_info', 'panel', 'STAGE 2-3: 氷竜の巣\n推奨Lv: 25 | ドロップ: 氷結晶', '右上ステージ詳細カード', 'blue', 68, 12, 30, 66, 3, 0.95),
+          mkE('btn_go', 'button', '⚔️ このステージに挑戦', '右下出撃決定ボタン', 'rose', 68, 81, 30, 16, 4, 1),
+        ]),
+        mkP('mission_daily', 'system', 'game', '🎯', 'ミッション / デイリー報酬', '16:9', 'ミッション デイリー ログボ 報酬 16:9',
+          '上部タブ（デイリー/ウィークリー/通算）、上部デイリーポイント進捗バー＆宝箱、中央ミッション一覧＆一括受取。',
+          'ソシャゲやオンラインゲーム定番の報酬受取・達成進捗管理画面。', [
+          mkE('mis_hdr', 'panel', '[◀ 戻る]  [デイリー] [ウィークリー] [通算実績]', '最上部ミッション種別タブ', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('daily_pt', 'gauge', 'デイリーPt: 80 / 100  [🎁20] [🎁50] [🎁80受取済] [🎁100]', '上部デイリーポイント進捗バー', 'amber', 4, 12, 92, 12, 3, 0.95),
+          mkE('mis_list', 'list', 'ミッション一覧\n・クエストを3回クリア (3/3) [受取]\n・ガチャを1回引く (1/1) [受取]\n・キャラを強化する (0/1) [挑戦]', '中央ミッションリスト', 'blue', 4, 27, 92, 56, 2, 0.95),
+          mkE('btn_claim_all', 'button', '✨ 達成報酬をすべて一括受取', '右下の一括受取ボタン', 'emerald', 64, 86, 32, 10, 4, 1),
+        ]),
+
+        // ==================== 6. 実用・スマホ/Webアプリ (12種) ====================
+        mkP('food_delivery', 'app', 'util', '🍔', 'フードデリバリー注文', '9:16', '宅配 デリバリー Uber 出前 注文 9:16',
+          '住所バー、検索欄、カテゴリ一覧、おすすめ店舗カード、配達中ステータスバー、ボトムナビ。',
+          '片手で直感的に料理を探して注文できるモダンなデリバリーアプリUI。', [
+          mkE('addr_hdr', 'panel', '📍 配達先: 東京都渋谷区〇〇 1-2-3 ▼', '最上部配達先住所バー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('search', 'button', '🔍 お店や料理名を検索...', '検索バー', 'blue', 4, 9, 92, 7, 3, 0.95),
+          mkE('cats', 'list', '[🍔バーガー][🍕ピザ][🍣寿司][🍜麺][☕カフェ]', '横スクロールジャンル一覧', 'amber', 4, 18, 92, 11, 3, 0.95),
+          mkE('stores', 'list', 'おすすめ店舗\n・バーガー工房 (★4.8 / 20分)\n・ナポリピザ (★4.6 / 25分)', '店舗カード一覧', 'emerald', 4, 31, 92, 45, 2, 0.92),
+          mkE('active_ord', 'panel', '🛵 配達中: あと約12分で到着 ▶', 'フローティング配達状況バー', 'cyan', 4, 78, 92, 9, 5, 0.98),
+          mkE('b_nav', 'panel', 'ホーム | 検索 | カート | 履歴 | アカウント', '最下部ボトムナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('delivery_driver', 'app', 'util', '🛵', '宅配・配達員オファー', '9:16', '宅配 配達員 ドライバー ギグワーク 9:16',
+          'オンライン切替ヘッダー、全面マップ、配達オファーモーダル（報酬・距離・店舗→配達先）、受諾/拒否。',
+          '移動中でも瞬時に報酬と距離を判断して受諾できる高視認性ドライバーUI。', [
+          mkE('drv_hdr', 'panel', '🟢 オンライン稼働中 | 本日: ¥8,450', '稼働ステータス＆本日売上', 'emerald', 0, 0, 100, 9, 4, 0.98),
+          mkE('drv_map', 'image', 'FULLSCREEN GPS MAP (受取➔配達ルート)', '全面GPSマップ', 'cyan', 0, 9, 100, 91, 1, 0.7),
+          mkE('offer_card', 'modal', '新規オファー (残18秒)\n報酬: ¥780 | 2.4km (14分)\n受取: カレー渋谷店 ➔ 配達先', '配達オファー詳細モーダル', 'amber', 4, 52, 92, 32, 5, 0.98),
+          mkE('btn_no', 'button', '✕ 拒否', '左下拒否ボタン', 'rose', 4, 86, 30, 11, 6, 1),
+          mkE('btn_yes', 'button', '✔ 配達を受諾する', '右下受諾ボタン', 'emerald', 36, 86, 60, 11, 6, 1),
+        ]),
+        mkP('sns_timeline', 'app', 'util', '💬', 'SNSタイムライン', '9:16', 'SNS Twitter X タイムライン 投稿 9:16',
+          'ヘッダー、おすすめ/フォロータブ、投稿カード群、右下投稿FABボタン、ボトムナビ。',
+          '親指スクロールで閲覧し、右下FABから即投稿できる王道SNSレイアウト。', [
+          mkE('sns_hdr', 'panel', '[👤]       SNS LOGO       [⚙️]', '最上部ヘッダー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('tabs', 'panel', '  おすすめ  |  フォロー中  ', 'フィード切替タブ', 'blue', 0, 8, 100, 7, 4, 0.95),
+          mkE('feed', 'list', '投稿フィード\n・@userA: 今日のランチ！ 💬12 🔁45 ❤️210\n・@userB: ツール作りました', '投稿カード一覧', 'slate', 2, 16, 96, 72, 2, 0.9),
+          mkE('fab', 'button', '＋', '右下新規投稿FAB', 'blue', 78, 76, 16, 9, 6, 1),
+          mkE('b_nav', 'panel', '🏠 | 🔍 | 🔔 | ✉️', '最下部4タブナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('chat_messenger', 'app', 'util', '📨', 'チャット・メッセンジャー', '9:16', 'チャット LINE メッセージ トーク 9:16',
+          '相手名・通話ヘッダー、メッセージログ（左右吹き出し）、添付・入力欄・送信ボタン。',
+          '左右吹き出しで直感的に会話できるメッセンジャーUI。', [
+          mkE('chat_hdr', 'panel', '[◀] 山田 太郎 (オンライン) [📞][📹][≡]', '相手名・通話ヘッダー', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('msg_log', 'list', '[左] 打ち合わせ何時から？\n[右] 15時からです！(既読)', 'トーク履歴ログ', 'cyan', 2, 11, 96, 76, 2, 0.85),
+          mkE('attach', 'button', '＋', '添付ボタン', 'slate', 2, 89, 13, 9, 5, 1),
+          mkE('input_box', 'panel', 'メッセージを入力...', '入力フィールド', 'slate', 17, 89, 63, 9, 5, 0.95),
+          mkE('send_btn', 'button', '送信', '送信ボタン', 'blue', 82, 89, 16, 9, 5, 1),
+        ]),
+        mkP('short_video', 'app', 'util', '📱', '縦型ショート動画', '9:16', 'ショート動画 TikTok Reels Shorts 9:16',
+          '全面動画エリア、右側縦並びアクション、左下投稿者・キャプション、ボトムナビ。',
+          '没入感を最大化するフルスクリーン縦動画UI。', [
+          mkE('video', 'image', 'FULLSCREEN VERTICAL VIDEO', '全面縦型動画プレイヤー', 'purple', 0, 0, 100, 90, 1, 0.75),
+          mkE('top_sw', 'text', 'フォロー中 | おすすめ 🔍', '上部フィード切替', 'slate', 16, 3, 68, 6, 4, 0.9),
+          mkE('actions', 'list', '[👤+]\n[❤️12K]\n[💬340]\n[🔖1K]\n[↪️]', '右側縦並びアクション群', 'rose', 80, 46, 18, 40, 5, 0.95),
+          mkE('caption', 'panel', '@creator\n驚きのハック紹介！ #便利\n♪ オリジナル音源', '左下投稿者＆キャプション', 'slate', 3, 70, 74, 18, 4, 0.85),
+          mkE('b_nav', 'panel', 'ホーム | 友達 | [＋] | 通知 | プロフ', '最下部ナビ', 'slate', 0, 90, 100, 10, 5, 1),
+        ]),
+        mkP('music_player', 'app', 'util', '🎧', '音楽プレイヤー', '9:16', '音楽 オーディオ Spotify 再生 9:16',
+          'ヘッダー、ジャケット画像、曲名・お気に入り、再生シークバー、再生操作列、歌詞パネル。',
+          'アルバムアートワークを主役にした音楽再生画面。', [
+          mkE('hdr', 'panel', '[▼] プレイリストから再生中 [⋯]', '最上部ヘッダー', 'slate', 0, 0, 100, 8, 3, 0.95),
+          mkE('jacket', 'image', 'ALBUM ARTWORK (1:1)', '正方形ジャケット画像', 'purple', 10, 10, 80, 42, 2, 0.95),
+          mkE('track', 'panel', 'Midnight City Lights\nArtist Name [❤️]', '曲名・アーティスト・いいね', 'slate', 8, 54, 84, 10, 3, 0.9),
+          mkE('seek', 'gauge', '01:42 ━━━━●─── 03:54', '再生シークバー', 'emerald', 8, 66, 84, 6, 3, 1),
+          mkE('ctrls', 'list', '[🔀] [⏮️] [▶️/❚❚] [⏭️] [🔁]', '再生コントロール列', 'blue', 8, 74, 84, 11, 4, 1),
+          mkE('lyrics', 'panel', '歌詞を表示 (上にスワイプ) ▲', '最下部歌詞プレビュー', 'amber', 6, 88, 88, 10, 4, 0.9),
+        ]),
+        mkP('ec_product', 'app', 'util', '🛍️', 'ECショップ商品詳細', '9:16', 'EC 通販 ショッピング カート 9:16',
+          '商品画像カルーセル、価格・星評価、サイズ/カラー選択、商品説明、下部固定カート/購入バー。',
+          '購入検討情報とCTAを整理したEC詳細画面。', [
+          mkE('ec_hdr', 'panel', '[◀]         [🔍][📤][🛒(2)]', '最上部ヘッダー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('carousel', 'image', '商品写真カルーセル (1/5)', '商品画像エリア', 'purple', 0, 7, 100, 36, 2, 0.9),
+          mkE('price', 'panel', '¥4,980 | ★4.7 (128件)\nワイヤレスヘッドホン', '価格・評価・タイトル', 'amber', 4, 45, 92, 14, 3, 0.95),
+          mkE('variant', 'list', 'カラー:[黒][白][紺] サイズ:[S][M][L]', 'バリエーション選択', 'cyan', 4, 61, 92, 11, 3, 0.95),
+          mkE('desc', 'panel', '商品説明・明日お届け可能・送料無料', '商品説明エリア', 'slate', 4, 74, 92, 13, 2, 0.9),
+          mkE('btn_cart', 'button', '🛒 カートに入れる', 'カート追加ボタン', 'blue', 4, 89, 45, 9, 5, 1),
+          mkE('btn_buy', 'button', '今すぐ購入', '即時購入CTAボタン', 'rose', 51, 89, 45, 9, 5, 1),
+        ]),
+        mkP('map_nav', 'app', 'util', '🗺️', '地図・ナビゲーション', '9:16', '地図 マップ ナビ 経路案内 9:16',
+          '上部検索バー、全面地図、右側現在地・レイヤー、下部ルート案内カード・案内開始。',
+          '地図視認領域を最大化したナビゲーションUI。', [
+          mkE('map_bg', 'image', 'INTERACTIVE MAP VIEW', '全面地図キャンバス', 'cyan', 0, 0, 100, 100, 1, 0.65),
+          mkE('search', 'panel', '🔍 場所・住所を検索... [🎙️][👤]', '上部検索バー', 'slate', 4, 3, 92, 8, 5, 0.98),
+          mkE('chips', 'list', '[🍽️飯][⛽GS][🅿️駐車場][🏪コンビニ]', '周辺スポットチップ', 'blue', 4, 12, 92, 6, 4, 0.92),
+          mkE('side_btn', 'list', '[🗂️]\n[🎯]', 'レイヤー・現在地ボタン', 'slate', 82, 54, 14, 18, 5, 0.95),
+          mkE('route', 'modal', '東京駅 🚗 24分 (8.2km)\n[▶ ナビ案内を開始]', '下部ルートボトムシート', 'emerald', 4, 75, 92, 22, 5, 0.98),
+        ]),
+        mkP('cashless_pay', 'app', 'util', '💳', 'キャッシュレス決済', '9:16', '決済 PayPay QR バーコード 9:16',
+          'バーコード/QRカード、残高表示、スキャン/送る/チャージ/請求の4ボタン、最新履歴。',
+          'レジ前で瞬時にバーコード提示と残高確認ができる決済UI。', [
+          mkE('hdr', 'panel', 'PayApp        [🔔][⚙️]', '最上部ヘッダー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('qr_card', 'panel', '|||| |||| ||||\n[QR CODE]\n残高: ¥14,280 | 520pt', 'バーコード・残高カード', 'rose', 5, 9, 90, 34, 3, 0.98),
+          mkE('actions', 'list', '[📷スキャン][💸送る][➕チャージ][📄請求]', '4大アクションボタン', 'blue', 5, 46, 90, 14, 4, 0.95),
+          mkE('history', 'list', '取引履歴\n・コンビニ -¥640\n・カフェ -¥480\n・チャージ +¥10,000', '最新利用履歴', 'slate', 5, 63, 90, 24, 3, 0.92),
+          mkE('b_nav', 'panel', 'ホーム | クーポン | [支払う] | 履歴 | 設定', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('weather_app', 'app', 'util', '☀️', '天気予報アプリ', '9:16', '天気 予報 気温 スマホ 9:16',
+          '現在地・気温・天気、時間別予報バー、週間予報リスト、湿度・風速・UV詳細パネル。',
+          '現在の気温と天気変化をカード階層で伝える天気アプリUI。', [
+          mkE('hero', 'panel', '📍 東大阪市\n☀️ 18°\n晴れ 最高21° / 最低11°', '上部現在気温カード', 'blue', 5, 4, 90, 25, 3, 0.95),
+          mkE('hourly', 'list', '現在18° | 14時20° | 15時21° | 16時19°', '時間別予報バー', 'cyan', 5, 31, 90, 15, 3, 0.92),
+          mkE('weekly', 'list', '今日 ☀️ 11°/21°\n明日 ⛅ 12°/19°\n月曜 🌧️ 10°/15°', '週間予報リスト', 'slate', 5, 48, 90, 28, 3, 0.92),
+          mkE('metrics', 'list', '[💧湿度45%][💨風3m/s][🕶️UV4][🌂10%]', '詳細メトリクス群', 'amber', 5, 78, 90, 18, 3, 0.92),
+        ]),
+        mkP('video_pc', 'app', 'util', '▶️', '動画視聴サイトPC版', '16:9', '動画 YouTube プレイヤー PC 16:9',
+          '検索ヘッダー、メイン動画プレイヤー、タイトル・高評価バー、コメント欄、右関連動画。',
+          'YouTube型の王道2カラム動画視聴レイアウト。', [
+          mkE('hdr', 'panel', '[≡] VideoTube  [🔍 検索...]  [＋][🔔][👤]', '最上部ヘッダー', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('player', 'image', 'MAIN 16:9 VIDEO PLAYER', 'メイン動画プレイヤー', 'purple', 2, 12, 66, 52, 3, 0.95),
+          mkE('meta', 'panel', '動画タイトル | チャンネル [登録] | [👍1.4K][共有]', 'タイトル・評価バー', 'blue', 2, 66, 66, 13, 3, 0.95),
+          mkE('comments', 'list', 'コメント 142件\n・参考になりました！', 'コメント欄', 'slate', 2, 81, 66, 17, 2, 0.9),
+          mkE('related', 'list', '関連動画\n[サムネ] 動画1\n[サムネ] 動画2', '右カラム関連動画', 'cyan', 70, 12, 28, 86, 3, 0.92),
+        ]),
+        mkP('news_portal', 'app', 'util', '📰', 'Webニュース・ポータル', '16:9', 'ニュース ポータル 記事 Web 16:9',
+          'ヘッダー＆検索、左カテゴリ、中央トップ記事＆一覧、右天気・トレンドウィジェット。',
+          '情報量が多くても迷わない3ペインポータルサイト設計。', [
+          mkE('hdr', 'panel', 'PORTAL NEWS  [🔍 検索]  [ログイン]', '最上部ヘッダー', 'blue', 0, 0, 100, 10, 4, 1),
+          mkE('cats', 'list', '主要 / 国内 / 国際 / 経済 / IT / スポーツ', '左カテゴリメニュー', 'slate', 2, 13, 16, 84, 3, 0.92),
+          mkE('top_art', 'image', 'トップ記事ビジュアル＆見出し', '中央上部トップ記事', 'amber', 20, 13, 54, 34, 3, 0.95),
+          mkE('list', 'list', '最新ニュース一覧\n・【速報】新発表\n・イベントまとめ', '中央最新ニュース', 'slate', 20, 50, 54, 47, 2, 0.92),
+          mkE('weather', 'panel', '☀️ 東京 19° / 11°', '右上天気ウィジェット', 'cyan', 76, 13, 22, 18, 3, 0.95),
+          mkE('trend', 'list', '急上昇トレンド\n1. #新作発表\n2. #AIレイアウト', '右下トレンドランキング', 'rose', 76, 34, 22, 63, 3, 0.92),
+        ]),
+
+        // ==================== 7. 業務・配信・ツール (8種) ====================
+        mkP('saas_dash', 'tool', 'util', '📊', 'SaaS管理ダッシュボード', '16:9', 'SaaS 管理画面 ダッシュボード KPI 16:9',
+          '左サイドバー、上部ヘッダー、KPIカード×4、中央推移グラフ、下部データテーブル。',
+          '業務システムや分析ツールにそのまま転用できるモダンSaaS管理画面。', [
+          mkE('sidebar', 'list', 'SaaS Admin\n・ダッシュボード\n・ユーザー\n・売上\n・設定', '左固定サイドバー', 'slate', 0, 0, 18, 100, 4, 1),
+          mkE('hdr', 'panel', 'ダッシュボード概要  [今月▼] [🔍] [👤]', '上部ヘッダー', 'slate', 18, 0, 82, 9, 3, 0.98),
+          mkE('kpi1', 'panel', '月間売上\n¥4,280,000', 'KPIカード1', 'blue', 20, 12, 18.5, 16, 3, 0.95),
+          mkE('kpi2', 'panel', 'MAU\n12,450', 'KPIカード2', 'emerald', 40, 12, 18.5, 16, 3, 0.95),
+          mkE('kpi3', 'panel', 'CVR\n4.82%', 'KPIカード3', 'amber', 60, 12, 18.5, 16, 3, 0.95),
+          mkE('kpi4', 'panel', '解約率\n1.20%', 'KPIカード4', 'rose', 80, 12, 18, 16, 3, 0.95),
+          mkE('chart', 'image', 'REVENUE & GROWTH CHART', '中央推移グラフ', 'cyan', 20, 31, 78, 35, 2, 0.92),
+          mkE('table', 'list', '最新トランザクションテーブル', '下部データテーブル', 'slate', 20, 69, 78, 28, 2, 0.92),
+        ]),
+        mkP('chat_ai', 'tool', 'util', '🤖', 'チャットAI画面', '16:9', 'AI チャット LLM ChatGPT Gemini 16:9',
+          '左履歴サイドバー、上部モデル選択、中央対話ログ、下部プロンプト入力＆送信。',
+          '対話に集中できるミニマルなチャットAIクライアントUI。', [
+          mkE('history', 'list', '[＋ 新規チャット]\n・UI設計案\n・コード修正', '左チャット履歴', 'slate', 0, 0, 22, 100, 4, 1),
+          mkE('model', 'panel', 'モデル: Pro 3.1 ▼  |  [共有][⚙️]', '上部モデル選択バー', 'slate', 22, 0, 78, 8, 3, 0.95),
+          mkE('log', 'list', 'User: ツール作って\nAI: 単一HTMLで作成しました。', '中央対話ログ', 'purple', 26, 11, 70, 66, 2, 0.85),
+          mkE('input', 'panel', '[📎] プロンプトを入力...', '下部入力ボックス', 'blue', 26, 80, 58, 16, 4, 0.95),
+          mkE('send', 'button', '送信 ▶', '右下送信ボタン', 'emerald', 86, 80, 10, 16, 5, 1),
+        ]),
+        mkP('stream_overlay', 'tool', 'util', '🎥', '配信オーバーレイ', '16:9', '配信 VTuber OBS Live Twitch 16:9',
+          '上部テロップ、メイン画面枠、右チャット欄、右下ワイプ/アバター枠、左下SNSバー。',
+          'OBS等の配信ソフト向けオーバーレイ構成。', [
+          mkE('ticker', 'panel', '🔴 LIVE | 本日の企画: 新作ゲーム初見プレイ！', '最上部テロップバー', 'rose', 2, 2, 96, 8, 4, 0.95),
+          mkE('capture', 'image', 'MAIN GAME CAPTURE (16:9)', 'メインゲーム画面枠', 'blue', 2, 12, 72, 72, 2, 0.8),
+          mkE('chat', 'list', '視聴者チャット欄\n・待機してました！\n・すごい！', '右上チャット欄', 'cyan', 76, 12, 22, 52, 3, 0.9),
+          mkE('avatar', 'image', '配信者カメラ / VTuber枠', '右下ワイプ/アバター枠', 'purple', 76, 66, 22, 31, 5, 0.95),
+          mkE('social', 'panel', 'X: @streamer | BGM: Lo-Fi', '左下SNS・BGMバー', 'slate', 2, 86, 72, 11, 3, 0.9),
+        ]),
+        mkP('kanban_board', 'tool', 'util', '📋', 'カンバン・タスク管理', '16:9', 'カンバン タスク Trello Notion 16:9',
+          'ボードヘッダー、ToDo / 進行中 / レビュー / 完了 の4カラムリスト。',
+          'ドラッグ＆ドロップでタスクを移動できる4カラムカンバンボード。', [
+          mkE('hdr', 'panel', 'プロジェクトA ボード | [フィルタ▼] [＋タスク追加]', '最上部ヘッダー', 'slate', 0, 0, 100, 10, 4, 1),
+          mkE('c1', 'list', '📌 ToDo (4)\n・UI作成\n・仕様レビュー', 'ToDoカラム', 'slate', 2, 13, 22.5, 84, 2, 0.92),
+          mkE('c2', 'list', '⚡ 進行中 (2)\n・フロント実装\n・APIテスト', '進行中カラム', 'blue', 26.5, 13, 22.5, 84, 2, 0.92),
+          mkE('c3', 'list', '👀 レビュー (2)\n・PR確認\n・デザイン調整', 'レビューカラム', 'amber', 51, 13, 22.5, 84, 2, 0.92),
+          mkE('c4', 'list', '✅ 完了 (5)\n・要件定義\n・環境構築', '完了カラム', 'emerald', 75.5, 13, 22.5, 84, 2, 0.92),
+        ]),
+        mkP('mail_3pane', 'tool', 'util', '✉️', 'メールクライアント3ペイン', '16:9', 'メール 受信トレイ 3ペイン 業務 16:9',
+          '左フォルダ一覧、中央受信リスト、右メール詳細本文＆返信ツールバー。',
+          '一覧を見ながら即座に本文確認と返信が可能な3ペイン構成。', [
+          mkE('hdr', 'panel', 'MailClient [🔍 メール検索...] [🔄][⚙️]', '最上部ヘッダー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('folders', 'list', '[✏️新規]\n・受信(12)\n・スター\n・送信済\n・ゴミ箱', '左フォルダ一覧', 'blue', 0, 8, 18, 92, 3, 0.95),
+          mkE('inbox', 'list', '● 株式会社〇〇: お見積りの件\n  佐藤: 明日の会議について', '中央受信リスト', 'slate', 18, 8, 30, 92, 3, 0.92),
+          mkE('toolbar', 'panel', '[↩️返信][↪️転送][🗑️削除][🏷️]', '右上部アクションバー', 'cyan', 48, 8, 52, 8, 4, 0.95),
+          mkE('body', 'panel', '件名: お見積りの件\nお世話になっております...', '右メール本文', 'slate', 48, 16, 52, 84, 2, 0.9),
+        ]),
+        mkP('calendar_sched', 'tool', 'util', '📅', 'カレンダー・スケジュール', '16:9', 'カレンダー 予定表 予約 業務 16:9',
+          '左ミニカレンダー＆予定フィルタ、上部月切替・予定追加、メイン週間/月間グリッド。',
+          'Googleカレンダー型の見やすいスケジュール管理UI。', [
+          mkE('hdr', 'panel', '📅 2026年12月 [◀][今日][▶] | [日][週][月] [＋追加]', '最上部ヘッダー', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('mini_cal', 'panel', 'ミニカレンダー (12月)', '左上ミニカレンダー', 'blue', 1, 11, 20, 34, 3, 0.92),
+          mkE('filters', 'list', '☑ 仕事\n☑ 開発\n☑ プライベート', '左下カレンダーフィルタ', 'emerald', 1, 47, 20, 50, 3, 0.92),
+          mkE('grid', 'panel', 'メイン週間 / 月間スケジュールグリッド', '右メインカレンダー', 'cyan', 22, 11, 77, 86, 2, 0.88),
+        ]),
+        mkP('video_daw', 'tool', 'util', '🎬', '動画編集・DAWタイムライン', '16:9', '動画編集 DAW タイムライン 16:9',
+          '左素材ライブラリ、中央プレビュー、右インスペクタ、下部マルチトラックタイムライン。',
+          'PremiereやDAWソフト標準の4ペイン制作ワークスペース。', [
+          mkE('menu', 'panel', 'ファイル | 編集 | エフェクト  [💾保存][📤書出]', '最上部メニュー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('media', 'list', '素材\n・clip01.mp4\n・bgm.wav\n・logo.png', '左上素材ライブラリ', 'blue', 1, 9, 23, 48, 3, 0.92),
+          mkE('preview', 'image', 'PREVIEW MONITOR [⏮️][▶][⏭️]', '中央上プレビュー', 'purple', 25, 9, 49, 48, 3, 0.95),
+          mkE('insp', 'panel', 'インスペクタ\n・位置/スケール\n・音量(dB)', '右上インスペクタ', 'amber', 75, 9, 24, 48, 3, 0.92),
+          mkE('timeline', 'panel', 'MULTI-TRACK TIMELINE\nV1: [映像] A1: [BGM] A2: [SE]', '下部タイムライン', 'cyan', 1, 59, 98, 39, 4, 0.95),
+        ]),
+        mkP('pos_register', 'tool', 'util', '🏪', 'POSレジ・タッチ券売機', '4:3', 'POS レジ 券売機 会計 4:3',
+          '上部カテゴリタブ、左商品ボタン群、右注文明細リスト、合計金額＆会計ボタン。',
+          'タッチパネルで誤操作なく素早く注文・会計できる4:3構成。', [
+          mkE('cats', 'list', '[🔥おすすめ][🍔フード][🥤ドリンク][🍰デザート]', '上部カテゴリタブ', 'amber', 2, 2, 64, 11, 4, 0.98),
+          mkE('grid', 'list', '商品タッチボタン群 (3x4)\n[チーズバーガー¥580][ポテト¥320]...', '左側商品ボタン群', 'blue', 2, 15, 64, 82, 3, 0.95),
+          mkE('receipt', 'list', '注文明細\n・チーズバーガー x1 ¥580\n・ポテト x1 ¥320', '右上注文明細', 'slate', 68, 2, 30, 58, 3, 0.95),
+          mkE('total', 'panel', '合計: ¥1,150 (内税 ¥104)', '右中央合計金額', 'cyan', 68, 62, 30, 14, 4, 0.98),
+          mkE('cancel', 'button', '全取消', '注文クリア', 'rose', 68, 78, 10, 19, 5, 1),
+          mkE('pay', 'button', '💳 会計へ進む', '右下会計ボタン', 'emerald', 80, 78, 18, 19, 5, 1),
+        ]),
+
+        // ==================== 8. 特殊ゲーム・サブ画面 (10種) ====================
+        mkP('inspection_desk', 'special', 'game', '📋', '審査・検問デスク', '16:9', '検品 審査 窓口 入国審査 書類 16:9',
+          '上部日数・ノルマ、左上申請者窓口、左下承認/却下スタンプ、右側書類照合デスク＆ルールブック。',
+          'Papers, Please系の窓口審査レイアウト。左の申請者と右の書類を見比べやすい2分割構造。', [
+          mkE('top_quota', 'panel', 'DAY 4 | ⏱️ 14:30 | ノルマ 6/10 | 警告 0/3', '最上部日数・ノルマバー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('booth', 'image', '窓口ブース (申請者＆会話)', '左上申請者ビュー', 'purple', 2, 11, 34, 52, 2, 0.9),
+          mkE('stamps', 'panel', '[🟢 承認 APPROVE]  [🔴 却下 DENY]', '左下スタンプ枠', 'rose', 2, 66, 34, 31, 4, 0.95),
+          mkE('desk', 'panel', '検品作業デスク (パスポート・許可証を並べて照合)', '右側書類照合デスク', 'amber', 38, 11, 60, 66, 1, 0.85),
+          mkE('tools', 'list', '[📖ルールブック][🔍拡大鏡][⚖️秤]', '右下検品ツールドック', 'cyan', 38, 80, 60, 17, 4, 0.95),
+        ]),
+        mkP('cctv_horror', 'special', 'game', '📹', '監視カメラホラー', '16:9', 'ホラー 監視カメラ FNAF 電力 16:9',
+          '全面ノイズ付き監視映像、左上REC＆カメラ名、右上時刻＆夜数、左下電力残量、右下カメラ切替マップ。',
+          'FNAF系の監視カメラホラーUI。電力残量とカメラ切替マップを視認性高く配置。', [
+          mkE('cctv_feed', 'image', 'CAM 04B - EAST HALLWAY (暗視ノイズ映像)', '全面監視カメラ映像', 'slate', 0, 0, 100, 100, 1, 0.7),
+          mkE('rec_badge', 'text', '● REC  CAM 04B', '左上録画中＆カメラ番号', 'rose', 3, 4, 24, 7, 4, 1),
+          mkE('night_time', 'panel', '03:00 AM\nNIGHT 4', '右上現在時刻＆夜数', 'amber', 80, 4, 17, 13, 4, 0.9),
+          mkE('power_left', 'gauge', '電力残量: 42%  使用量: ■■□', '左下バッテリー残量＆消費バー', 'emerald', 3, 82, 28, 14, 4, 0.95),
+          mkE('cam_map', 'list', 'CAMERA MAP\n[CAM1][CAM2][CAM3]\n[CAM4][CAM5][YOU]', '右下の施設見取り図＆カメラ切替ボタン', 'cyan', 68, 56, 29, 40, 5, 0.92),
+        ]),
+        mkP('court_battle', 'special', 'game', '⚖️', '推理・法廷バトル', '16:9', '推理 法廷 尋問 証拠 逆転 16:9',
+          '左上ペナルティゲージ、右上証拠品ファイル、中央証人立ち絵、下部証言枠＆ゆさぶる/つきつける。',
+          '証言の矛盾を突く尋問パート専用UI。', [
+          mkE('penalty', 'gauge', '信用度 ★★★★★', '左上ペナルティゲージ', 'rose', 2, 3, 28, 8, 4, 0.95),
+          mkE('evidence', 'button', '📂 証拠品ファイル', '右上証拠品モーダル', 'amber', 74, 3, 24, 9, 4, 1),
+          mkE('witness', 'image', '証人立ち絵＆法廷背景', '中央証人表示', 'purple', 24, 12, 52, 54, 1, 0.85),
+          mkE('press', 'button', '◀ ゆさぶる', '左下ゆさぶるボタン', 'cyan', 4, 60, 18, 10, 5, 1),
+          mkE('present', 'button', 'つきつける！ ▶', '右下つきつけるボタン', 'rose', 78, 60, 18, 10, 5, 1),
+          mkE('testimony', 'panel', '証言[3/5]: 「あの夜、時計台の鐘が鳴るのを聞きました！」', '下部証言テキスト枠', 'slate', 4, 72, 92, 24, 3, 0.95),
+        ]),
+        mkP('racing_hud', 'special', 'game', '🏎️', 'レースゲーム', '16:9', 'ドライブ レーシング スピードメーター 16:9',
+          '左上順位＆ラップ、右上タイム＆ミニコース図、右下スピードメーター＆ギア＆ニトロ。',
+          '高速走行中でも一瞬で順位・コース形状・速度を視認できる配置。', [
+          mkE('pos_lap', 'panel', '1st / 12   LAP 2/3', '左上順位＆ラップ数', 'amber', 3, 4, 24, 14, 3, 0.9),
+          mkE('alert', 'text', 'FINAL LAP!', '中央上警告バナー', 'rose', 32, 8, 36, 9, 5, 0.95),
+          mkE('timer', 'panel', 'TIME 01:24.58\nBEST 00:41.12', '右上タイム表示', 'slate', 74, 4, 23, 12, 3, 0.9),
+          mkE('course', 'image', 'COURSE MAP', '右側コース図', 'cyan', 80, 18, 17, 28, 3, 0.85),
+          mkE('nitro', 'gauge', 'NITRO / BOOST', '右下ニトロバー', 'blue', 56, 86, 18, 8, 4, 0.9),
+          mkE('speedo', 'panel', '248 km/h [GEAR 5]', '右下スピードメーター', 'emerald', 76, 74, 21, 22, 4, 0.95),
+        ]),
+        mkP('mahjong_table', 'special', 'game', '🀄', '麻雀・トランプ卓上UI', '16:9', '麻雀 トランプ ボード 対戦 16:9',
+          '四方のプレイヤー枠、中央卓上（場況・ドラ・捨て牌）、右下鳴きボタン、最下部手牌エリア。',
+          '4人対戦テーブルゲームの標準レイアウト。', [
+          mkE('top_p', 'panel', '対面 (北) 25,000点', '上部対面プレイヤー', 'slate', 32, 2, 36, 10, 3, 0.9),
+          mkE('left_p', 'panel', '上家\n24,000', '左側プレイヤー', 'slate', 2, 24, 14, 38, 3, 0.9),
+          mkE('right_p', 'panel', '下家\n26,000', '右側プレイヤー', 'slate', 84, 24, 14, 38, 3, 0.9),
+          mkE('table', 'panel', '東1局 | 残42 | ドラ[發]\n(捨て牌・場札エリア)', '中央卓上エリア', 'emerald', 20, 16, 60, 52, 1, 0.7),
+          mkE('calls', 'list', '[ポン][チー][カン][リーチ][ロン]', '鳴き・宣言ボタン群', 'rose', 46, 70, 50, 10, 5, 0.98),
+          mkE('hand', 'list', '自分 (東) 25,000点 | 手牌13枚 + ツモ牌', '最下部自分の手牌', 'blue', 10, 82, 80, 16, 4, 0.95),
+        ]),
+        mkP('fishing_hunt', 'special', 'game', '🎣', '釣り・ハンティング', '16:9', '釣り ハンティング ゲージ レーダー 16:9',
+          '上部ターゲット距離バー、中央テンションゲージ＆ヒットゾーン、左下装備・釣果、右下リール操作。',
+          'テンションとヒットゾーンの駆け引きに集中できる明快なゲージ配置。', [
+          mkE('dist', 'gauge', '🐟 ターゲット距離: 18m / 30m', '上部残り距離バー', 'cyan', 18, 5, 64, 8, 3, 0.95),
+          mkE('tension', 'gauge', 'TENSION [=== HIT ZONE ===]', '中央テンションゲージ', 'emerald', 22, 44, 56, 10, 4, 0.95),
+          mkE('equip', 'panel', '竿: カーボンロッド\nエサ残: 12 | 釣果: 5匹', '左下装備・釣果情報', 'amber', 3, 74, 28, 22, 3, 0.9),
+          mkE('reel', 'button', '長押しで巻く [REEL]', '右下リール操作ボタン', 'rose', 72, 74, 24, 22, 4, 1),
+        ]),
+        mkP('sports_score', 'special', 'game', '⚽', 'スポーツ中継スコアボード', '16:9', 'スポーツ サッカー 野球 中継 スコア 16:9',
+          '左上チームスコア＆試合時間バグ、右上テレビ局ロゴ/LIVE、下部中央選手交代・スタッツテロップ。',
+          'テレビ中継風のスポーツゲームHUD。フィールド視界を広く保ちつつ試合状況を常時表示。', [
+          mkE('scorebug', 'panel', '🇯🇵 JPN  2 - 1  BRA 🇧🇷  |  後半 78:24', '左上のテレビ中継風スコアバグ', 'blue', 3, 4, 42, 9, 4, 0.95),
+          mkE('live_logo', 'text', '🔴 LIVE  SPORTS HD', '右上放送局ロゴ', 'rose', 80, 4, 17, 7, 4, 0.9),
+          mkE('field_view', 'panel', 'STADIUM BROADCAST VIEW', 'スタジアム・試合描画領域', 'emerald', 2, 15, 96, 66, 1, 0.3),
+          mkE('radar_bot', 'panel', 'PITCH RADAR (選手位置マップ)', '下部中央ミニピッチレーダー', 'cyan', 36, 82, 28, 15, 4, 0.85),
+          mkE('player_bar', 'panel', '操作中: No.10 佐藤 | スタミナ [████░]', '左下操作選手＆スタミナ', 'amber', 3, 84, 28, 12, 4, 0.92),
+        ]),
+        mkP('chara_make', 'special', 'game', '👗', 'キャラメイク・着せ替え', '16:9', 'キャラメイク アバター 着せ替え 16:9',
+          '左パーツカテゴリ＆プリセット、中央3D/2Dキャラクタープレビュー＆回転ボタン、右スライダー＆カラーパレット。',
+          '直感的にアバターをカスタマイズできる3ペイン構成。', [
+          mkE('cm_hdr', 'panel', 'キャラクター作成   |   名前: [ アリス ]   [🎲 ランダム] [✔ 決定]', '最上部名前入力・決定バー', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('cat_list', 'list', 'パーツ選択\n・💇 髪型\n・👁️ 目・眉\n・👗 服装\n・🎀 アクセ', '左カテゴリ＆サムネ一覧', 'blue', 2, 12, 24, 85, 3, 0.95),
+          mkE('preview', 'image', 'CHARACTER PREVIEW\n(ドラッグで360度回転 / ズーム)', '中央キャラプレビュー', 'purple', 28, 12, 44, 76, 2, 0.9),
+          mkE('cam_btns', 'list', '[顔アップ] [全身] [背景切替] [ポーズ]', '中央下カメラ・ポーズ切替', 'cyan', 30, 90, 40, 7, 4, 0.95),
+          mkE('sliders', 'panel', 'カラーパレット＆詳細調整\n身長 [━━●━]\n髪色 [🎨 色選択]\n目の色 [🎨 色選択]', '右側スライダー＆色設定', 'amber', 74, 12, 24, 85, 3, 0.95),
+        ]),
+        mkP('skill_tree', 'special', 'game', '🌳', 'スキルツリー・強化ボード', '16:9', 'スキルツリー 育成 強化 ノード 16:9',
+          '上部残りSP＆リセット、左〜中央ノードグラフ領域、右選択スキル詳細＆習得ボタン。',
+          'ノードグラフと右インスペクタの2ペイン構成。', [
+          mkE('sp_hdr', 'panel', '[◀ 戻る] スキルツリー | 残りSP: 14 | [🔄 振り直し]', '最上部SP・リセットバー', 'amber', 0, 0, 100, 9, 4, 1),
+          mkE('branches', 'list', '[⚔️攻撃系][🛡️防御系][✨魔法系]', 'ツリー系統タブ', 'blue', 2, 11, 64, 7, 3, 0.95),
+          mkE('canvas', 'panel', 'SKILL NODE GRAPH CANVAS', 'スキルノード配置領域', 'slate', 2, 20, 64, 77, 1, 0.85),
+          mkE('detail', 'panel', '烈火斬り (Lv2/5)\n必要SP: 2\n炎ダメージ+15%', '右側スキル詳細', 'purple', 68, 11, 30, 68, 3, 0.95),
+          mkE('learn', 'button', 'スキルを習得 (SP-2)', '右下習得ボタン', 'emerald', 68, 82, 30, 15, 4, 1),
+        ]),
+        mkP('collection_dex', 'special', 'game', '📚', '図鑑・実績コレクション', '16:9', '図鑑 実績 トロフィー コレクション 16:9',
+          '上部カテゴリタブ＆達成率バー、左コレクション一覧グリッド、右詳細ビュー＆フレーバーテキスト。',
+          '収集率ゲージと図鑑詳細ペインの2カラム構成。', [
+          mkE('hdr', 'panel', '[◀ 戻る] [モンスター図鑑][アイテム][実績]', '最上部カテゴリタブ', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('comp_bar', 'gauge', 'コンプリート率: 68.5% (137 / 200)', '全体達成率バー', 'emerald', 2, 11, 96, 6, 3, 0.95),
+          mkE('grid', 'list', '図鑑グリッド [No.001][No.002][???]', '左側アイコン一覧', 'blue', 2, 20, 56, 77, 2, 0.92),
+          mkE('detail', 'panel', 'No.001 スライム\n討伐数: 142 | 弱点: 炎\n「森に生息する魔物…」', '右側詳細ビュー', 'purple', 60, 20, 38, 77, 3, 0.95),
+        ]),
+
+        // ==================== 9. フェイクOS・レトロ・ネット文化 (8種) ====================
+        mkP('fake_os', 'os', 'util', '🖥️', '仮想デスクトップOS風', '16:9', 'フェイクOS デスクトップ ウィンドウ 16:9',
+          'デスクトップアイコン列、重なり合う複数ウィンドウ（メモ帳・ブラウザ・フォルダ）、最下部タスクバー＆時計。',
+          'ゲーム内PC演出やARGに最適なマルチウィンドウ仮想OSデスクトップ。', [
+          mkE('desk_icons', 'list', '🖥️ マイPC\n📁 機密フォルダ\n🗑️ ゴミ箱\n📝 memo.txt', '左端のデスクトップアイコン縦列', 'cyan', 2, 4, 12, 56, 2, 0.9),
+          mkE('win_folder', 'modal', '📁 フォルダ - 機密資料  [_][□][✕]\n・log_01.txt  ・photo.png', '開いているウィンドウ1（フォルダ）', 'blue', 18, 10, 44, 48, 3, 0.95),
+          mkE('win_memo', 'modal', '📝 memo.txt - メモ帳  [_][□][✕]\nパスワードは裏のカレンダーに書いてある...', '前面に重なるウィンドウ2（メモ帳）', 'amber', 44, 28, 46, 46, 5, 0.98),
+          mkE('taskbar', 'panel', '[❖ START] | [📁機密] [📝memo.txt]          🔊 🌐 13:42', '最下部のタスクバー＆通知領域', 'slate', 0, 91, 100, 9, 6, 1),
+        ]),
+        mkP('terminal_hack', 'os', 'util', '💻', 'ターミナル・ハッキング画面', '16:9', 'CUI ハッキング ターミナル コマンド 16:9',
+          '左上コマンドラインログ、右上ネットワークノード図、左下復号進捗バー、右下ターゲットステータス。',
+          'SFやサイバーパンク作品定番のグリーン/シアン基調ハッキングCUI画面。', [
+          mkE('cli_log', 'panel', 'root@sys:~# nmap -sV 192.168.1.10\n[OK] Port 443 OPEN\n> Injecting payload... _', '左側のコマンド出力＆入力ターミナル', 'emerald', 2, 3, 58, 72, 3, 0.95),
+          mkE('net_map', 'image', 'NETWORK TOPOLOGY\n[PROXY] ── [FIREWALL] ── [MAINFRAME]', '右上のネットワーク経路図', 'cyan', 62, 3, 36, 48, 3, 0.92),
+          mkE('decrypt_bar', 'gauge', 'DECRYPTING PASSWORD... 68% [████████░░]', '左下のパスワード解析プログレスバー', 'amber', 2, 78, 58, 18, 4, 0.95),
+          mkE('alert_stat', 'panel', 'TRACE RISK: 34%\nCPU: 92% | MEM: 64%\n[ABORT CONNECTION]', '右下の逆探知リスク＆緊急切断パネル', 'rose', 62, 54, 36, 42, 4, 0.95),
+        ]),
+        mkP('anon_bbs', 'os', 'util', '📝', '匿名掲示板・スレッド一覧', '16:9', '掲示板 2ch 5ch スレッド レトロ 16:9',
+          '上部板タイトル＆検索、スレッド一覧リスト、中央レス表示エリア（安価・ID付き）、下部書き込みフォーム。',
+          '昔ながらのテキスト掲示板を再現。ホラーやミステリーゲームの調査パートにも流用可能。', [
+          mkE('bbs_hdr', 'panel', 'オカルト・都市伝説＠匿名掲示板   [🔍 スレ検索] [新規スレ作成]', '最上部板タイトル＆検索', 'slate', 2, 2, 96, 8, 4, 0.95),
+          mkE('thread_list', 'list', 'スレッド一覧\n1: 【急募】例の廃墟について (482)\n2: 変なアプリ見つけたんだが (124)', '上部スレッド一覧ボックス', 'amber', 2, 12, 96, 18, 3, 0.92),
+          mkE('res_area', 'list', '1 名無しさん ID:abc123\n昨日見つけたURLなんだけど...\n2 名無しさん ID:xyz999\n>>1 それは開かない方がいい', '中央のレス本文スクロール領域', 'slate', 2, 32, 96, 44, 2, 0.95),
+          mkE('post_form', 'panel', '名前:[名無し]  メール:[sage]\n[本文入力欄...]   [書き込む]', '最下部のレス投稿フォーム', 'blue', 2, 78, 96, 20, 4, 0.95),
+        ]),
+        mkP('retro_wiki', 'os', 'util', '🌐', 'レトロ個人サイト・Wiki風', '16:9', 'Wiki 個人サイト レトロ HTML 16:9',
+          '上部サイトバナー＆アクセスカウンター、左メニューバー、中央メイン記事＆目次、右更新履歴。',
+          '攻略Wikiや2000年代個人サイトの雰囲気をそのまま再現する3カラム構成。', [
+          mkE('banner', 'panel', '★ 〇〇の攻略Wiki / 個人サイト ★  あなたは [004821] 人目の訪問者です', '上部バナー＆キリ番カウンター', 'purple', 2, 2, 96, 11, 4, 0.95),
+          mkE('left_nav', 'list', 'メニュー\n・トップページ\n・キャラクター一覧\n・裏技・小ネタ\n・リンク集', '左ナビゲーションメニュー', 'cyan', 2, 15, 18, 82, 3, 0.92),
+          mkE('article', 'panel', '■ 記事タイトル\n[目次: 1.概要 2.攻略法 3.備考]\nここにWikiの本文や表が入ります。', '中央メイン記事本文', 'slate', 22, 15, 56, 82, 2, 0.95),
+          mkE('recent', 'list', '最近の更新\n・12/05 ボス攻略\n・12/04 アイテム表\n・12/01 トップ', '右サイド更新履歴', 'amber', 80, 15, 18, 82, 3, 0.92),
+        ]),
+        mkP('phone_lock', 'os', 'util', '🔒', 'スマホロック画面・通知センター', '9:16', 'スマホ ロック画面 通知 時計 9:16',
+          '上部ステータスバー、中央上日付＆大型デジタル時計、中央通知カード群、下部ライト＆カメラボタン。',
+          'スマホのロック画面をリアルに再現。ADVのスマホ着信演出にも最適。', [
+          mkE('stat_bar', 'text', '5G  📶  🔋 84%', '最上部ステータスバー', 'slate', 4, 2, 92, 4, 4, 0.9),
+          mkE('clock_hero', 'panel', '12月5日 土曜日\n13:42', '中央上の大きく洗練された時計表示', 'blue', 14, 10, 72, 20, 3, 0.85),
+          mkE('notifs', 'list', '通知センター\n💬 メッセージ: 「今どこにいるの？」 (たった今)\n📧 メール: 重要なお知らせ (5分前)\n📅 カレンダー: 15:00 打ち合わせ', '中央の半透明通知カードスタック', 'slate', 5, 34, 90, 44, 4, 0.92),
+          mkE('flashlight', 'button', '🔦', '左下フラッシュライトボタン', 'slate', 10, 84, 18, 10, 5, 0.9),
+          mkE('camera', 'button', '📷', '右下カメラ起動ボタン', 'slate', 72, 84, 18, 10, 5, 0.9),
+        ]),
+        mkP('video_call', 'os', 'util', '📹', 'ビデオ通話・Web会議', '16:9', 'Zoom Meet Web会議 ビデオ通話 16:9',
+          '中央参加者ビデオグリッド、右側チャット/参加者パネル、下部ミュート・カメラ・画面共有・退出バー。',
+          'オンライン会議ツールの定番UI。リモートワーク系ADVや人狼ゲームにも応用可能。', [
+          mkE('video_grid', 'list', '参加者ビデオグリッド (2 x 2)\n[👤 田中] [👤 佐藤]\n[👤 鈴木] [👤 自分 (発話中)]', '中央の参加者カメラグリッド', 'purple', 2, 3, 72, 82, 2, 0.9),
+          mkE('side_chat', 'list', '会議チャット / 参加者(4)\n・資料リンクを共有します\n・確認しました！', '右側チャット＆参加者リスト', 'slate', 76, 3, 22, 82, 3, 0.95),
+          mkE('call_bar', 'panel', '[🎤 ミュート] [📹 カメラ] [🖥️ 画面共有] [✋ 挙手]   [📞 退出]', '最下部の会議コントロールバー', 'rose', 14, 87, 72, 10, 5, 0.98),
+        ]),
+        mkP('voice_memo', 'os', 'util', '🎙️', '音声解析・ボイスメモ', '9:16', '録音 ボイスメモ 波形 音声 9:16',
+          '上部タイトル＆録音日時、中央音声波形ビジュアライザー＆タイムコード、再生操作、下部録音ボタン。',
+          '録音・音声解析アプリUI。推理ゲームの音声証拠再生画面にも流用可能。', [
+          mkE('vm_hdr', 'panel', '[◀ 一覧]  録音データ_04.m4a  [共有]', '上部ヘッダー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('waveform', 'image', 'AUDIO WAVEFORM VISUALIZER\n▁▃▆█▇▄▂▅▇█▅▃▁ (00:14.28 / 01:05.00)', '中央の音声波形＆再生位置表示', 'cyan', 4, 12, 92, 34, 3, 0.95),
+          mkE('transcript', 'panel', '文字起こし / 解析メモ\n「…鍵は書斎の机の裏に隠した…」', '音声認識テキスト表示枠', 'amber', 4, 49, 92, 20, 3, 0.92),
+          mkE('play_ctrl', 'list', '[⏪ 15秒]  [ ▶️ / ❚❚ ]  [⏩ 15秒]  [1.0x]', '再生コントロール列', 'blue', 8, 72, 84, 10, 4, 0.95),
+          mkE('rec_btn', 'button', '● REC (新規録音)', '最下部の赤い録音ボタン', 'rose', 28, 85, 44, 11, 5, 1),
+        ]),
+        mkP('tv_news_l', 'os', 'util', '📺', 'テレビニュース速報・L字画面', '16:9', 'テレビ ニュース 速報 L字 テロップ 16:9',
+          '左＆下L字型の速報・気象情報枠、右上メインニュース映像、左上局ロゴ＆時刻、下段スクロールテロップ。',
+          '緊急速報や災害報道時のテレビL字画面を忠実に再現。', [
+          mkE('l_left', 'list', '【最新情報】\n・交通情報\n・気象警報\n・避難所一覧', 'L字の左側縦帯情報パネル', 'blue', 0, 0, 22, 82, 4, 0.98),
+          mkE('tv_main', 'image', 'NEWS STUDIO / 現場中継映像', '右上のメイン放送映像枠', 'slate', 22, 0, 78, 82, 2, 0.8),
+          mkE('tv_clock', 'panel', '13:42  [速報]', '映像左上の時刻＆速報バッジ', 'rose', 24, 3, 18, 8, 5, 0.98),
+          mkE('l_bottom', 'panel', '【速報】〇〇地域にて最新ニュースが入りました ── 引き続き最新情報をお伝えします ▶', 'L字の下段全幅スクロールテロップ', 'amber', 0, 82, 100, 18, 5, 1),
+        ]),
+
+        // ==================== 10. 生活・金融・予約アプリ (12種) ====================
+        mkP('stock_fx', 'life', 'util', '📈', '株式・FXトレード画面', '16:9', '株 FX 仮想通貨 チャート 板情報 16:9',
+          '上部銘柄・現在値・前日比、左ローソク足チャート、中央板情報（気配値）、右売買注文パネル、下部保有ポジション。',
+          'プロ向けトレーディングツールの情報密度を整理した標準構成。', [
+          mkE('ticker', 'panel', 'USD/JPY  154.28 (+0.85%)  |  高値 154.60 / 安値 153.10', '最上部銘柄＆現在値バー', 'emerald', 0, 0, 100, 8, 4, 1),
+          mkE('chart', 'image', 'CANDLESTICK CHART (5分足 / 移動平均線 / RSI)', '左上メインローソク足チャート', 'cyan', 1, 10, 56, 62, 2, 0.92),
+          mkE('orderbook', 'list', '板情報 (Order Book)\n売 154.30 (120)\n売 154.29 (85)\n買 154.28 (210)', '中央の売り板・買い板情報', 'slate', 58, 10, 18, 62, 3, 0.95),
+          mkE('order_form', 'panel', '[買 BUY] [売 SELL]\n指値 / 成行\n数量: 100 | [注文確定]', '右側の発注パネル', 'rose', 77, 10, 22, 62, 4, 0.95),
+          mkE('positions', 'list', '保有ポジション / 注文履歴\n・買 153.80 x100  評価損益: +48,000円', '下部の保有建玉・約定履歴', 'amber', 1, 74, 98, 24, 3, 0.95),
+        ]),
+        mkP('bank_kakeibo', 'life', 'util', '🏦', '銀行・家計簿アプリ', '9:16', '銀行 口座 家計簿 資産 9:16',
+          '上部総資産・口座残高カード、今月の収支円グラフ枠、振込/入出金ボタン、最新明細リスト。',
+          '安心感と視認性を両立した個人向けバンキング＆家計簿UI。', [
+          mkE('hdr', 'panel', 'MyBank & 家計簿         [🔔][⚙️]', '最上部ヘッダー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('balance', 'panel', '普通預金残高\n¥1,248,500\n[振込]  [入出金明細]  [定期]', '口座残高＆クイック操作カード', 'blue', 4, 9, 92, 24, 3, 0.98),
+          mkE('expense_pie', 'image', '12月の支出グラフ: ¥142,800\n(食費 35% / 住居 40% / 光熱 15%)', '中央の月間収支グラフ枠', 'emerald', 4, 35, 92, 24, 3, 0.92),
+          mkE('tx_list', 'list', '最新の入出金\n・スーパー〇〇  -¥3,420\n・給与振込      +¥280,000', '下部の入出金明細リスト', 'slate', 4, 61, 92, 26, 2, 0.92),
+          mkE('b_nav', 'panel', 'ホーム | 家計簿 | 振込 | 資産 | メニュー', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('fleamarket', 'life', 'util', '🏷️', 'フリマ・オークション', '9:16', 'フリマ メルカリ オークション 出品 9:16',
+          '上部検索バー＆カテゴリタブ、2列商品カードグリッド（価格・SOLDバッジ）、右下赤い「出品」ボタン。',
+          'メルカリ型の直感的な2列商品探索と出品FABを備えたフリマUI。', [
+          mkE('search', 'panel', '🔍 なにをお探しですか？       [🔔][✔]', '上部検索バー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('tabs', 'list', '[おすすめ] [マイリスト] [家電] [ゲーム] [本]', 'カテゴリ切替タブ', 'amber', 0, 8, 100, 7, 4, 0.95),
+          mkE('grid', 'list', '商品グリッド (2列)\n[写真 ¥1,200] [写真 SOLD]\n[写真 ¥3,800] [写真 ¥850]', '縦スクロールの2列商品カード一覧', 'blue', 3, 17, 94, 70, 2, 0.92),
+          mkE('fab_sell', 'button', '📷\n出品', '右下の目立つ赤い出品FABボタン', 'rose', 74, 72, 20, 13, 6, 1),
+          mkE('b_nav', 'panel', 'ホーム | いいね | 出品 | メッセージ | マイページ', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('matching_app', 'life', 'util', '💘', 'マッチングアプリ', '9:16', 'マッチング スワイプ カード 恋活 9:16',
+          '上部ロゴ＆フィルタ、中央大型プロフィール写真カード（年齢・距離・自己紹介）、下部✕/★/❤️スワイプボタン。',
+          '左右スワイプで直感的に選べるカードスタック型マッチングUI。', [
+          mkE('hdr', 'panel', '[👤]       MatchApp       [🎚️ 絞り込み]', '最上部ヘッダー', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('profile_card', 'image', 'プロフィール写真カード\nミサキ (26)  📍 3km先\n「カフェ巡りと映画鑑賞が好きです！」', '中央の大型スワイプ対応プロフィールカード', 'purple', 5, 10, 90, 62, 3, 0.95),
+          mkE('swipe_btns', 'list', '[↩️]   [✕ SKIP]   [⭐ SUPER]   [❤️ LIKE]', 'カード下のアクションボタン群', 'rose', 6, 74, 88, 13, 5, 1),
+          mkE('b_nav', 'panel', 'さがす | いいね | メッセージ | マイページ', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('hotel_flight', 'life', 'util', '✈️', 'ホテル・航空券予約', '16:9', '旅行 ホテル 航空券 比較 予約 16:9',
+          '上部検索条件バー（目的地・日程・人数）、左絞り込みフィルタ、右ホテル/便比較カード一覧。',
+          '条件比較と絞り込みが快適な旅行予約サイト標準2カラム構成。', [
+          mkE('search_bar', 'panel', '目的地:[東京] | チェックイン:[12/10-12/12] | 2名 | [🔍 再検索]', '最上部の検索条件バー', 'blue', 0, 0, 100, 11, 4, 1),
+          mkE('filters', 'list', '絞り込み条件\n・予算スライダー\n☑ 朝食付き\n☑ 大浴場あり\n☑ 無料キャンセル', '左サイドの絞り込みフィルタ', 'slate', 2, 14, 24, 83, 3, 0.95),
+          mkE('sort_bar', 'panel', '検索結果 148件   |   並び替え: [おすすめ順] [料金が安い順] [評価順]', '右上件数・ソートバー', 'cyan', 28, 14, 70, 8, 3, 0.95),
+          mkE('results', 'list', 'ホテル比較カード一覧\n・グランドホテル東京 (★4.6 / ¥14,800~) [予約へ]\n・シティイン渋谷 (★4.3 / ¥9,200~) [予約へ]', '右側の宿泊プラン比較カード一覧', 'amber', 28, 24, 70, 73, 2, 0.92),
+        ]),
+        mkP('mobile_order', 'life', 'util', '🍜', '飲食店モバイルオーダー', '9:16', 'モバイルオーダー 注文 テーブル 飲食 9:16',
+          'テーブル番号ヘッダー、メニューカテゴリタブ、写真付きメニュー一覧（数量＋/-）、下部注文カートバー。',
+          'QRコード読み込みでそのまま注文できる飲食店テーブルオーダーUI。', [
+          mkE('table_hdr', 'panel', 'テーブル No.12  |  居酒屋〇〇  [注文履歴]', '上部テーブル番号＆履歴', 'amber', 0, 0, 100, 8, 4, 1),
+          mkE('menu_tabs', 'list', '[🔥人気][🍺ドリンク][🍢串焼き][🍜〆]', '横スクロールカテゴリタブ', 'slate', 0, 8, 100, 7, 4, 0.95),
+          mkE('menu_list', 'list', 'メニュー一覧\n・生ビール ¥550       [-] 2 [+]\n・特製唐揚げ ¥680     [-] 1 [+]\n・枝豆 ¥380           [＋追加]', '写真付き料理リスト＆数量ボタン', 'emerald', 3, 17, 94, 68, 2, 0.95),
+          mkE('cart_bar', 'button', '🛒 カートを見る (3点 / 合計 ¥1,780) ▶', '最下部固定の注文確定バー', 'rose', 4, 87, 92, 10, 5, 1),
+        ]),
+        mkP('transit_nav', 'life', 'util', '🚃', '乗り換え案内・時刻表', '9:16', '乗り換え 電車 時刻表 経路 9:16',
+          '出発/到着駅入力＆日時指定、ルート候補タブ（早い・安い・楽）、詳細乗換タイムライン。',
+          '移動中に片手で素早く乗換ホームと到着時刻を確認できる交通アプリUI。', [
+          mkE('station_in', 'panel', '出発: 東大阪 ⇄ 到着: 梅田\n13:45 出発 | [🔍 検索]', '上部出発/到着駅入力カード', 'blue', 4, 3, 92, 16, 4, 0.98),
+          mkE('route_tabs', 'list', '[ルート1: 28分 ¥320] [ルート2: 31分 ¥280]', 'ルート候補切替タブ', 'cyan', 4, 21, 92, 8, 3, 0.95),
+          mkE('timeline', 'list', '13:48 発  〇〇駅 (2番線)\n  │ 🚃 快速 (18分)\n14:06 着  △△駅 (乗換 4分)\n14:10 発  地下鉄〇〇線\n14:16 着  梅田駅', '中央の詳細乗換タイムライン', 'emerald', 4, 31, 92, 54, 2, 0.95),
+          mkE('b_nav', 'panel', '乗換検索 | 時刻表 | 運行情報 | 定期券', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('fitness_sleep', 'life', 'util', '🏃', 'フィットネス・睡眠トラッカー', '9:16', 'ヘルスケア 歩数 睡眠 運動 9:16',
+          'アクティビティリング（歩数・消費kcal・運動時間）、睡眠スコアグラフ、心拍数・体重カード。',
+          '毎日の健康データを視覚的なリングとグラフで楽しく管理するヘルスケアUI。', [
+          mkE('hdr', 'panel', '今日のアクティビティ (12/5)     [👤]', '上部日付ヘッダー', 'slate', 0, 0, 100, 7, 4, 1),
+          mkE('rings', 'image', 'ACTIVITY RINGS\n🚶 8,420歩 | 🔥 420kcal | ⏱️ 38分', '中央上の目標達成リンググラフ', 'emerald', 5, 9, 90, 28, 3, 0.95),
+          mkE('sleep_card', 'panel', '🌙 昨夜の睡眠: 7時間15分 (スコア 86)\n深い睡眠 2h10m | 浅い睡眠 4h05m', '睡眠トラッキンググラフカード', 'purple', 5, 39, 90, 22, 3, 0.95),
+          mkE('metrics', 'list', '[❤️ 心拍数 64 bpm]  [⚖️ 体重 62.4 kg]\n[💧 水分補給 1.2L]', '下部のバイタル・記録カード群', 'cyan', 5, 63, 90, 24, 3, 0.92),
+          mkE('b_nav', 'panel', '概要 | ワークアウト | 睡眠 | 共有', '最下部ナビ', 'slate', 0, 89, 100, 11, 5, 1),
+        ]),
+        mkP('recipe_app', 'life', 'util', '🍳', 'レシピ・料理手順アプリ', '9:16', 'レシピ 料理 食材 クックパッド 9:16',
+          '料理写真＆調理時間、材料リスト（チェックボックス付き）、ステップ別調理手順カード、タイマーボタン。',
+          'キッチンで手を濡らしながらでも見やすく、手順ごとに進められる料理UI。', [
+          mkE('photo', 'image', '完成料理写真\n「ふわとろオムライス」 ⏱️20分 ★4.9', '上部料理写真＆タイトル', 'amber', 0, 0, 100, 28, 2, 0.95),
+          mkE('ingredients', 'list', '材料 (2人分)\n☑ 卵 4個  ☑ 鶏もも肉 150g\n☐ 玉ねぎ 1/2個  ☐ ケチャップ 大3', 'チェック可能な材料リスト', 'emerald', 4, 30, 92, 24, 3, 0.95),
+          mkE('steps', 'list', '作り方\n1. 玉ねぎと鶏肉をみじん切りにする\n2. フライパンで炒めてケチャップライスを作る\n3. 半熟卵を乗せて完成！', 'ステップ別調理手順カード', 'slate', 4, 56, 92, 30, 3, 0.95),
+          mkE('timer_btn', 'button', '⏱️ キッチンタイマーを起動', '最下部タイマー起動ボタン', 'rose', 4, 88, 92, 9, 5, 1),
+        ]),
+        mkP('manga_reader', 'life', 'util', '📖', '電子書籍・マンガリーダー', '9:16', '電子書籍 マンガ Kindle コミック 9:16',
+          '全面マンガ/書籍ページ表示、上部オーバーレイタイトル＆しおり、下部ページシークバー＆表示設定。',
+          '読書没入感を最優先し、タップで上下メニューを表示切替するリーダーUI。', [
+          mkE('page_view', 'image', 'MANGA / BOOK PAGE VIEWPORT\n(左右タップ・スワイプでページめくり)', '全面ページ表示領域', 'slate', 0, 0, 100, 100, 1, 0.8),
+          mkE('top_bar', 'panel', '[◀ 戻る]  第12話 決戦の前夜   [🔖][⚙️]', '上部オーバーレイヘッダー', 'slate', 0, 0, 100, 8, 5, 0.92),
+          mkE('seek_bar', 'gauge', '14 / 32 ページ  ━━━━━●───────', '下部ページ移動シークバー', 'blue', 4, 82, 92, 7, 5, 0.95),
+          mkE('bot_tools', 'panel', '[目次]  [明るさ]  [見開き設定]  [コメント]', '最下部リーダー設定バー', 'slate', 0, 90, 100, 10, 5, 0.95),
+        ]),
+        mkP('cinema_seat', 'life', 'util', '🎬', '映画館・ライブ座席指定', '16:9', '映画館 チケット 座席指定 予約 16:9',
+          '上部作品・上映時間、中央スクリーン＆座席マップグリッド（空席/選択/売切）、右選択座席＆料金確定。',
+          'スクリーンとの距離感を把握しながら直感的に座席を選べる予約画面。', [
+          mkE('hdr', 'panel', '🎬 映画タイトル | 12/05 18:30〜 | スクリーン4', '最上部作品・上映情報', 'slate', 0, 0, 100, 9, 4, 1),
+          mkE('screen', 'panel', '═══════════  SCREEN  ═══════════', '中央上スクリーン位置表示', 'cyan', 6, 12, 62, 6, 3, 0.95),
+          mkE('seat_map', 'list', '座席グリッド (A〜J列 / 1〜16番)\n⬜空席  🟦選択中  ⬛販売済', '中央の座席選択マップ', 'blue', 6, 20, 62, 74, 2, 0.92),
+          mkE('summary', 'panel', '選択中の座席\n・F-8 (一般 ¥2,000)\n・F-9 (一般 ¥2,000)\n合計: ¥4,000', '右上の選択座席＆合計金額', 'amber', 71, 12, 27, 64, 3, 0.95),
+          mkE('btn_next', 'button', '券種・お支払いへ進む ▶', '右下予約確定ボタン', 'emerald', 71, 79, 27, 15, 4, 1),
+        ]),
+        mkP('karaoke_denmoku', 'life', 'util', '🎤', 'カラオケリモコン・デンモク風', '4:3', 'カラオケ デンモク 選曲 リモコン 4:3',
+          '上部検索方法タブ（曲名・歌手・ランキング）、中央検索結果リスト、下部キー/テンポ変更＆演奏中止リモコン。',
+          'タブレット端末向けの大きく押しやすいカラオケ選曲＆リモコンUI。', [
+          mkE('search_tabs', 'list', '[🎵 曲名] [👤 歌手名] [🏆 ランキング] [履歴] [アニメ]', '上部選曲カテゴリタブ', 'purple', 2, 2, 96, 12, 4, 0.98),
+          mkE('song_list', 'list', '検索結果・人気曲一覧\n・アイドル / YOASOBI        [予約]\n・残酷な天使のテーゼ        [予約]\n・夜に駆ける                [予約]', '中央の楽曲リスト＆予約ボタン', 'blue', 2, 16, 96, 56, 3, 0.95),
+          mkE('remote_ctrl', 'panel', 'キー: [-][原曲][+] | テンポ: [-][標準][+] | 音量: [-][+]', '下部のキー・テンポ・音量調整バー', 'amber', 2, 74, 72, 23, 4, 0.95),
+          mkE('btn_stop', 'button', '■ 演奏中止\n(やり直し)', '右下の赤い演奏中止ボタン', 'rose', 76, 74, 22, 23, 5, 1),
+        ]),
+
+        // ==================== 11. 業務ソフト・公共端末・計器パネル (10種) ====================
+        mkP('bank_atm', 'terminal', 'util', '🏧', '銀行ATM操作画面', '4:3', 'ATM 銀行 公共端末 タッチパネル 4:3',
+          '上部案内メッセージ、中央の大型2x3取引メニューボタン（お引出し・お預入れ・お振込・残高照会等）、下部取消。',
+          '高齢者でも迷わず押せる高コントラスト・大型ボタンの4:3公共端末UI。', [
+          mkE('atm_hdr', 'panel', 'いらっしゃいませ。ご希望のお取引をタッチしてください。', '上部案内ヘッダー', 'blue', 2, 2, 96, 13, 4, 0.98),
+          mkE('btn_withdraw', 'button', '💴 お引出し', 'お引出し大型ボタン', 'emerald', 4, 19, 44, 20, 4, 1),
+          mkE('btn_deposit', 'button', '💰 お預入れ', 'お預入れ大型ボタン', 'emerald', 52, 19, 44, 20, 4, 1),
+          mkE('btn_transfer', 'button', '🏦 お振込', 'お振込大型ボタン', 'blue', 4, 43, 44, 20, 4, 1),
+          mkE('btn_balance', 'button', '📄 残高照会', '残高照会大型ボタン', 'blue', 52, 43, 44, 20, 4, 1),
+          mkE('btn_passbook', 'button', '📖 通帳記入', '通帳記入ボタン', 'cyan', 4, 67, 44, 16, 4, 1),
+          mkE('btn_cancel', 'button', '✕ とりけし (終了)', '右下赤い取消ボタン', 'rose', 52, 67, 44, 16, 4, 1),
+          mkE('atm_foot', 'text', 'ご案内: 暗証番号は他人に見られないようご注意ください。', '最下部注意書き', 'slate', 4, 88, 92, 8, 2, 0.85),
+        ]),
+        mkP('ticket_selfreg', 'terminal', 'util', '🎫', '駅券売機・セルフレジ', '4:3', '券売機 セルフレジ 駅 公共端末 4:3',
+          '左人数・きっぷ種別選択、中央運賃ボタンパネル群、右投入金額＆おつり・取消パネル。',
+          '駅の券売機やセルフレジの直感的な左→中央→右の操作フロー構成。', [
+          mkE('top_guide', 'panel', '人数と金額のボタンをタッチしてください  |  [English] [中文]', '上部ガイド＆言語切替', 'slate', 2, 2, 96, 10, 4, 1),
+          mkE('left_type', 'list', '人数選択\n[大人 1]\n[大人 2]\n[こども 1]\n[ICチャージ]', '左側の人数・種別ボタン列', 'amber', 2, 14, 22, 82, 4, 0.95),
+          mkE('fare_grid', 'list', '運賃ボタンパネル (4 x 3)\n[¥140][¥180][¥210][¥240]\n[¥290][¥330][¥410][¥500]', '中央の運賃選択ボタン群', 'blue', 26, 14, 46, 82, 3, 0.95),
+          mkE('money_info', 'panel', '投入金額: ¥1,000\n選択金額: ¥240\nおつり: ¥760', '右上の投入金額・おつり表示', 'emerald', 74, 14, 24, 52, 4, 0.95),
+          mkE('btn_refund', 'button', '✕ 取消 / 返却', '右下返却ボタン', 'rose', 74, 70, 24, 26, 5, 1),
+        ]),
+        mkP('hospital_call', 'terminal', 'util', '🏥', '病院・役所受付呼び出しモニター', '16:9', '病院 役所 受付 呼び出し 待合室 16:9',
+          '上部施設名＆現在時刻、左「ただいまのお呼び出し番号」大型表示、右各診察室/窓口ごとの待ち番号一覧。',
+          '待合室から遠くても一目で自分の番号が分かる高コントラスト案内板。', [
+          mkE('hdr', 'panel', '🏥 総合案内・診察呼び出しモニター           13:42', '最上部ヘッダー＆時計', 'blue', 0, 0, 100, 11, 4, 1),
+          mkE('now_calling', 'panel', 'ただいまのお呼び出し\n\n受付番号  [ 1042 ]\n▶ 第2診察室 へお入りください', '左側の大きく点滅強調される呼び出し番号', 'amber', 2, 14, 44, 70, 4, 0.98),
+          mkE('room_list', 'list', '各窓口・診察室の状況\n・第1診察室: 1038 (次: 1041, 1045)\n・第2診察室: 1042 (次: 1046, 1049)\n・お会計窓口: 1025, 1029, 1031', '右側の各室・会計待ち一覧', 'emerald', 48, 14, 50, 70, 3, 0.95),
+          mkE('ticker', 'panel', 'お知らせ: 番号札をお持ちのうえ、お呼び出しまで待合室でお待ちください。', '最下部案内テロップ', 'slate', 0, 87, 100, 13, 4, 0.98),
+        ]),
+        mkP('car_ev_dash', 'terminal', 'util', '🚗', 'カーナビ・車載EVダッシュボード', '16:9', 'カーナビ EV 車載 テスラ ダッシュボード 16:9',
+          '左車両ステータス（速度・バッテリー・自動運転レーン）、右カーナビ地図＆音楽カード、最下部エアコン・シートヒーター。',
+          'テスラ等の最新EVセンターディスプレイを想定したワイド車載UI。', [
+          mkE('car_status', 'panel', '64 km/h  [D]\n🔋 78% (航続 342km)\n[レーンアシスト・自車3D表示]', '左側の走行速度・バッテリー・ADAS表示', 'cyan', 1, 2, 34, 82, 3, 0.95),
+          mkE('nav_map', 'image', 'CAR NAVIGATION MAP\n▶ 300m先 右折 〇〇通り (到着 14:15)', '右上のワイドカーナビ地図', 'blue', 36, 2, 63, 62, 2, 0.9),
+          mkE('media_bar', 'panel', '🎵 Driving Lo-Fi  [⏮️][▶][⏭️]  🔊 60%', '右下の音楽・オーディオミニプレイヤー', 'purple', 36, 66, 63, 18, 3, 0.95),
+          mkE('climate_dock', 'panel', '[🚗設定]  [❄️ 22.0°]  [🔥シート]  [🎵]  [📞]  [❄️ 23.0°]', '最下部常駐のエアコン・機能ドック', 'slate', 0, 86, 100, 14, 5, 1),
+        ]),
+        mkP('cockpit_hud', 'terminal', 'util', '🛩️', 'コックピット・操縦計器パネル', '16:9', 'コックピット 飛行機 ロボット 計器 HUD 16:9',
+          '中央姿勢指示器（ピッチラダー）、左速度テープ、右高度テープ、下部レーダー＆機体ダメージ/武装パネル。',
+          'フライトシムやロボット操縦ゲームのコックピット視点HUD。', [
+          mkE('speed_tape', 'gauge', 'SPD\n420 kt', '左側の縦型対気速度テープ', 'emerald', 16, 16, 10, 50, 4, 0.9),
+          mkE('pitch_hud', 'image', 'ATTITUDE / PITCH LADDER\n── 0° ──  [TARGET LOCK]', '中央の水平儀＆ロックオンレティクル', 'emerald', 28, 14, 44, 52, 3, 0.8),
+          mkE('alt_tape', 'gauge', 'ALT\n12,400 ft', '右側の縦型高度計テープ', 'emerald', 74, 16, 10, 50, 4, 0.9),
+          mkE('radar_mfd', 'image', 'MULTI-FUNCTION RADAR', '左下多機能レーダーMFD', 'cyan', 4, 68, 24, 28, 4, 0.92),
+          mkE('weapons_mfd', 'panel', 'ARMAMENT\nMSL: 04 | CANNON: 480\nCHAF/FLR: 12', '右下武装・残弾MFD', 'amber', 72, 68, 24, 28, 4, 0.92),
+          mkE('warn_panel', 'panel', 'SYS: NORMAL | FUEL 74% | ENG 100%', '下部中央システム警告パネル', 'rose', 30, 76, 40, 20, 4, 0.9),
+        ]),
+        mkP('scada_plant', 'terminal', 'util', '🏭', '工場・プラント監視制御盤SCADA風', '16:9', '工場 プラント SCADA 監視 制御盤 16:9',
+          '上部稼働ステータス＆アラーム数、中央パイプライン/装置系統図、右温度・圧力リアルタイムメーター、下部アラームログ。',
+          'インフラ監視やSF宇宙船の機関室コンソールとしても使えるSCADA風UI。', [
+          mkE('hdr', 'panel', 'PLANT-04 SCADA MONITOR | 稼働中: 🟢 NORMAL | アラーム: 1件', '最上部プラント稼働状態', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('diagram', 'image', 'PROCESS PIPELINE DIAGRAM\n[ボイラーA] ══▶ [タービン] ══▶ [発電機: 420MW]', '左〜中央の系統・配管リアルタイム図', 'cyan', 2, 10, 68, 62, 2, 0.9),
+          mkE('gauges', 'list', 'センサー計測値\n・炉心温度: 312°C [OK]\n・蒸気圧力: 6.4 MPa [OK]\n・冷却水流量: 82% [注意]', '右側の数値・棒グラフメーター群', 'amber', 72, 10, 26, 62, 3, 0.95),
+          mkE('alarm_log', 'list', 'アラーム・イベントログ\n[13:40] 冷却ポンプ2 圧力やや低下 (確認済)\n[13:12] タービン点検完了', '下部のシステムアラーム履歴', 'rose', 2, 74, 96, 23, 4, 0.95),
+        ]),
+        mkP('code_ide', 'terminal', 'util', '👨‍💻', 'コードエディタ・IDE', '16:9', 'IDE VSCode エディタ プログラミング 16:9',
+          '左アクティビティバー＆ファイルツリー、中央コードエディタ（タブ付き）、下部統合ターミナル、最下部ステータスバー。',
+          'VSCode風のモダンな開発環境レイアウト。', [
+          mkE('explorer', 'list', 'EXPLORER\n▼ src/\n  ・index.html\n  ・app.js\n  ・style.css', '左ファイルツリー', 'slate', 0, 0, 20, 93, 3, 0.95),
+          mkE('tabs', 'panel', '[index.html ×] [app.js ×] [style.css]', 'エディタ上部ファイルタブ', 'slate', 20, 0, 80, 7, 4, 1),
+          mkE('editor', 'panel', '1  function initApp() {\n2    console.log("Hello World");\n3  }', '中央コード編集エリア', 'blue', 20, 7, 80, 58, 2, 0.92),
+          mkE('terminal', 'panel', 'TERMINAL | PROBLEMS (0) | OUTPUT\n$ npm run dev\n> Server running on localhost:3000', '下部統合ターミナル', 'emerald', 20, 65, 80, 28, 3, 0.95),
+          mkE('status', 'panel', 'main*  |  0 Errors  |  Ln 2, Col 15  |  UTF-8  |  JavaScript', '最下部ステータスバー', 'blue', 0, 93, 100, 7, 5, 1),
+        ]),
+        mkP('paint_soft', 'terminal', 'util', '🎨', 'ペイント・画像編集ソフト', '16:9', 'ペイント イラスト Photoshop クリスタ 16:9',
+          '上部メニュー＆ブラシ設定、左ツールバー、中央描画キャンバス、右上カラーホイール、右下レイヤーパネル。',
+          'イラスト・画像編集ツールの定番ワークスペース構成。', [
+          mkE('top_menu', 'panel', 'ファイル | 編集 | 選択 | フィルタ  |  ブラシサイズ: 12px  不透明度: 100%', '上部メニュー＆ツールオプション', 'slate', 0, 0, 100, 8, 4, 1),
+          mkE('tools', 'list', '🖌️\n✏️\n🧽\n🪣\n✂️\n🔍', '左端の縦型ツールバー', 'blue', 0, 8, 7, 92, 4, 0.95),
+          mkE('canvas', 'image', 'DRAWING CANVAS (1920 x 1080 / 100%)', '中央の描画キャンバス領域', 'slate', 9, 10, 65, 86, 1, 0.85),
+          mkE('color_wheel', 'panel', 'カラーサークル / RGBスライダー\n[前景色] [背景色]', '右上のカラーピッカー', 'purple', 76, 8, 24, 42, 3, 0.95),
+          mkE('layers', 'list', 'レイヤー\n👁️ 線画 (通常)\n👁️ 塗り (乗算)\n👁️ 背景', '右下のレイヤー管理パネル', 'cyan', 76, 51, 24, 49, 3, 0.95),
+        ]),
+        mkP('spreadsheet', 'terminal', 'util', '📗', '表計算・スプレッドシート', '16:9', 'Excel スプレッドシート 表計算 業務 16:9',
+          '上部リボンツールバー、数式バー（fx）、中央A〜Z/1〜Nセルグリッド、最下部シート切替タブ。',
+          'ExcelやGoogleスプレッドシート標準の表計算UI。', [
+          mkE('ribbon', 'panel', 'ホーム | 挿入 | データ | [B][I][U] [中央揃え] [¥] [Σ 合計]', '上部ツールバー・書式リボン', 'emerald', 0, 0, 100, 11, 4, 1),
+          mkE('formula', 'panel', '[ C4 ]  |  fx  =SUM(C2:C3)', 'セル番地＆数式入力バー', 'slate', 0, 11, 100, 7, 4, 0.98),
+          mkE('grid', 'panel', '     A        B         C        D\n1  品目     単価      数量     合計\n2  りんご    150        3      450\n3  みかん    100        5      500', '中央スプレッドシートセルグリッド', 'slate', 0, 18, 100, 74, 2, 0.92),
+          mkE('sheets', 'panel', '[＋]  [売上表]  [グラフ]  [マスタデータ]        合計: 950', '最下部シートタブ＆ステータス', 'emerald', 0, 92, 100, 8, 5, 1),
+        ]),
+        mkP('slide_editor', 'terminal', 'util', '📽️', 'スライド・プレゼン作成画面', '16:9', 'スライド PowerPoint プレゼン 資料 16:9',
+          '上部ツールバー＆発表ボタン、左スライドサムネ一覧、中央16:9スライド編集領域、下部スピーカーノート。',
+          'PowerPointやGoogleスライド標準のプレゼン作成ワークスペース。', [
+          mkE('toolbar', 'panel', 'プレゼン資料.pptx | [＋スライド][T テキスト][🖼️画像][図形]  [▶ スライドショー]', '上部ツールバー＆発表ボタン', 'amber', 0, 0, 100, 9, 4, 1),
+          mkE('thumbs', 'list', 'スライド一覧\n[1] 表紙\n[2] 課題\n[3] 解決策\n[4] まとめ', '左側のスライドサムネイル縦一覧', 'slate', 0, 9, 20, 91, 3, 0.95),
+          mkE('slide_stage', 'image', 'SLIDE CANVAS (16:9)\n「次世代UIツールの提案」\n・オフライン動作 ・100種プリセット', '中央のスライド編集キャンバス', 'blue', 24, 12, 72, 64, 2, 0.95),
+          mkE('notes', 'panel', 'スピーカーノート: ここではツール導入のメリットを30秒で説明する...', '下部スピーカーノート入力欄', 'slate', 20, 79, 80, 21, 3, 0.92),
+        ]),
       ];
 
       // --- アプリケーション状態 ---
@@ -2199,9 +2484,34 @@
       let history = [];
       let historyIndex = -1;
       let dragState = null;
+      let currentPresetGroup = 'all';
       let currentPresetCategory = 'all';
       let currentPresetRatio = 'all';
       let currentPresetQuery = '';
+      let favoriteIds = new Set();
+
+      function loadFavorites() {
+        try {
+          const raw = localStorage.getItem(FAV_STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) favoriteIds = new Set(arr);
+          }
+        } catch (e) { /* 無視 */ }
+        updateFavCount();
+      }
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favoriteIds)));
+        } catch (e) { /* 無視 */ }
+        updateFavCount();
+      }
+
+      function updateFavCount() {
+        const el = document.getElementById('fav-count');
+        if (el) el.textContent = favoriteIds.size;
+      }
 
       // --- DOM参照 ---
       const viewportEl = document.getElementById('canvas-viewport');
@@ -2367,6 +2677,10 @@
         const q = currentPresetQuery.trim().toLowerCase();
 
         const list = PRESETS.filter(p => {
+          if (currentPresetGroup === 'game' && p.group !== 'game') return false;
+          if (currentPresetGroup === 'util' && p.group !== 'util') return false;
+          if (currentPresetGroup === 'fav' && !favoriteIds.has(p.id)) return false;
+
           const matchCat = currentPresetCategory === 'all' || p.category === currentPresetCategory;
           if (!matchCat) return false;
           const matchRatio = currentPresetRatio === 'all' || p.aspectRatio === currentPresetRatio;
@@ -2377,14 +2691,18 @@
         });
 
         if (list.length === 0) {
-          presetGridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-dim);">一致するプリセットが見つかりませんでした。</div>';
+          const msg = currentPresetGroup === 'fav' && favoriteIds.size === 0
+            ? 'お気に入りに登録されたプリセットはまだありません。カードの「☆」を押してピン留めしてください。'
+            : '一致するプリセットが見つかりませんでした。';
+          presetGridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-dim);">${msg}</div>`;
           return;
         }
 
         list.forEach(p => {
-          const card = document.createElement('button');
-          card.type = 'button';
+          const card = document.createElement('div');
           card.className = 'preset-card';
+          card.setAttribute('role', 'button');
+          card.tabIndex = 0;
 
           // ミニワイヤーフレームのステージサイズ計算（最大幅190px、最大高90pxに収める）
           const ratio = ASPECT_RATIOS[p.aspectRatio] || (16 / 9);
@@ -2407,6 +2725,7 @@
             })
             .join('');
 
+          const isFav = favoriteIds.has(p.id);
           card.innerHTML = `
             <div class="preset-preview-wrap">
               <div class="preset-preview-stage" style="width:${sw}px;height:${sh}px;">
@@ -2418,11 +2737,22 @@
               <div class="preset-badges">
                 <span class="mini-badge ratio">${p.aspectRatio}</span>
                 <span class="mini-badge">${p.elements.length}要素</span>
+                <button type="button" class="preset-fav-btn ${isFav ? 'active' : ''}" title="お気に入り登録/解除">${isFav ? '★' : '☆'}</button>
               </div>
             </div>
             <div class="preset-title">${escapeHtml(p.title)}</div>
             <div class="preset-desc">${escapeHtml(p.desc)}</div>
           `;
+
+          const favBtn = card.querySelector('.preset-fav-btn');
+          favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (favoriteIds.has(p.id)) favoriteIds.delete(p.id);
+            else favoriteIds.add(p.id);
+            saveFavorites();
+            renderPresetGallery();
+          });
+
           card.addEventListener('click', () => {
             applyPresetById(p.id);
             modalPresets.classList.remove('open');
@@ -2972,6 +3302,26 @@
       });
       document.getElementById('btn-presets-close').addEventListener('click', () => modalPresets.classList.remove('open'));
       document.getElementById('btn-presets-cancel').addEventListener('click', () => modalPresets.classList.remove('open'));
+      document.querySelectorAll('#preset-group-tabs .group-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentPresetGroup = tab.dataset.group;
+          currentPresetCategory = 'all';
+          document.querySelectorAll('#preset-group-tabs .group-tab').forEach(t => t.classList.toggle('active', t === tab));
+          document.querySelectorAll('#preset-filter-tabs .filter-tab').forEach(t => {
+            const cat = t.dataset.cat;
+            const grp = t.dataset.group;
+            t.classList.toggle('active', cat === 'all');
+            if (cat === 'all') {
+              t.style.display = '';
+            } else if (currentPresetGroup === 'all' || currentPresetGroup === 'fav') {
+              t.style.display = '';
+            } else {
+              t.style.display = grp === currentPresetGroup ? '' : 'none';
+            }
+          });
+          renderPresetGallery();
+        });
+      });
       document.querySelectorAll('#preset-filter-tabs .filter-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           currentPresetCategory = tab.dataset.cat;
@@ -3208,6 +3558,7 @@
       new ResizeObserver(() => updateCanvasSize()).observe(viewportEl);
 
       window.addEventListener('load', () => {
+        loadFavorites();
         const restored = loadFromStorage();
         if (!restored) {
           applyPresetById('arpg');
