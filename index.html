@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game UI Wireframe & AI Prompt Generator Pro</title>
+  <style>
+    /* ==========================================================================
+       デザインシステム・CSS変数（完全オフライン・ダークモード基調）
+       ========================================================================== */
+    :root {
+      --bg-app: #090d16;
+      --bg-panel: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-hover: #283548;
+      --bg-input: #0b1120;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.16);
+      --success: #10b981;
+      --guide: #f43f5e;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* ==========================================================================
+       レイアウト骨格（3ペイン構成）
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* トップヘッダー */
+    .top-bar {
+      height: 52px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pro-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .segmented button:hover { color: var(--text-main); }
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* 汎用ボタン・フォーム */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-surface-hover); border-color: #475569; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(225, 29, 72, 0.4);
+      color: #fda4af;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(225, 29, 72, 0.3); color: #fff; }
+
+    .btn-icon {
+      padding: 6px;
+      min-width: 30px;
+      height: 30px;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+
+    .select-compact {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .select-compact:focus { border-color: var(--accent); }
+
+    /* ワークスペース（3ペイン） */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* 左ペイン */
+    .left-pane {
+      width: 268px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      min-height: 0;
+    }
+
+    .pane-section {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .palette-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .palette-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+
+    .color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-row select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* レイヤー一覧 */
+    .layer-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .layer-header {
+      padding: 10px 12px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .layer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .layer-item:hover { background: rgba(30, 41, 59, 0.7); }
+    .layer-item.selected {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    .layer-item.hidden-el { opacity: 0.45; }
+
+    .layer-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .layer-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .layer-mini-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .layer-mini-btn:hover { background: var(--bg-surface-hover); color: var(--text-main); }
+    .layer-mini-btn.active-lock { color: #f59e0b; }
+    .layer-mini-btn.active-hide { color: #f43f5e; }
+
+    /* ==========================================================================
+       中央ペイン（キャンバス＆サブツールバー）
+       ========================================================================== */
+    .center-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg-app);
+      position: relative;
+    }
+
+    .canvas-subbar {
+      height: 40px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .align-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .align-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .canvas-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .canvas-stage {
+      position: relative;
+      background: #111827;
+      border: 2px solid #334155;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      overflow: visible;
+    }
+
+    /* グリッド表示 */
+    .canvas-stage.grid-1 {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 1% 1%;
+    }
+    .canvas-stage.grid-2 {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 2% 2%;
+    }
+    .canvas-stage.grid-5 {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 5% 5%;
+    }
+
+    /* スマートガイド（補助線） */
+    .smart-guide {
+      position: absolute;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+    .smart-guide.v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--guide);
+      box-shadow: 0 0 6px rgba(244, 63, 94, 0.8);
+    }
+    .smart-guide.h {
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--guide);
+      box-shadow: 0 0 6px rgba(244, 63, 94, 0.8);
+    }
+
+    /* キャンバス上のUI要素 */
+    .ui-box {
+      position: absolute;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5px 6px;
+      touch-action: none;
+      cursor: move;
+      transition: box-shadow 0.1s;
+    }
+    .ui-box:hover {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    .ui-box.selected {
+      box-shadow: 0 0 0 2px #60a5fa, 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .ui-box.locked {
+      cursor: not-allowed;
+      border-style: dashed !important;
+    }
+
+    .ui-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ui-box-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ui-box-type {
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .ui-box-text {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      margin: auto 0;
+    }
+    .ui-box-lock-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      font-size: 10px;
+      color: #fbbf24;
+      pointer-events: none;
+    }
+
+    /* 選択要素のリアルタイム座標バッジ */
+    .live-coords-badge {
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      background: #0f172a;
+      border: 1px solid #3b82f6;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 8方向リサイズハンドル */
+    .resize-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 2px;
+      z-index: 60;
+      touch-action: none;
+    }
+    .handle-nw { top: -5px; left: -5px; cursor: nwse-resize; }
+    .handle-n  { top: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+    .handle-ne { top: -5px; right: -5px; cursor: nesw-resize; }
+    .handle-e  { top: 50%; right: -5px; transform: translateY(-50%); cursor: ew-resize; }
+    .handle-se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+    .handle-s  { bottom: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+    .handle-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+    .handle-w  { top: 50%; left: -5px; transform: translateY(-50%); cursor: ew-resize; }
+
+    /* キャンバス下部ステータス */
+    .canvas-statusbar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       右ペイン（プロパティ設定＆AIプロンプト出力）
+       ========================================================================== */
+    .right-pane {
+      width: 340px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      min-height: 0;
+    }
+
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: var(--accent);
+      background: rgba(30, 41, 59, 0.35);
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-content.active { display: flex; }
+
+    /* フォーム要素 */
+    .form-card {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 62px; }
+
+    .num-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 6px;
+    }
+    .num-box span {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-right: 4px;
+      font-weight: 600;
+    }
+    .num-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 12px;
+      text-align: right;
+      outline: none;
+      font-family: var(--font-mono);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.active {
+      border-color: #fff;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-dim);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .export-textarea {
+      flex: 1;
+      min-height: 200px;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      resize: none;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       モーダル＆トースト通知
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { font-size: 14px; font-weight: 700; }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.5);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .shortcut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .shortcut-table th, .shortcut-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .shortcut-table kbd {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      background: var(--success);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* レスポンシブ対応（タブレット・モバイル） */
+    @media (max-width: 1024px) {
+      .workspace { flex-direction: column; overflow-y: auto; }
+      .left-pane { width: 100%; max-height: 220px; border-right: none; border-bottom: 1px solid var(--border); }
+      .center-pane { min-height: 420px; }
+      .right-pane { width: 100%; min-height: 360px; border-left: none; border-top: 1px solid var(--border); }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== トップツールバー ==================== -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Game UI Builder <span class="pro-badge">PRO</span></div>
+          <div class="brand-sub">AI向けUIレイアウト＆プロンプト生成</div>
+        </div>
+      </div>
+
+      <!-- 中央：アスペクト比・スナップ・履歴 -->
+      <div class="toolbar-group">
+        <div class="segmented" id="aspect-controls" title="キャンバスのアスペクト比を切替">
+          <button data-aspect="16:9" class="active">16:9</button>
+          <button data-aspect="9:16">9:16</button>
+          <button data-aspect="4:3">4:3</button>
+          <button data-aspect="1:1">1:1</button>
+        </div>
+
+        <select id="snap-select" class="select-compact" title="グリッド表示とスナップ間隔">
+          <option value="0">グリッド: OFF</option>
+          <option value="1">スナップ: 1%</option>
+          <option value="2" selected>スナップ: 2%</option>
+          <option value="5">スナップ: 5%</option>
+        </select>
+
+        <div class="toolbar-divider"></div>
+
+        <button id="btn-undo" class="btn btn-icon" title="元に戻す (Ctrl+Z)" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button id="btn-redo" class="btn btn-icon" title="やり直す (Ctrl+Y)" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+      </div>
+
+      <!-- 右：JSON保存/読込・AI出力・ヘルプ -->
+      <div class="toolbar-group">
+        <button id="btn-download-json" class="btn" title="現在の設計をJSONファイルとして保存">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          JSON保存
+        </button>
+        <button id="btn-import-open" class="btn" title="JSONファイルまたはテキストから復元">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          JSON読込
+        </button>
+        <button id="btn-quick-export" class="btn btn-primary" title="AIプロンプト出力タブを開く">
+          AI出力
+        </button>
+        <button id="btn-help" class="btn btn-icon" title="使い方・ショートカット一覧">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 3ペイン・ワークスペース ==================== -->
+    <div class="workspace">
+      <!-- 左ペイン：パーツ追加・プリセット・レイヤー一覧 -->
+      <aside class="left-pane">
+        <div class="pane-section">
+          <div class="section-header">
+            <span class="section-title">パーツを追加</span>
+            <span style="font-size:10px; color:var(--text-dim);">クリックで配置</span>
+          </div>
+          <div class="palette-grid" id="component-palette">
+            <button class="palette-btn" data-type="panel" title="背景枠やウィンドウを追加"><span class="color-dot" style="background:#94a3b8;"></span>パネル/枠</button>
+            <button class="palette-btn" data-type="button" title="クリック可能なボタンを追加"><span class="color-dot" style="background:#3b82f6;"></span>ボタン</button>
+            <button class="palette-btn" data-type="text" title="ラベルや数値表示を追加"><span class="color-dot" style="background:#f59e0b;"></span>テキスト</button>
+            <button class="palette-btn" data-type="gauge" title="HPバーやプログレスバーを追加"><span class="color-dot" style="background:#10b981;"></span>ゲージ/バー</button>
+            <button class="palette-btn" data-type="image" title="アイコンや立ち絵枠を追加"><span class="color-dot" style="background:#a855f7;"></span>画像/アイコン</button>
+            <button class="palette-btn" data-type="list" title="アイテム一覧やホットバーを追加"><span class="color-dot" style="background:#06b6d4;"></span>リスト/グリッド</button>
+          </div>
+
+          <div class="preset-row">
+            <select id="preset-select" class="select-compact" title="プリセットテンプレートを選択">
+              <option value="">テンプレートを選択...</option>
+              <option value="empty">空にする（白紙）</option>
+              <option value="rpg">アクションRPG HUD (16:9)</option>
+              <option value="adv">ADV / ノベル画面 (16:9)</option>
+              <option value="mobile">スマホ縦画面UI (9:16)</option>
+            </select>
+            <button id="btn-apply-preset" class="btn btn-sm" title="選択したテンプレートを適用">適用</button>
+          </div>
+        </div>
+
+        <div class="layer-section">
+          <div class="layer-header">
+            <span class="section-title">レイヤー (<span id="layer-count">0</span>)</span>
+            <span style="font-size:10px; color:var(--text-dim);">上が前面</span>
+          </div>
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+      </aside>
+
+      <!-- 中央ペイン：整列バー＆キャンバス -->
+      <main class="center-pane">
+        <div class="canvas-subbar">
+          <div class="align-group" id="align-controls">
+            <span class="align-label">整列 (キャンバス基準):</span>
+            <button class="btn btn-sm" data-align="left" title="左揃え">左</button>
+            <button class="btn btn-sm" data-align="centerH" title="左右中央揃え">左右中央</button>
+            <button class="btn btn-sm" data-align="right" title="右揃え">右</button>
+            <div class="toolbar-divider" style="height:16px;"></div>
+            <button class="btn btn-sm" data-align="top" title="上揃え">上</button>
+            <button class="btn btn-sm" data-align="centerV" title="上下中央揃え">上下中央</button>
+            <button class="btn btn-sm" data-align="bottom" title="下揃え">下</button>
+          </div>
+
+          <div style="font-size:11px; color:var(--text-dim); display:flex; align-items:center; gap:6px;">
+            <span id="autosave-indicator" style="color:var(--success);">● 自動保存済</span>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="canvas-stage grid-2" id="canvas-stage">
+            <!-- スマートガイド線 -->
+            <div class="smart-guide v" id="guide-v"></div>
+            <div class="smart-guide h" id="guide-h"></div>
+          </div>
+
+          <div class="canvas-statusbar">
+            <span id="status-aspect">比率: 16:9</span>
+            <span>|</span>
+            <span>ドラッグ移動 / ハンドル拡縮 / 矢印キー1%微調整 (Shift+5%)</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- 右ペイン：プロパティ設定＆AIプロンプト出力 -->
+      <aside class="right-pane">
+        <div class="tabs-bar">
+          <button class="tab-btn active" id="tab-inspector">プロパティ設定</button>
+          <button class="tab-btn" id="tab-export">AIプロンプト / 出力</button>
+        </div>
+
+        <!-- タブ1：プロパティ設定 -->
+        <div class="tab-content active" id="panel-inspector">
+          <!-- 画面全体の設定 -->
+          <div class="form-card">
+            <div class="section-title" style="margin-bottom:2px;">画面全体の設定</div>
+            <div class="field">
+              <label for="screen-name">画面名</label>
+              <input type="text" id="screen-name" class="input" placeholder="例: バトルHUD、タイトル画面" />
+            </div>
+            <div class="field">
+              <label for="screen-concept">全体コンセプト・雰囲気メモ</label>
+              <textarea id="screen-concept" class="textarea" rows="2" placeholder="例: サイバーパンク風、暗めの半透明パネルにネオンブルーの枠線"></textarea>
+            </div>
+          </div>
+
+          <!-- 要素未選択時 -->
+          <div id="inspector-empty" class="empty-state">
+            <p style="font-weight:600; color:var(--text-muted); margin-bottom:4px;">要素が選択されていません</p>
+            <p style="font-size:11px;">キャンバス上の要素をクリックするか、<br>左パネルから新しく追加してください。</p>
+          </div>
+
+          <!-- 選択要素のプロパティ -->
+          <div id="inspector-form" class="form-card" style="display:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span class="section-title">選択要素の設定</span>
+              <div style="display:flex; gap:4px;">
+                <button id="btn-duplicate" class="btn btn-sm" title="複製 (Ctrl+D)">複製</button>
+                <button id="btn-delete" class="btn btn-sm btn-danger" title="削除 (Delete)">削除</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="prop-name">要素名 / ID</label>
+                <input type="text" id="prop-name" class="input" placeholder="hp_gauge" />
+              </div>
+              <div class="field">
+                <label for="prop-type">UI種別</label>
+                <select id="prop-type" class="select">
+                  <option value="panel">パネル/枠 (panel)</option>
+                  <option value="button">ボタン (button)</option>
+                  <option value="text">テキスト (text)</option>
+                  <option value="gauge">ゲージ/バー (gauge)</option>
+                  <option value="image">画像/アイコン (image)</option>
+                  <option value="list">リスト/グリッド (list)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prop-text">仮テキスト（表示ラベル）</label>
+              <input type="text" id="prop-text" class="input" placeholder="例: HP 100/100, START" />
+            </div>
+
+            <div class="field">
+              <label for="prop-note">AIへの役割・挙動メモ</label>
+              <textarea id="prop-note" class="textarea" rows="3" placeholder="例: クリックでメニュー開閉。ホバー時に明るく光る。"></textarea>
+            </div>
+
+            <div class="field">
+              <label>位置・サイズ（画面比率 %）</label>
+              <div class="form-row-4">
+                <div class="num-box"><span>X</span><input type="number" step="0.5" min="0" max="100" id="prop-x" /></div>
+                <div class="num-box"><span>Y</span><input type="number" step="0.5" min="0" max="100" id="prop-y" /></div>
+                <div class="num-box"><span>W</span><input type="number" step="0.5" min="2" max="100" id="prop-w" /></div>
+                <div class="num-box"><span>H</span><input type="number" step="0.5" min="2" max="100" id="prop-h" /></div>
+              </div>
+            </div>
+
+            <div class="form-row-2" style="align-items:center;">
+              <div class="field">
+                <label for="prop-z">Z-index（重なり順）</label>
+                <input type="number" id="prop-z" class="input" min="1" step="1" />
+              </div>
+              <div class="field" style="padding-top:16px;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-main);">
+                  <input type="checkbox" id="prop-locked" />
+                  <span>位置・サイズをロック</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>カラータグ（視認用）</label>
+              <div class="color-swatches" id="color-picker"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- タブ2：AIプロンプト / 出力 -->
+        <div class="tab-content" id="panel-export">
+          <div class="field">
+            <label for="target-env">ターゲット環境（実装先）</label>
+            <select id="target-env" class="select">
+              <option value="generic">指定なし / 汎用</option>
+              <option value="html">HTML / CSS / JS</option>
+              <option value="godot">Godot Engine (Controlノード)</option>
+              <option value="unity">Unity (uGUI / Canvas)</option>
+              <option value="react">React / Tailwind CSS</option>
+            </select>
+          </div>
+
+          <div class="segmented" style="width:100%;">
+            <button id="fmt-markdown" class="active" style="flex:1;">AI向けMarkdown指示書</button>
+            <button id="fmt-json" style="flex:1;">純粋なJSON</button>
+          </div>
+
+          <textarea id="export-output" class="export-textarea" readonly></textarea>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button id="btn-copy-export" class="btn btn-primary" style="width:100%; padding:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              プロンプトをワンクリックコピー
+            </button>
+            <button id="btn-export-png" class="btn" style="width:100%; padding:8px;" title="AIに画像も一緒に渡すためのPNGレイアウト図を書き出し">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              レイアウト図をPNG画像で書き出し
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：JSON読込 ==================== -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>JSONデータの読み込み</h3>
+        <button class="btn btn-icon btn-sm" id="btn-import-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>JSONファイルを選択して読み込む</label>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="input" />
+        </div>
+        <div class="field">
+          <label>またはJSONテキストを直接貼り付け</label>
+          <textarea id="import-textarea" class="textarea" rows="7" style="font-family:var(--font-mono); font-size:11px;" placeholder='{"aspectRatio":"16:9","elements":[...]}'></textarea>
+        </div>
+        <p id="import-error" style="color:#fb7185; font-size:12px; display:none;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-import-cancel">キャンセル</button>
+        <button class="btn btn-primary" id="btn-import-confirm">読み込む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：使い方・ショートカット ==================== -->
+  <div class="modal-backdrop" id="modal-help">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>使い方・ショートカット一覧</h3>
+        <button class="btn btn-icon btn-sm" id="btn-help-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted); font-size:12px;">
+          パーツを配置して座標と役割メモをまとめ、右パネルの「AIプロンプト / 出力」からコピーしてAIに渡すだけで、正確なゲームUIを実装させられます。作業内容は自動でブラウザに保存されます。
+        </p>
+        <table class="shortcut-table">
+          <thead>
+            <tr><th>操作 / キー</th><th>機能</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>元に戻す (Undo)</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>やり直す (Redo)</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>選択要素を 1% 微調整移動</td></tr>
+            <tr><td><kbd>Shift</kbd> + 矢印キー</td><td>選択要素を 5% 移動</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>選択要素を複製</td></tr>
+            <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>選択要素を削除（入力欄フォーカス時は無効）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-help-ok">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast">コピーしました！</div>
+
+  <script>
+    /**
+     * Game UI Layout & AI Prompt Generator Pro
+     * 完全オフライン・単一HTMLファイル実装
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'game_ui_builder_pro_v1';
+      const MAX_HISTORY = 50;
+
+      const TYPE_META = {
+        panel:  { label: 'パネル', color: 'slate',   w: 30, h: 25, text: '' },
+        button: { label: 'ボタン', color: 'blue',    w: 16, h: 10, text: 'BUTTON' },
+        text:   { label: 'テキスト', color: 'amber', w: 22, h: 8,  text: 'Sample Text' },
+        gauge:  { label: 'ゲージ', color: 'emerald', w: 26, h: 6,  text: 'HP 100/100' },
+        image:  { label: '画像',   color: 'purple',  w: 12, h: 18, text: 'ICON' },
+        list:   { label: 'リスト', color: 'cyan',    w: 24, h: 36, text: 'Item List' },
+      };
+
+      const COLORS = [
+        { id: 'slate',   bg: 'rgba(100, 116, 139, 0.34)', border: '#94a3b8', dot: '#94a3b8', hex: '#64748b' },
+        { id: 'blue',    bg: 'rgba(59, 130, 246, 0.34)',  border: '#60a5fa', dot: '#3b82f6', hex: '#3b82f6' },
+        { id: 'emerald', bg: 'rgba(16, 185, 129, 0.34)',  border: '#34d399', dot: '#10b981', hex: '#10b981' },
+        { id: 'amber',   bg: 'rgba(245, 158, 11, 0.34)',  border: '#fbbf24', dot: '#f59e0b', hex: '#f59e0b' },
+        { id: 'rose',    bg: 'rgba(244, 63, 94, 0.34)',   border: '#fb7185', dot: '#f43f5e', hex: '#f43f5e' },
+        { id: 'purple',  bg: 'rgba(168, 85, 247, 0.34)',  border: '#c084fc', dot: '#a855f7', hex: '#a855f7' },
+        { id: 'cyan',    bg: 'rgba(6, 182, 212, 0.34)',   border: '#22d3ee', dot: '#06b6d4', hex: '#06b6d4' },
+      ];
+
+      const ASPECT_RATIOS = {
+        '16:9': 16 / 9,
+        '9:16': 9 / 16,
+        '4:3':  4 / 3,
+        '1:1':  1,
+      };
+
+      const TARGET_ENV_NOTES = {
+        generic: '各要素の位置とサイズ比率（%）を忠実に再現し、視認性と操作性の高いゲームUIとして実装してください。',
+        html: 'HTML/CSS/JS（単一ファイルまたはコンポーネント）で実装してください。親コンテナをアスペクト比固定の relative とし、各要素を position: absolute とパーセンテージ指定で配置してください。',
+        godot: 'Godot Engine 4.x の Control ノード構成（anchor_left/top/right/bottom をパーセンテージ比率で設定）としてシーン構成とGDScriptの雛形を提案・実装してください。',
+        unity: 'Unity uGUI（Canvas Scaler: Scale With Screen Size）を前提に、各要素の RectTransform（Anchor Min / Max を比率指定）と階層構造を設計・実装してください。',
+        react: 'React + Tailwind CSS で実装してください。親要素に aspect-video 等を指定し、各要素を絶対配置（style={{ left, top, width, height }}）でレスポンシブに再現してください。',
+      };
+
+      // --- アプリケーション状態 ---
+      let state = {
+        aspectRatio: '16:9',
+        snap: 2,
+        screenName: 'バトルHUD',
+        screenConcept: '視認性重視のダーク系UI。半透明パネルとアクセントカラーで情報を整理。',
+        targetEnv: 'generic',
+        exportFormat: 'markdown',
+        elements: [],
+        selectedId: null,
+        nextCounter: 1,
+      };
+
+      // Undo / Redo 履歴スタック
+      let history = [];
+      let historyIndex = -1;
+      let dragState = null;
+
+      // --- DOM参照 ---
+      const viewportEl = document.getElementById('canvas-viewport');
+      const stageEl = document.getElementById('canvas-stage');
+      const guideV = document.getElementById('guide-v');
+      const guideH = document.getElementById('guide-h');
+      const layerListEl = document.getElementById('layer-list');
+      const layerCountEl = document.getElementById('layer-count');
+      const statusAspectEl = document.getElementById('status-aspect');
+      const snapSelectEl = document.getElementById('snap-select');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnRedo = document.getElementById('btn-redo');
+
+      const tabInspectorBtn = document.getElementById('tab-inspector');
+      const tabExportBtn = document.getElementById('tab-export');
+      const panelInspector = document.getElementById('panel-inspector');
+      const panelExport = document.getElementById('panel-export');
+      const inspectorEmpty = document.getElementById('inspector-empty');
+      const inspectorForm = document.getElementById('inspector-form');
+
+      const screenNameInput = document.getElementById('screen-name');
+      const screenConceptInput = document.getElementById('screen-concept');
+      const propName = document.getElementById('prop-name');
+      const propType = document.getElementById('prop-type');
+      const propText = document.getElementById('prop-text');
+      const propNote = document.getElementById('prop-note');
+      const propX = document.getElementById('prop-x');
+      const propY = document.getElementById('prop-y');
+      const propW = document.getElementById('prop-w');
+      const propH = document.getElementById('prop-h');
+      const propZ = document.getElementById('prop-z');
+      const propLocked = document.getElementById('prop-locked');
+      const colorPickerEl = document.getElementById('color-picker');
+
+      const targetEnvSelect = document.getElementById('target-env');
+      const fmtMarkdownBtn = document.getElementById('fmt-markdown');
+      const fmtJsonBtn = document.getElementById('fmt-json');
+      const exportOutputEl = document.getElementById('export-output');
+
+      const modalImport = document.getElementById('modal-import');
+      const importFileInput = document.getElementById('import-file-input');
+      const importTextarea = document.getElementById('import-textarea');
+      const importError = document.getElementById('import-error');
+      const modalHelp = document.getElementById('modal-help');
+      const toastEl = document.getElementById('toast');
+
+      // --- ユーティリティ ---
+      function genId() {
+        return 'el_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function round1(v) { return Math.round(v * 10) / 10; }
+      function snapVal(v) {
+        return state.snap > 0 ? round1(Math.round(v / state.snap) * state.snap) : round1(v);
+      }
+      function getColor(id) { return COLORS.find(c => c.id === id) || COLORS[0]; }
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // --- 永続化 & 履歴管理 ---
+      function saveToStorage() {
+        try {
+          const payload = {
+            aspectRatio: state.aspectRatio,
+            snap: state.snap,
+            screenName: state.screenName,
+            screenConcept: state.screenConcept,
+            targetEnv: state.targetEnv,
+            elements: state.elements,
+            nextCounter: state.nextCounter,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) { /* 容量超過等は無視 */ }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.elements)) return false;
+          state.aspectRatio = ASPECT_RATIOS[data.aspectRatio] ? data.aspectRatio : '16:9';
+          state.snap = [0, 1, 2, 5].includes(Number(data.snap)) ? Number(data.snap) : 2;
+          state.screenName = data.screenName || '';
+          state.screenConcept = data.screenConcept || '';
+          state.targetEnv = TARGET_ENV_NOTES[data.targetEnv] ? data.targetEnv : 'generic';
+          state.elements = data.elements;
+          state.nextCounter = Number(data.nextCounter) || (data.elements.length + 1);
+          state.selectedId = data.elements[0]?.id || null;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function snapshot() {
+        return JSON.stringify({
+          aspectRatio: state.aspectRatio,
+          screenName: state.screenName,
+          screenConcept: state.screenConcept,
+          elements: state.elements,
+        });
+      }
+
+      function pushHistory() {
+        const snap = snapshot();
+        if (history[historyIndex] === snap) {
+          saveToStorage();
+          return;
+        }
+        history = history.slice(0, historyIndex + 1);
+        history.push(snap);
+        if (history.length > MAX_HISTORY) history.shift();
+        historyIndex = history.length - 1;
+        updateHistoryButtons();
+        saveToStorage();
+      }
+
+      function applyHistory(idx) {
+        if (idx < 0 || idx >= history.length) return;
+        historyIndex = idx;
+        const parsed = JSON.parse(history[idx]);
+        state.aspectRatio = parsed.aspectRatio;
+        state.screenName = parsed.screenName;
+        state.screenConcept = parsed.screenConcept;
+        state.elements = parsed.elements;
+        if (!state.elements.some(e => e.id === state.selectedId)) {
+          state.selectedId = state.elements[0]?.id || null;
+        }
+        updateAspectUI();
+        updateCanvasSize();
+        updateHistoryButtons();
+        saveToStorage();
+        renderAll();
+      }
+
+      function updateHistoryButtons() {
+        btnUndo.disabled = historyIndex <= 0;
+        btnRedo.disabled = historyIndex >= history.length - 1;
+      }
+
+      // --- キャンバスサイズ計算 ---
+      function updateCanvasSize() {
+        const rect = viewportEl.getBoundingClientRect();
+        const padX = 56;
+        const padY = 64;
+        const availW = Math.max(160, rect.width - padX);
+        const availH = Math.max(160, rect.height - padY);
+        const ratio = ASPECT_RATIOS[state.aspectRatio];
+        let w, h;
+        if (availW / availH > ratio) {
+          h = availH;
+          w = h * ratio;
+        } else {
+          w = availW;
+          h = w / ratio;
+        }
+        stageEl.style.width = `${Math.floor(w)}px`;
+        stageEl.style.height = `${Math.floor(h)}px`;
+      }
+
+      // --- プリセットテンプレート ---
+      function applyPreset(key) {
+        if (key === 'empty') {
+          state.screenName = '新規UI画面';
+          state.screenConcept = '';
+          state.elements = [];
+          state.selectedId = null;
+          state.nextCounter = 1;
+        } else if (key === 'rpg') {
+          state.aspectRatio = '16:9';
+          state.screenName = 'アクションRPG バトルHUD';
+          state.screenConcept = '左上にステータス、右上にミニマップ、下中央にスキルホットバーを配置した王道HUD。';
+          state.elements = [
+            { id: genId(), name: 'status_panel', type: 'panel', text: '', note: '左上ステータス背景（半透明ダーク）', color: 'slate', x: 2, y: 4, w: 30, h: 18, zIndex: 1, visible: true, locked: false },
+            { id: genId(), name: 'player_avatar', type: 'image', text: 'AVATAR', note: 'キャラ顔アイコン', color: 'purple', x: 3, y: 6, w: 8, h: 14, zIndex: 2, visible: true, locked: false },
+            { id: genId(), name: 'hp_gauge', type: 'gauge', text: 'HP 850/1000', note: '体力ゲージ（緑→瀕死で赤点滅）', color: 'emerald', x: 12, y: 7, w: 18, h: 5, zIndex: 3, visible: true, locked: false },
+            { id: genId(), name: 'mp_gauge', type: 'gauge', text: 'MP 120/200', note: '魔力ゲージ（青）', color: 'blue', x: 12, y: 14, w: 16, h: 4, zIndex: 4, visible: true, locked: false },
+            { id: genId(), name: 'minimap', type: 'image', text: 'MINI MAP', note: '右上ミニマップ', color: 'cyan', x: 82, y: 4, w: 16, h: 24, zIndex: 5, visible: true, locked: false },
+            { id: genId(), name: 'skill_bar', type: 'list', text: 'Skill 1-4', note: '横並び4スロットのスキルバー', color: 'amber', x: 30, y: 84, w: 40, h: 12, zIndex: 6, visible: true, locked: false },
+            { id: genId(), name: 'menu_btn', type: 'button', text: 'MENU', note: 'ポーズメニュー開閉', color: 'blue', x: 88, y: 88, w: 10, h: 8, zIndex: 7, visible: true, locked: false },
+          ];
+          state.nextCounter = 8;
+        } else if (key === 'adv') {
+          state.aspectRatio = '16:9';
+          state.screenName = 'ADV / ノベルゲーム画面';
+          state.screenConcept = '背景と立ち絵を広く見せ、下部にメッセージウィンドウとシステムボタンを集約。';
+          state.elements = [
+            { id: genId(), name: 'character_sprite', type: 'image', text: '立ち絵', note: '会話中のキャラクター立ち絵（中央配置）', color: 'purple', x: 34, y: 10, w: 32, h: 66, zIndex: 1, visible: true, locked: false },
+            { id: genId(), name: 'name_plate', type: 'panel', text: 'キャラクター名', note: '話者名プレート（メッセージ枠の左上）', color: 'amber', x: 8, y: 66, w: 20, h: 7, zIndex: 2, visible: true, locked: false },
+            { id: genId(), name: 'message_window', type: 'panel', text: 'ここに会話テキストが表示されます...', note: '半透明のメッセージ枠。クリックで次へ進む', color: 'slate', x: 8, y: 73, w: 84, h: 22, zIndex: 3, visible: true, locked: false },
+            { id: genId(), name: 'system_menu', type: 'list', text: 'AUTO / SKIP / LOG / SAVE', note: '右下に横並びのシステム操作ボタン群', color: 'blue', x: 58, y: 90, w: 33, h: 5, zIndex: 4, visible: true, locked: false },
+          ];
+          state.nextCounter = 5;
+        } else if (key === 'mobile') {
+          state.aspectRatio = '9:16';
+          state.screenName = 'スマホ縦画面 ホームUI';
+          state.screenConcept = '片手操作を意識し、主要ボタンとナビゲーションを画面下部に配置。';
+          state.elements = [
+            { id: genId(), name: 'top_status_bar', type: 'panel', text: 'Lv.12 | スタミナ 80/100 | 12,400G', note: '上部リソースバー', color: 'slate', x: 4, y: 2, w: 92, h: 7, zIndex: 1, visible: true, locked: false },
+            { id: genId(), name: 'main_visual', type: 'image', text: 'メインキャラ / フィールド', note: '中央メインエリア', color: 'purple', x: 6, y: 12, w: 88, h: 54, zIndex: 2, visible: true, locked: false },
+            { id: genId(), name: 'quest_btn', type: 'button', text: 'クエスト出撃', note: '一番目立つメインCTAボタン', color: 'rose', x: 16, y: 72, w: 68, h: 10, zIndex: 3, visible: true, locked: false },
+            { id: genId(), name: 'bottom_nav', type: 'list', text: 'ホーム | 編成 | ガチャ | ショップ', note: '下部固定の4タブナビゲーションバー', color: 'blue', x: 2, y: 88, w: 96, h: 10, zIndex: 4, visible: true, locked: false },
+          ];
+          state.nextCounter = 5;
+        } else {
+          return;
+        }
+        state.selectedId = state.elements[0]?.id || null;
+        updateAspectUI();
+        updateCanvasSize();
+        pushHistory();
+        renderAll();
+        showToast('テンプレートを適用しました');
+      }
+
+      // --- 要素操作 ---
+      function addElement(type) {
+        const meta = TYPE_META[type] || TYPE_META.panel;
+        const maxZ = state.elements.reduce((m, e) => Math.max(m, e.zIndex), 0);
+        const offset = (state.elements.length % 5) * 3;
+        const el = {
+          id: genId(),
+          name: `${type}_${state.nextCounter++}`,
+          type,
+          text: meta.text,
+          note: '',
+          color: meta.color,
+          x: snapVal(clamp(10 + offset, 0, 100 - meta.w)),
+          y: snapVal(clamp(10 + offset, 0, 100 - meta.h)),
+          w: meta.w,
+          h: meta.h,
+          zIndex: maxZ + 1,
+          visible: true,
+          locked: false,
+        };
+        state.elements.push(el);
+        state.selectedId = el.id;
+        pushHistory();
+        renderAll();
+      }
+
+      function duplicateSelected() {
+        const src = state.elements.find(e => e.id === state.selectedId);
+        if (!src) return;
+        const maxZ = state.elements.reduce((m, e) => Math.max(m, e.zIndex), 0);
+        const copy = {
+          ...src,
+          id: genId(),
+          name: `${src.name}_copy`,
+          x: snapVal(clamp(src.x + 4, 0, 100 - src.w)),
+          y: snapVal(clamp(src.y + 4, 0, 100 - src.h)),
+          zIndex: maxZ + 1,
+          locked: false,
+        };
+        state.elements.push(copy);
+        state.selectedId = copy.id;
+        pushHistory();
+        renderAll();
+        showToast('要素を複製しました');
+      }
+
+      function deleteSelected() {
+        if (!state.selectedId) return;
+        state.elements = state.elements.filter(e => e.id !== state.selectedId);
+        state.selectedId = null;
+        pushHistory();
+        renderAll();
+      }
+
+      function moveZOrder(id, delta) {
+        const sorted = [...state.elements].sort((a, b) => a.zIndex - b.zIndex);
+        const idx = sorted.findIndex(e => e.id === id);
+        const target = idx + delta;
+        if (idx < 0 || target < 0 || target >= sorted.length) return;
+        [sorted[idx], sorted[target]] = [sorted[target], sorted[idx]];
+        sorted.forEach((item, i) => { item.zIndex = i + 1; });
+        pushHistory();
+        renderAll();
+      }
+
+      function alignSelected(mode) {
+        const el = state.elements.find(e => e.id === state.selectedId);
+        if (!el || el.locked) return;
+        if (mode === 'left')    el.x = 0;
+        if (mode === 'centerH') el.x = round1((100 - el.w) / 2);
+        if (mode === 'right')   el.x = round1(100 - el.w);
+        if (mode === 'top')     el.y = 0;
+        if (mode === 'centerV') el.y = round1((100 - el.h) / 2);
+        if (mode === 'bottom')  el.y = round1(100 - el.h);
+        pushHistory();
+        renderAll();
+      }
+
+      // --- スマートガイド計算 ---
+      function hideGuides() {
+        guideV.style.display = 'none';
+        guideH.style.display = 'none';
+      }
+
+      function computeSmartSnap(movingEl, x, y, w, h) {
+        const THRESHOLD = 1.0; // %
+        let bestX = x, bestY = y;
+        let showV = null, showH = null;
+
+        // キャンバス中央・端の候補
+        const vTargets = [0, 50, 100];
+        const hTargets = [0, 50, 100];
+
+        state.elements.forEach(other => {
+          if (other.id === movingEl.id || other.visible === false) return;
+          vTargets.push(other.x, other.x + other.w / 2, other.x + other.w);
+          hTargets.push(other.y, other.y + other.h / 2, other.y + other.h);
+        });
+
+        // X方向チェック（左端・中央・右端）
+        for (const t of vTargets) {
+          if (Math.abs(x - t) < THRESHOLD) { bestX = t; showV = t; break; }
+          if (Math.abs((x + w / 2) - t) < THRESHOLD) { bestX = t - w / 2; showV = t; break; }
+          if (Math.abs((x + w) - t) < THRESHOLD) { bestX = t - w; showV = t; break; }
+        }
+
+        // Y方向チェック（上端・中央・下端）
+        for (const t of hTargets) {
+          if (Math.abs(y - t) < THRESHOLD) { bestY = t; showH = t; break; }
+          if (Math.abs((y + h / 2) - t) < THRESHOLD) { bestY = t - h / 2; showH = t; break; }
+          if (Math.abs((y + h) - t) < THRESHOLD) { bestY = t - h; showH = t; break; }
+        }
+
+        if (showV !== null) {
+          guideV.style.left = `${showV}%`;
+          guideV.style.display = 'block';
+        } else {
+          guideV.style.display = 'none';
+        }
+
+        if (showH !== null) {
+          guideH.style.top = `${showH}%`;
+          guideH.style.display = 'block';
+        } else {
+          guideH.style.display = 'none';
+        }
+
+        return {
+          x: round1(clamp(bestX, 0, 100 - w)),
+          y: round1(clamp(bestY, 0, 100 - h)),
+        };
+      }
+
+      // --- 描画処理 ---
+      function renderAll() {
+        renderCanvas();
+        renderLayerList();
+        renderInspector();
+        renderExport();
+      }
+
+      function renderCanvas() {
+        // ガイド線以外の既存要素を削除
+        Array.from(stageEl.querySelectorAll('.ui-box')).forEach(n => n.remove());
+
+        const sorted = [...state.elements].sort((a, b) => a.zIndex - b.zIndex);
+        sorted.forEach(el => {
+          if (el.visible === false) return;
+          const isSelected = el.id === state.selectedId;
+          const colorObj = getColor(el.color);
+          const meta = TYPE_META[el.type] || TYPE_META.panel;
+
+          const box = document.createElement('div');
+          box.className = `ui-box${isSelected ? ' selected' : ''}${el.locked ? ' locked' : ''}`;
+          box.style.left = `${el.x}%`;
+          box.style.top = `${el.y}%`;
+          box.style.width = `${el.w}%`;
+          box.style.height = `${el.h}%`;
+          box.style.zIndex = el.zIndex;
+          box.style.backgroundColor = colorObj.bg;
+          box.style.border = `1.5px solid ${colorObj.border}`;
+
+          const head = document.createElement('div');
+          head.className = 'ui-box-head';
+          head.innerHTML = `<span class="ui-box-name">${escapeHtml(el.name)}</span><span class="ui-box-type">${meta.label}</span>`;
+          box.appendChild(head);
+
+          if (el.text) {
+            const txt = document.createElement('div');
+            txt.className = 'ui-box-text';
+            txt.textContent = el.text;
+            box.appendChild(txt);
+          }
+
+          if (el.locked) {
+            const lk = document.createElement('span');
+            lk.className = 'ui-box-lock-badge';
+            lk.textContent = '🔒';
+            box.appendChild(lk);
+          }
+
+          box.addEventListener('pointerdown', (e) => {
+            if (e.target.classList.contains('resize-handle')) return;
+            e.stopPropagation();
+            if (state.selectedId !== el.id) {
+              state.selectedId = el.id;
+              renderAll();
+            }
+            if (!el.locked) {
+              startDrag(e, el, 'move');
+            }
+          });
+
+          if (isSelected) {
+            // リアルタイム座標・サイズバッジ
+            const badge = document.createElement('div');
+            badge.className = 'live-coords-badge';
+            badge.textContent = `X:${el.x}% Y:${el.y}% W:${el.w}% H:${el.h}%`;
+            box.appendChild(badge);
+
+            // ロックされていなければ8方向ハンドル表示
+            if (!el.locked) {
+              ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach(dir => {
+                const h = document.createElement('div');
+                h.className = `resize-handle handle-${dir}`;
+                h.addEventListener('pointerdown', (e) => {
+                  e.stopPropagation();
+                  startDrag(e, el, dir);
+                });
+                box.appendChild(h);
+              });
+            }
+          }
+
+          stageEl.appendChild(box);
+        });
+      }
+
+      function renderLayerList() {
+        layerCountEl.textContent = state.elements.length;
+        layerListEl.innerHTML = '';
+        if (state.elements.length === 0) {
+          layerListEl.innerHTML = '<div style="text-align:center; padding:20px; font-size:11px; color:var(--text-dim);">パーツがありません</div>';
+          return;
+        }
+
+        const sorted = [...state.elements].sort((a, b) => b.zIndex - a.zIndex);
+        sorted.forEach(el => {
+          const isSelected = el.id === state.selectedId;
+          const colorObj = getColor(el.color);
+          const item = document.createElement('div');
+          item.className = `layer-item${isSelected ? ' selected' : ''}${el.visible === false ? ' hidden-el' : ''}`;
+
+          item.innerHTML = `
+            <span class="color-dot" style="background:${colorObj.dot};"></span>
+            <span class="layer-name" title="${escapeHtml(el.name)}">${escapeHtml(el.name)}</span>
+            <div class="layer-actions">
+              <button class="layer-mini-btn" data-act="up" title="前面へ">▲</button>
+              <button class="layer-mini-btn" data-act="down" title="背面へ">▼</button>
+              <button class="layer-mini-btn ${el.visible === false ? 'active-hide' : ''}" data-act="vis" title="表示/非表示">
+                ${el.visible === false ? '✕' : '👁'}
+              </button>
+              <button class="layer-mini-btn ${el.locked ? 'active-lock' : ''}" data-act="lock" title="ロック切替">
+                ${el.locked ? '🔒' : '🔓'}
+              </button>
+            </div>
+          `;
+
+          item.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (btn) {
+              e.stopPropagation();
+              const act = btn.dataset.act;
+              if (act === 'up') moveZOrder(el.id, 1);
+              if (act === 'down') moveZOrder(el.id, -1);
+              if (act === 'vis') { el.visible = el.visible === false ? true : false; pushHistory(); renderAll(); }
+              if (act === 'lock') { el.locked = !el.locked; pushHistory(); renderAll(); }
+              return;
+            }
+            state.selectedId = el.id;
+            renderAll();
+          });
+
+          layerListEl.appendChild(item);
+        });
+      }
+
+      function renderInspector() {
+        if (document.activeElement !== screenNameInput) screenNameInput.value = state.screenName;
+        if (document.activeElement !== screenConceptInput) screenConceptInput.value = state.screenConcept;
+
+        const el = state.elements.find(e => e.id === state.selectedId);
+        if (!el) {
+          inspectorEmpty.style.display = 'block';
+          inspectorForm.style.display = 'none';
+          return;
+        }
+        inspectorEmpty.style.display = 'none';
+        inspectorForm.style.display = 'flex';
+
+        if (document.activeElement !== propName) propName.value = el.name;
+        if (document.activeElement !== propType) propType.value = el.type;
+        if (document.activeElement !== propText) propText.value = el.text;
+        if (document.activeElement !== propNote) propNote.value = el.note;
+        if (document.activeElement !== propX) propX.value = el.x;
+        if (document.activeElement !== propY) propY.value = el.y;
+        if (document.activeElement !== propW) propW.value = el.w;
+        if (document.activeElement !== propH) propH.value = el.h;
+        if (document.activeElement !== propZ) propZ.value = el.zIndex;
+        propLocked.checked = !!el.locked;
+
+        colorPickerEl.innerHTML = '';
+        COLORS.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `swatch-btn${el.color === c.id ? ' active' : ''}`;
+          b.style.background = c.dot;
+          b.title = c.id;
+          b.addEventListener('click', () => {
+            el.color = c.id;
+            pushHistory();
+            renderAll();
+          });
+          colorPickerEl.appendChild(b);
+        });
+      }
+
+      // --- AIプロンプト / JSON 出力 ---
+      function buildExportData() {
+        const sorted = [...state.elements]
+          .filter(e => e.visible !== false)
+          .sort((a, b) => a.zIndex - b.zIndex);
+        return {
+          screenName: state.screenName || 'ゲームUI画面',
+          concept: state.screenConcept || '',
+          aspectRatio: state.aspectRatio,
+          targetEnvironment: state.targetEnv,
+          elements: sorted.map(e => ({
+            name: e.name,
+            type: e.type,
+            x: e.x,
+            y: e.y,
+            w: e.w,
+            h: e.h,
+            zIndex: e.zIndex,
+            text: e.text || '',
+            note: e.note || '',
+          })),
+        };
+      }
+
+      function renderExport() {
+        const data = buildExportData();
+        if (state.exportFormat === 'json') {
+          exportOutputEl.value = JSON.stringify(data, null, 2);
+          return;
+        }
+
+        const envLabel = targetEnvSelect.options[targetEnvSelect.selectedIndex]?.text || '汎用';
+        const lines = [
+          `以下のレイアウト設計書に従って、ゲームのUIを実装してください。`,
+          ``,
+          `## 画面全体仕様`,
+          `- **画面名**: ${data.screenName}`,
+          `- **アスペクト比**: ${data.aspectRatio}`,
+          `- **ターゲット環境**: ${envLabel}`,
+          `- **座標系**: 左上を (0%, 0%) とする相対パーセンテージ（zIndexが大きいほど前面）`,
+        ];
+        if (data.concept) lines.push(`- **全体コンセプト・雰囲気**: ${data.concept}`);
+
+        lines.push(``, `## UI要素一覧 (${data.elements.length}件)`);
+        if (data.elements.length === 0) {
+          lines.push(`（表示中のUI要素がありません）`);
+        } else {
+          data.elements.forEach((el, i) => {
+            lines.push(`${i + 1}. **${el.name}** (\`${el.type}\`)`);
+            lines.push(`   - 配置・サイズ: X:${el.x}%, Y:${el.y}%, W:${el.w}%, H:${el.h}% (zIndex: ${el.zIndex})`);
+            if (el.text) lines.push(`   - 表示テキスト: "${el.text}"`);
+            if (el.note) lines.push(`   - 役割・挙動メモ: ${el.note}`);
+          });
+        }
+
+        lines.push(``, `## 実装方針`, `- ${TARGET_ENV_NOTES[state.targetEnv]}`);
+        exportOutputEl.value = lines.join('\n');
+      }
+
+      // --- PNG画像書き出し（Canvas API） ---
+      function exportCanvasAsPng() {
+        const ratio = ASPECT_RATIOS[state.aspectRatio];
+        const width = 1280;
+        const height = Math.round(width / ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        // 背景
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, width, height);
+
+        // グリッド（5%間隔）
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        for (let i = 5; i < 100; i += 5) {
+          const gx = (i / 100) * width;
+          const gy = (i / 100) * height;
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, height); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
+        }
+
+        // 要素描画
+        const sorted = [...state.elements].filter(e => e.visible !== false).sort((a, b) => a.zIndex - b.zIndex);
+        sorted.forEach(el => {
+          const c = getColor(el.color);
+          const rx = (el.x / 100) * width;
+          const ry = (el.y / 100) * height;
+          const rw = (el.w / 100) * width;
+          const rh = (el.h / 100) * height;
+
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(rx, ry, rw, rh);
+
+          // 要素名と座標
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText(`${el.name} (${el.type})`, rx + 8, ry + 22);
+
+          if (el.text) {
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.font = '14px sans-serif';
+            ctx.fillText(el.text, rx + 8, ry + rh / 2 + 5);
+          }
+
+          ctx.fillStyle = 'rgba(226,232,240,0.75)';
+          ctx.font = '12px monospace';
+          ctx.fillText(`X:${el.x}% Y:${el.y}% W:${el.w}% H:${el.h}%`, rx + 8, ry + rh - 8);
+        });
+
+        const link = document.createElement('a');
+        link.download = `ui_layout_${state.aspectRatio.replace(':', 'x')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('PNGレイアウト図を書き出しました');
+      }
+
+      // --- ドラッグ＆リサイズ ---
+      function startDrag(e, el, mode) {
+        const rect = stageEl.getBoundingClientRect();
+        dragState = {
+          mode, el,
+          startX: e.clientX, startY: e.clientY,
+          origX: el.x, origY: el.y, origW: el.w, origH: el.h,
+          stageW: rect.width, stageH: rect.height,
+          moved: false,
+        };
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+      }
+
+      function onPointerMove(e) {
+        if (!dragState) return;
+        const { mode, el, startX, startY, origX, origY, origW, origH, stageW, stageH } = dragState;
+        const dx = ((e.clientX - startX) / stageW) * 100;
+        const dy = ((e.clientY - startY) / stageH) * 100;
+        if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) dragState.moved = true;
+
+        if (mode === 'move') {
+          let nx = clamp(snapVal(origX + dx), 0, 100 - el.w);
+          let ny = clamp(snapVal(origY + dy), 0, 100 - el.h);
+          const snapped = computeSmartSnap(el, nx, ny, el.w, el.h);
+          el.x = snapped.x;
+          el.y = snapped.y;
+        } else {
+          hideGuides();
+          let nx = origX, ny = origY, nw = origW, nh = origH;
+          const min = 2;
+          if (mode.includes('e')) nw = clamp(snapVal(origW + dx), min, 100 - origX);
+          if (mode.includes('s')) nh = clamp(snapVal(origH + dy), min, 100 - origY);
+          if (mode.includes('w')) {
+            const r = origX + origW;
+            nx = clamp(snapVal(origX + dx), 0, r - min);
+            nw = round1(r - nx);
+          }
+          if (mode.includes('n')) {
+            const b = origY + origH;
+            ny = clamp(snapVal(origY + dy), 0, b - min);
+            nh = round1(b - ny);
+          }
+          el.x = nx; el.y = ny; el.w = nw; el.h = nh;
+        }
+
+        renderCanvas();
+        renderInspector();
+        renderExport();
+      }
+
+      function onPointerUp() {
+        hideGuides();
+        if (dragState && dragState.moved) {
+          pushHistory();
+        }
+        dragState = null;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+      }
+
+      // --- イベントバインディング ---
+      function updateAspectUI() {
+        document.querySelectorAll('#aspect-controls button').forEach(b => {
+          b.classList.toggle('active', b.dataset.aspect === state.aspectRatio);
+        });
+        statusAspectEl.textContent = `比率: ${state.aspectRatio}`;
+      }
+
+      document.querySelectorAll('#aspect-controls button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.aspectRatio = btn.dataset.aspect;
+          updateAspectUI();
+          updateCanvasSize();
+          pushHistory();
+          renderExport();
+        });
+      });
+
+      snapSelectEl.addEventListener('change', (e) => {
+        state.snap = Number(e.target.value);
+        stageEl.classList.remove('grid-1', 'grid-2', 'grid-5');
+        if (state.snap > 0) stageEl.classList.add(`grid-${state.snap}`);
+        saveToStorage();
+      });
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => addElement(btn.dataset.type));
+      });
+
+      document.getElementById('btn-apply-preset').addEventListener('click', () => {
+        const val = document.getElementById('preset-select').value;
+        if (val) applyPreset(val);
+      });
+
+      document.querySelectorAll('#align-controls button').forEach(btn => {
+        btn.addEventListener('click', () => alignSelected(btn.dataset.align));
+      });
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (e.target === stageEl) {
+          state.selectedId = null;
+          renderAll();
+        }
+      });
+
+      // Undo / Redo
+      btnUndo.addEventListener('click', () => applyHistory(historyIndex - 1));
+      btnRedo.addEventListener('click', () => applyHistory(historyIndex + 1));
+
+      // 画面全体設定
+      screenNameInput.addEventListener('input', () => { state.screenName = screenNameInput.value; saveToStorage(); renderExport(); });
+      screenConceptInput.addEventListener('input', () => { state.screenConcept = screenConceptInput.value; saveToStorage(); renderExport(); });
+
+      // プロパティ入力
+      function bindProp(input, key, isNum = false) {
+        input.addEventListener('input', () => {
+          const el = state.elements.find(e => e.id === state.selectedId);
+          if (!el) return;
+          if (isNum) {
+            const v = parseFloat(input.value);
+            if (!isNaN(v)) {
+              if (key === 'zIndex') el.zIndex = Math.max(1, Math.round(v));
+              else if (key === 'w' || key === 'h') el[key] = clamp(v, 2, 100);
+              else el[key] = clamp(v, 0, 100);
+            }
+          } else {
+            el[key] = input.value;
+          }
+          renderCanvas();
+          renderLayerList();
+          renderExport();
+        });
+        input.addEventListener('change', () => pushHistory());
+      }
+
+      bindProp(propName, 'name');
+      bindProp(propType, 'type');
+      bindProp(propText, 'text');
+      bindProp(propNote, 'note');
+      bindProp(propX, 'x', true);
+      bindProp(propY, 'y', true);
+      bindProp(propW, 'w', true);
+      bindProp(propH, 'h', true);
+      bindProp(propZ, 'zIndex', true);
+
+      propLocked.addEventListener('change', () => {
+        const el = state.elements.find(e => e.id === state.selectedId);
+        if (!el) return;
+        el.locked = propLocked.checked;
+        pushHistory();
+        renderAll();
+      });
+
+      document.getElementById('btn-duplicate').addEventListener('click', duplicateSelected);
+      document.getElementById('btn-delete').addEventListener('click', deleteSelected);
+
+      // 右タブ切替
+      function switchTab(name) {
+        const isExp = name === 'export';
+        tabInspectorBtn.classList.toggle('active', !isExp);
+        tabExportBtn.classList.toggle('active', isExp);
+        panelInspector.classList.toggle('active', !isExp);
+        panelExport.classList.toggle('active', isExp);
+        if (isExp) renderExport();
+      }
+      tabInspectorBtn.addEventListener('click', () => switchTab('inspector'));
+      tabExportBtn.addEventListener('click', () => switchTab('export'));
+      document.getElementById('btn-quick-export').addEventListener('click', () => switchTab('export'));
+
+      // 出力設定
+      targetEnvSelect.addEventListener('change', () => {
+        state.targetEnv = targetEnvSelect.value;
+        saveToStorage();
+        renderExport();
+      });
+      fmtMarkdownBtn.addEventListener('click', () => {
+        state.exportFormat = 'markdown';
+        fmtMarkdownBtn.classList.add('active');
+        fmtJsonBtn.classList.remove('active');
+        renderExport();
+      });
+      fmtJsonBtn.addEventListener('click', () => {
+        state.exportFormat = 'json';
+        fmtJsonBtn.classList.add('active');
+        fmtMarkdownBtn.classList.remove('active');
+        renderExport();
+      });
+
+      // コピー（iFrame対応のため execCommand 使用）
+      document.getElementById('btn-copy-export').addEventListener('click', () => {
+        exportOutputEl.select();
+        exportOutputEl.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('クリップボードにコピーしました！');
+        } catch (err) {
+          showToast('コピーに失敗しました');
+        }
+        window.getSelection().removeAllRanges();
+      });
+
+      document.getElementById('btn-export-png').addEventListener('click', exportCanvasAsPng);
+
+      // JSONファイルダウンロード保存
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(buildExportData(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ui_layout_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSONファイルを保存しました');
+      });
+
+      // JSON読込モーダル
+      function closeImport() { modalImport.classList.remove('open'); importError.style.display = 'none'; }
+      document.getElementById('btn-import-open').addEventListener('click', () => {
+        importTextarea.value = '';
+        importFileInput.value = '';
+        importError.style.display = 'none';
+        modalImport.classList.add('open');
+      });
+      document.getElementById('btn-import-close').addEventListener('click', closeImport);
+      document.getElementById('btn-import-cancel').addEventListener('click', closeImport);
+
+      importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { importTextarea.value = String(reader.result || ''); };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-import-confirm').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(importTextarea.value.trim());
+          if (!parsed || !Array.isArray(parsed.elements)) throw new Error('elements配列が見つかりません');
+          if (parsed.aspectRatio && ASPECT_RATIOS[parsed.aspectRatio]) state.aspectRatio = parsed.aspectRatio;
+          if (typeof parsed.screenName === 'string') state.screenName = parsed.screenName;
+          if (typeof parsed.concept === 'string') state.screenConcept = parsed.concept;
+          state.elements = parsed.elements.map((item, i) => ({
+            id: genId(),
+            name: String(item.name || `item_${i + 1}`),
+            type: TYPE_META[item.type] ? item.type : 'panel',
+            text: String(item.text || ''),
+            note: String(item.note || ''),
+            color: COLORS.some(c => c.id === item.color) ? item.color : (TYPE_META[item.type]?.color || 'slate'),
+            x: clamp(Number(item.x) || 0, 0, 100),
+            y: clamp(Number(item.y) || 0, 0, 100),
+            w: clamp(Number(item.w) || 20, 2, 100),
+            h: clamp(Number(item.h) || 15, 2, 100),
+            zIndex: Number(item.zIndex) || (i + 1),
+            visible: item.visible !== false,
+            locked: !!item.locked,
+          }));
+          state.selectedId = state.elements[0]?.id || null;
+          updateAspectUI();
+          updateCanvasSize();
+          closeImport();
+          pushHistory();
+          renderAll();
+          showToast('JSONからレイアウトを復元しました');
+        } catch (err) {
+          importError.textContent = '読み込みエラー: ' + err.message;
+          importError.style.display = 'block';
+        }
+      });
+
+      // ヘルプモーダル
+      document.getElementById('btn-help').addEventListener('click', () => modalHelp.classList.add('open'));
+      document.getElementById('btn-help-close').addEventListener('click', () => modalHelp.classList.remove('open'));
+      document.getElementById('btn-help-ok').addEventListener('click', () => modalHelp.classList.remove('open'));
+
+      // キーボードショートカット
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+        // Undo / Redo は入力欄外で有効
+        if (!isTyping && (e.ctrlKey || e.metaKey)) {
+          const k = e.key.toLowerCase();
+          if (k === 'z' && !e.shiftKey) { e.preventDefault(); applyHistory(historyIndex - 1); return; }
+          if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); applyHistory(historyIndex + 1); return; }
+          if (k === 'd' && state.selectedId) { e.preventDefault(); duplicateSelected(); return; }
+        }
+
+        if (isTyping) return;
+
+        if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) {
+          e.preventDefault();
+          deleteSelected();
+        } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && state.selectedId) {
+          const el = state.elements.find(item => item.id === state.selectedId);
+          if (!el || el.locked) return;
+          e.preventDefault();
+          const step = e.shiftKey ? 5 : 1;
+          if (e.key === 'ArrowLeft')  el.x = round1(clamp(el.x - step, 0, 100 - el.w));
+          if (e.key === 'ArrowRight') el.x = round1(clamp(el.x + step, 0, 100 - el.w));
+          if (e.key === 'ArrowUp')    el.y = round1(clamp(el.y - step, 0, 100 - el.h));
+          if (e.key === 'ArrowDown')  el.y = round1(clamp(el.y + step, 0, 100 - el.h));
+          pushHistory();
+          renderAll();
+        }
+      });
+
+      // 初期化
+      new ResizeObserver(() => updateCanvasSize()).observe(viewportEl);
+
+      window.addEventListener('load', () => {
+        const restored = loadFromStorage();
+        if (!restored) {
+          applyPreset('rpg');
+        } else {
+          snapSelectEl.value = String(state.snap);
+          stageEl.classList.remove('grid-1', 'grid-2', 'grid-5');
+          if (state.snap > 0) stageEl.classList.add(`grid-${state.snap}`);
+          targetEnvSelect.value = state.targetEnv;
+          updateAspectUI();
+          updateCanvasSize();
+          pushHistory();
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
